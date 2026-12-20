@@ -2,21 +2,27 @@
 """Build the block-level master table from the raw downloads.
 
 Aggregates buildings and residents to Berlin's building blocks and joins them
-with the electricity consumption. Needs no internet; run download_data.py first.
+with electricity, gas, district heating and the heat plan (energy_targets.py).
+Needs no internet; run download_data.py first.
 
     pixi run python clean_data.py
 
-Reads:  data/raw/{buildings,electricity,population}.gpkg, config/function_buckets.csv
+Reads:  data/raw/*.gpkg, config/function_buckets.csv
 Writes: data/interim/work.gpkg              (scratch, not committed)
         data/master/master_table.gpkg       (layer: master_table)
         data/master/columns_used.txt        (which source column feeds what)
 """
 import csv
 import json
+import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pandas as pd
 from osgeo import gdal, ogr
+
+from energy_targets import DH_COLUMN, ELECTRICITY_COLUMN, GAS_COLUMN, build_energy, report
 
 gdal.UseExceptions()
 
@@ -31,10 +37,7 @@ OUT_LAYER = "master_table"
 COLUMNS_TXT = MASTER / "columns_used.txt"
 EPSG = "EPSG:25833"
 
-# Source column for each value in the master table. The baseline uses the
-# 2023 electricity figures.
-ELECTRICITY_COLUMN = "verbrauch_mwh2023"
-POPULATION_COLUMN = "ew2024"
+POPULATION_COLUMN = "ew2023"
 
 
 def remove_gpkg(path: Path) -> None:
@@ -98,7 +101,7 @@ def build_work_db(buckets: dict[str, str]) -> None:
         FROM buildings WHERE geom IS NOT NULL""", append=True)
     print("  building centroids written")
     translate(WORK, RAW / "population.gpkg", "pop", f"""
-        SELECT ST_Centroid(ST_MakeValid(geom)) AS geom, "{POPULATION_COLUMN}" AS ew2024
+        SELECT ST_Centroid(ST_MakeValid(geom)) AS geom, "{POPULATION_COLUMN}" AS ew2023
         FROM population WHERE geom IS NOT NULL""", append=True)
     print("  population centroids written")
 
@@ -127,7 +130,7 @@ GROUP BY b.blknr"""
 
 POP_SUMMARY = f"""
 CREATE TABLE pop_summary AS
-SELECT b.blknr AS blknr, SUM(p.ew2024) AS ew2024
+SELECT b.blknr AS blknr, SUM(p.ew2023) AS ew2023
 FROM pop p {RTREE_JOIN.format(a='p')}
 GROUP BY b.blknr"""
 
@@ -141,7 +144,20 @@ def aggregate() -> None:
     ds = None
 
 
-# --- 4. final master table (all blocks, LEFT JOIN, derived columns) ----------
+# --- 4. block rules and energy targets ---------------------------------------
+def add_energy() -> None:
+    with closing(sqlite3.connect(WORK)) as con:
+        blocks = pd.read_sql(
+            "SELECT s.blknr, s.building_count, s.total_floor_area, p.ew2023 AS residents "
+            "FROM bld_summary s LEFT JOIN pop_summary p ON p.blknr = s.blknr", con)
+        energy = build_energy(RAW, blocks.set_index("blknr"))
+        energy.to_sql("energy", con, index=False)
+        con.execute("CREATE INDEX idx_energy_blknr ON energy (blknr)")
+        con.commit()
+    report(energy)
+
+
+# --- 5. final master table (all blocks, LEFT JOIN, derived columns) ----------
 S = {k: f"COALESCE(s.{k}_fa,0)" for k in ("residential", "commercial", "industrial", "public")}
 NON_ANC = f"({S['residential']} + {S['commercial']} + {S['industrial']} + {S['public']})"
 
@@ -158,16 +174,16 @@ SELECT
     CAST({S['industrial']} AS REAL)                 AS industrial_fa,
     CAST({S['public']} AS REAL)                     AS public_fa,
     CAST(COALESCE(s.ancillary_fa, 0) AS REAL)       AS ancillary_fa,
-    CAST(COALESCE(p.ew2024, 0) AS INTEGER)          AS ew2024,
+    CAST(COALESCE(p.ew2023, 0) AS INTEGER)          AS ew2023,
     ST_Area(b.geom)                                 AS block_area,
     CASE WHEN ST_Area(b.geom) > 0
          THEN CAST(b.verbrauch_mwh AS REAL) / ST_Area(b.geom) END                     AS intensity_land,
     CASE WHEN COALESCE(s.total_floor_area,0) > 0
          THEN CAST(b.verbrauch_mwh AS REAL) / CAST(s.total_floor_area AS REAL) END     AS intensity_floor,
-    CASE WHEN COALESCE(p.ew2024,0) > 0
-         THEN CAST(b.verbrauch_mwh AS REAL) / CAST(p.ew2024 AS REAL) END               AS intensity_capita,
+    CASE WHEN COALESCE(p.ew2023,0) > 0
+         THEN CAST(b.verbrauch_mwh AS REAL) / CAST(p.ew2023 AS REAL) END               AS intensity_capita,
     CASE WHEN ST_Area(b.geom) > 0
-         THEN CAST(COALESCE(p.ew2024,0) AS REAL) / (ST_Area(b.geom) / 10000.0) END    AS ew_ha_2024,
+         THEN CAST(COALESCE(p.ew2023,0) AS REAL) / (ST_Area(b.geom) / 10000.0) END    AS ew_ha_2023,
     CASE
         WHEN {NON_ANC} = 0 THEN NULL
         WHEN {S['residential']} >= {S['commercial']} AND {S['residential']} >= {S['industrial']}
@@ -178,35 +194,64 @@ SELECT
     END                                             AS dominant_function,
     CASE WHEN {NON_ANC} = 0 THEN NULL
          ELSE MAX({S['residential']}, {S['commercial']}, {S['industrial']}, {S['public']}) / {NON_ANC}
-    END                                             AS dominant_share
+    END                                             AS dominant_share,
+    e.gas_mwh                                       AS gas_mwh,
+    e.gas_source                                    AS gas_source,
+    e.dh_mwh                                        AS dh_mwh,
+    e.dh_estimated_mwh                              AS dh_estimated_mwh,
+    e.el_heating_mwh                                AS el_heating_mwh,
+    e.oil_mwh                                       AS oil_mwh,
+    e.coal_mwh                                      AS coal_mwh,
+    e.wood_mwh                                      AS wood_mwh,
+    e.plan_heat_mwh                                 AS plan_heat_mwh,
+    e.electricity_target_mwh                        AS electricity_target_mwh,
+    e.heat_target_mwh                               AS heat_target_mwh,
+    e.heat_estimated_share                          AS heat_estimated_share,
+    e.block_status                                  AS block_status,
+    e.other_network                                 AS other_network,
+    e.heat_plan_missing                             AS heat_plan_missing
 FROM blocks b
 LEFT JOIN bld_summary s ON b.blknr = s.blknr
 LEFT JOIN pop_summary p ON b.blknr = p.blknr
+LEFT JOIN energy e ON b.blknr = e.blknr
 """
 
 
+# Columns of the energy table are selected without CAST: a CAST hides the column
+# type from GDAL, which then stores columns that start with NULL as text.
 def build_master() -> int:
     remove_gpkg(OUT)
     translate(OUT, WORK, OUT_LAYER, FINAL_SQL)
     ds = ogr.Open(str(OUT))
-    n = ds.GetLayerByName(OUT_LAYER).GetFeatureCount()
+    layer = ds.GetLayerByName(OUT_LAYER)
+    n = layer.GetFeatureCount()
+    text = [f.GetName() for f in layer.schema
+            if f.GetName().endswith("_mwh") and f.GetType() != ogr.OFTReal]
+    if text:
+        raise RuntimeError(f"not stored as numbers: {text}")
     ds = None
     return n
 
 
-# --- 5. record which source columns were used --------------------------------
+# --- 6. record which source columns were used --------------------------------
 def write_columns_used() -> str:
     manifest = json.loads((RAW / "manifest.json").read_text(encoding="utf-8"))
     rows = [
         ("verbrauch_mwh", "electricity", ELECTRICITY_COLUMN),
-        ("ew2024", "population", POPULATION_COLUMN),
+        ("ew2023", "population", POPULATION_COLUMN),
+        ("gas_mwh", "gas", GAS_COLUMN),
+        ("dh_mwh", "district_heating", DH_COLUMN),
+        ("plan_heat_mwh", "heat_density", "wd_mwh_ha"),
+        ("el_heating, oil, coal, wood, dh_estimated (_mwh)", "heat_sources", "ant_*"),
+        ("other_network", "heat_networks", "betr_wn_2025"),
+        ("other_network", "heat_local", "blocknr"),
         ("buildings (hoehe, geschosse, shape_area, efunktion_txt)", "buildings", "-"),
     ]
     lines = [f"Master table built {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC",
-             "", f"{'master column':<58}{'source layer':<14}{'source column':<20}downloaded (UTC)"]
+             "", f"{'master column':<58}{'source layer':<18}{'source column':<20}downloaded (UTC)"]
     for col, layer, src in rows:
         m = manifest[layer]
-        lines.append(f"{col:<58}{layer:<14}{src:<20}{m['downloaded_utc'][:10]}  ({m['typeName']})")
+        lines.append(f"{col:<58}{layer:<18}{src:<20}{m['downloaded_utc'][:10]}  ({m['typeName']})")
     text = "\n".join(lines) + "\n"
     COLUMNS_TXT.write_text(text, encoding="utf-8")
     return text
@@ -215,18 +260,20 @@ def write_columns_used() -> str:
 def main() -> None:
     INTERIM.mkdir(parents=True, exist_ok=True)
     MASTER.mkdir(parents=True, exist_ok=True)
-    print("1/5 function lookup")
+    print("1/6 function lookup")
     buckets = load_buckets()
     print(f"  {len(buckets)} function -> bucket mappings")
     check_coverage(buckets)
-    print("2/5 working database (centroids of ~954k buildings)")
+    print("2/6 working database (centroids of ~954k buildings)")
     build_work_db(buckets)
-    print("3/5 spatial aggregation")
+    print("3/6 spatial aggregation")
     aggregate()
-    print("4/5 master table")
+    print("4/6 block rules and energy targets")
+    add_energy()
+    print("5/6 master table")
     n = build_master()
     print(f"  {n} blocks -> {OUT.relative_to(ROOT)}")
-    print("5/5 columns used\n")
+    print("6/6 columns used\n")
     print(write_columns_used())
 
 

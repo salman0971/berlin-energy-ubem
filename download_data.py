@@ -41,8 +41,13 @@ LAYERS = {
     "electricity":      ("ua_stromverbrauch", "ua_stromverbrauch:a_verbrauchstromblock", "blknr"),
     "gas":              ("ua_gas", "ua_gas:a_sp08_10_3verbrauchgasblock", "blknr"),
     "district_heating": ("ua_fernwaerme", "ua_fernwaerme:a_verbrauchfwblock", "blknr"),
-    "population":       ("ua_einwohnerdichte_2024", "ua_einwohnerdichte_2024:ua_einwohnerdichte_2024", "schluessel"),
+    "population":       ("ua_einwohnerdichte_2023", "ua_einwohnerdichte_2023:einwohnerdichte2023", "schluessel"),
     "building_age":     ("ua_gebaeudealter", "ua_gebaeudealter:ua_gebaeudealter_baualter", "schluessel"),
+    # municipal heat plan, status-quo analysis
+    "heat_sources":     ("waermeplanung", "waermeplanung:bc_endenergie_hauptquelle", "blocknr"),
+    "heat_density":     ("waermeplanung", "waermeplanung:ba_waermeverbrauchsdichte", "blocknr"),
+    "heat_networks":    ("waermeplanung", "waermeplanung:ae_waermeversorgungsgeb_2025", "schl5"),
+    "heat_local":       ("waermeplanung", "waermeplanung:bu_nahwaermenetz", "schl5"),
 }
 
 
@@ -130,10 +135,11 @@ def main():
     for name in args.only or LAYERS:
         service, type_name, sort_key = LAYERS[name]
         out = RAW / f"{name}.gpkg"
-        if out.exists() and name in manifest and not args.force:
+        current = manifest.get(name, {}).get("typeName") == type_name
+        if out.exists() and current and not args.force:
             print(f"[{name}] already downloaded ({manifest[name]['features']} features), skipping")
             continue
-        if args.force and (PARTS / name).exists():
+        if (args.force or (name in manifest and not current)) and (PARTS / name).exists():
             shutil.rmtree(PARTS / name)
 
         print(f"[{name}] {type_name}")

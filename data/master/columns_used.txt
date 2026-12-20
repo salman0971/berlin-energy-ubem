@@ -1,6 +1,12 @@
-Master table built 2026-12-09 16:44 UTC
+Master table built 2026-12-20 15:50 UTC
 
-master column                                             source layer  source column       downloaded (UTC)
-verbrauch_mwh                                             electricity   verbrauch_mwh2023   2026-12-09  (ua_stromverbrauch:a_verbrauchstromblock)
-ew2024                                                    population    ew2024              2026-12-09  (ua_einwohnerdichte_2024:ua_einwohnerdichte_2024)
-buildings (hoehe, geschosse, shape_area, efunktion_txt)   buildings     -                   2026-12-09  (ua_gebaeudehoehen:gebaeudehoehen)
+master column                                             source layer      source column       downloaded (UTC)
+verbrauch_mwh                                             electricity       verbrauch_mwh2023   2026-12-09  (ua_stromverbrauch:a_verbrauchstromblock)
+ew2023                                                    population        ew2023              2026-12-20  (ua_einwohnerdichte_2023:einwohnerdichte2023)
+gas_mwh                                                   gas               verbrauch_mwh       2026-12-09  (ua_gas:a_sp08_10_3verbrauchgasblock)
+dh_mwh                                                    district_heating  verbrauch_mwh       2026-12-09  (ua_fernwaerme:a_verbrauchfwblock)
+plan_heat_mwh                                             heat_density      wd_mwh_ha           2026-12-20  (waermeplanung:ba_waermeverbrauchsdichte)
+el_heating, oil, coal, wood, dh_estimated (_mwh)          heat_sources      ant_*               2026-12-20  (waermeplanung:bc_endenergie_hauptquelle)
+other_network                                             heat_networks     betr_wn_2025        2026-12-20  (waermeplanung:ae_waermeversorgungsgeb_2025)
+other_network                                             heat_local        blocknr             2026-12-20  (waermeplanung:bu_nahwaermenetz)
+buildings (hoehe, geschosse, shape_area, efunktion_txt)   buildings         -                   2026-12-09  (ua_gebaeudehoehen:gebaeudehoehen)

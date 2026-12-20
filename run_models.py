@@ -41,12 +41,12 @@ CAT_FEATURES = ["dominant_function"]
 
 # 1. consumption: absolute size features are allowed
 CONSUMPTION_FEATURES = ["total_floor_area", "building_count", "mean_hoehe", *FA_COLS,
-                        "ew2024", "block_area"]
+                        "ew2023", "block_area"]
 # 2. intensity: size-independent only. total_floor_area and the absolute *_fa
 #    columns would rebuild the denominator; ancillary_share is left out because
 #    the five shares sum to 1.
 INTENSITY_FEATURES = ["residential_share", "commercial_share", "industrial_share",
-                      "public_share", "mean_hoehe", "ew_ha_2024", "dominant_share",
+                      "public_share", "mean_hoehe", "ew_ha_2023", "dominant_share",
                       "block_area", "building_count"]
 # 3. clustering: block character only, no consumption and no total size
 CLUSTER_FEATURES = [f"{b}_share" for b in BUCKETS] + ["mean_hoehe", "pop_per_floor",
@@ -136,7 +136,7 @@ def clustering(master: pd.DataFrame) -> None:
     df["intensity_floor"] = df["verbrauch_mwh"] / tfa
     for b in BUCKETS:
         df[f"{b}_share"] = (df[f"{b}_fa"] / tfa).fillna(0)
-    df["pop_per_floor"] = (df["ew2024"] / tfa).fillna(0)
+    df["pop_per_floor"] = (df["ew2023"] / tfa).fillna(0)
     df["bld_density"] = df["building_count"] / df["block_area"]
     df["_tfa"] = tfa
 
