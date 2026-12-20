@@ -1,4 +1,4 @@
-Master table built 2026-12-20 15:56 UTC
+Master table built 2026-12-20 16:12 UTC
 
 master column                                             source layer      source column       downloaded (UTC)
 verbrauch_mwh                                             electricity       verbrauch_mwh2023   2026-12-09  (ua_stromverbrauch:a_verbrauchstromblock)

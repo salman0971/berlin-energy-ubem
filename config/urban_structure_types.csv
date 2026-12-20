@@ -1,26 +1,26 @@
 typklar,typklar_en,urban_structure_type
-"Dichte Blockbebauung, geschlossener Hinterhof (1870er - 1918), 5 - 6-geschossig","Dense block development, closed rear courtyard (1870s - 1918), 5 - 6-storey","Gründerzeit, rear courtyard"
-"Geschlossene Blockbebauung, Hinterhof (1870er - 1918), 5-geschossig","Closed block development, rear courtyard (1870s - 1918), 5-storey","Gründerzeit, rear courtyard"
-"Geschlossene und halboffene Blockbebauung, Schmuck- und Gartenhof (1870er - 1918), 4-geschossig","Closed and semi-open block development, decorative and garden courtyard (1870s - 1918), 4-storey","Gründerzeit, garden courtyard"
-Villen und Stadtvillen mit parkartigen Gärten (überwiegend 1870er - 1945),Villas and town villas with park-like gardens (mostly 1870s - 1945),Villas
-"Blockrandbebauung mit Großhöfen (1920er - 1940er), 2 - 5-geschossig","Block-edge development with large quadrangles (1920s - 1940s), 2 - 5-storey",Interwar perimeter block
-"Parallele Zeilenbebauung mit architektonischem Zeilengrün (1920er - 1930er), 2 - 5-geschossig","Parallel row buildings with architectural green strips (1920s - 1930s), 2 - 5-storey",Interwar rows
-"Freie Zeilenbebauung mit landschaftlichem Siedlungsgrün (1950er - 1970er), 2 - 6-geschossig","Free row development, landscaped residential greenery (1950s - 1970s), 2 - 6-storey",Post-war rows
-"Entkernte Blockrandbebauung, Lückenschluss nach 1945","De-cored block development, post-war gap closure",Post-war infill
-"Heterogene, innerstädtische Mischbebauung, Lückenschluss nach 1945","Heterogeneous inner-city mixed development, post-war gap closure",Post-war infill
+"Dichte Blockbebauung, geschlossener Hinterhof (1870er - 1918), 5 - 6-geschossig","Dense block development, closed rear courtyard (1870s - 1918), 5 - 6-storey",Gründerzeit
+"Geschlossene Blockbebauung, Hinterhof (1870er - 1918), 5-geschossig","Closed block development, rear courtyard (1870s - 1918), 5-storey",Gründerzeit
+"Geschlossene und halboffene Blockbebauung, Schmuck- und Gartenhof (1870er - 1918), 4-geschossig","Closed and semi-open block development, decorative and garden courtyard (1870s - 1918), 4-storey",Gründerzeit
+"Blockrandbebauung mit Großhöfen (1920er - 1940er), 2 - 5-geschossig","Block-edge development with large quadrangles (1920s - 1940s), 2 - 5-storey",Interwar housing
+"Parallele Zeilenbebauung mit architektonischem Zeilengrün (1920er - 1930er), 2 - 5-geschossig","Parallel row buildings with architectural green strips (1920s - 1930s), 2 - 5-storey",Interwar housing
+"Entkernte Blockrandbebauung, Lückenschluss nach 1945","De-cored block development, post-war gap closure",Post-war housing
+"Freie Zeilenbebauung mit landschaftlichem Siedlungsgrün (1950er - 1970er), 2 - 6-geschossig","Free row development, landscaped residential greenery (1950s - 1970s), 2 - 6-storey",Post-war housing
+"Heterogene, innerstädtische Mischbebauung, Lückenschluss nach 1945","Heterogeneous inner-city mixed development, post-war gap closure",Post-war housing
 "Großsiedlung und Punkthochhäuser (1960er - 1990er), 4 - 11-geschossig und mehr","Large estate with tower high-rise buildings (1960s - 1990s), 4 - 11-storey and more",Large estates
 Geschosswohnungsbau der 1990er Jahre und jünger,Rental-flat buildings of the 1990s and later,Recent housing
-Freistehende Einfamilienhäuser mit Gärten,Detached single-family homes with yards,Detached houses
-Reihen- und Doppelhäuser mit Gärten,Row houses and duplex with yards,Terraced / semi-detached
-Dörfliche Mischbebauung,Village-like mixed development,Low-rise mixed
-"Verdichtung im Einzelhausgebiet, Mischbebauung mit Garten und halbprivater Umgrünung (1870er bis heute)","Densification in single-family home area, mixed development with yard and semi-private greening (1870s to present)",Low-rise mixed
-Wochenendhaus- und kleingartenähnliches Gebiet,Weekend cottage and allotment-garden-type area,Low-rise mixed
-"Gewerbe- und Industriegebiet, großflächiger Einzelhandel, dichte Bebauung","Commercial and industrial area, large-scale retail, dense development",Commercial / industrial
-"Gewerbe- und Industriegebiet, großflächiger Einzelhandel, geringe Bebauung","Commercial and industrial area, large-scale retail, sparse development",Commercial / industrial
-Kerngebiet,Core area,Mixed / core
-"Mischbebauung, halboffener und offener Schuppenhof, 2 - 4-geschossig","Mixed development, semi-open and open shed courtyard, 2 - 4-storey",Mixed / core
-"Mischgebiet ohne Wohngebietscharakter, dichte Bebauung","Non-residential mixed use area, dense development",Mixed / core
-"Mischgebiet ohne Wohngebietscharakter, geringe Bebauung","Non-residential mixed use area, sparse development",Mixed / core
+Freistehende Einfamilienhäuser mit Gärten,Detached single-family homes with yards,Single-family houses
+Reihen- und Doppelhäuser mit Gärten,Row houses and duplex with yards,Single-family houses
+Dörfliche Mischbebauung,Village-like mixed development,Villas / low-rise mixed
+"Verdichtung im Einzelhausgebiet, Mischbebauung mit Garten und halbprivater Umgrünung (1870er bis heute)","Densification in single-family home area, mixed development with yard and semi-private greening (1870s to present)",Villas / low-rise mixed
+Villen und Stadtvillen mit parkartigen Gärten (überwiegend 1870er - 1945),Villas and town villas with park-like gardens (mostly 1870s - 1945),Villas / low-rise mixed
+Wochenendhaus- und kleingartenähnliches Gebiet,Weekend cottage and allotment-garden-type area,Villas / low-rise mixed
+"Gewerbe- und Industriegebiet, großflächiger Einzelhandel, dichte Bebauung","Commercial and industrial area, large-scale retail, dense development",Commercial / mixed
+"Gewerbe- und Industriegebiet, großflächiger Einzelhandel, geringe Bebauung","Commercial and industrial area, large-scale retail, sparse development",Commercial / mixed
+Kerngebiet,Core area,Commercial / mixed
+"Mischbebauung, halboffener und offener Schuppenhof, 2 - 4-geschossig","Mixed development, semi-open and open shed courtyard, 2 - 4-storey",Commercial / mixed
+"Mischgebiet ohne Wohngebietscharakter, dichte Bebauung","Non-residential mixed use area, dense development",Commercial / mixed
+"Mischgebiet ohne Wohngebietscharakter, geringe Bebauung","Non-residential mixed use area, sparse development",Commercial / mixed
 Altbau-Schule (Baujahr vor 1945),Old school (built before 1945),Public buildings
 Hochschule und Forschung,University and research,Public buildings
 Kindertagesstätte,Children's day care centre,Public buildings

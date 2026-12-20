@@ -77,10 +77,10 @@ In scope, 23 % of the heat target is estimated.
 | `era_*` | share of residential buildings per era (to 1920, 1921–1950, 1951–1980, 1981–2000, 2001–2015) |
 | `detached_share`, `semi_detached_share`, `terraced_share`, `other_house_share` | share of residential buildings per house type |
 | `age_missing` | 1 = no building age data for the block |
-| `urban_structure_type` | one of 16 types, the one with the largest area in the block |
+| `urban_structure_type` | one of 10 types, the one with the largest area in the block |
 | `structure_type_share` | area share of that type in the block |
 
-- The 51 types in the population layer (`typklar`) are grouped into 16 in
+- The 51 types in the population layer (`typklar`) are grouped into 10 in
   `config/urban_structure_types.csv`.
 - Both layers describe sub-blocks. They are matched to blocks by block number, or
   by location where the block numbers differ.
