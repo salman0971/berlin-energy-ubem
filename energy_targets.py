@@ -35,10 +35,11 @@ ESTIMATED = {"el_heating_mwh": "ant_elektr", "oil_mwh": "ant_oel",
 
 IN_SCOPE = "in scope"
 
-# An inhabited block below this heat use has heat missing in the sources. Used
-# as a plausibility check only, not as a target or a model input.
-MIN_HEAT_KWH_M2 = 20
-MIN_RESIDENTS = 50
+# Plausibility checks only, not targets or model inputs.
+MIN_RESIDENTS = 50         # blocks with at least this many count as inhabited
+MIN_HEAT_KWH_M2 = 20       # inhabited and below: heat missing in the sources
+MAX_HEAT_KWH_M2 = 500      # above: fuel of heating plants or industrial processes
+MIN_FLOOR_M2_PERSON = 15   # inhabited and below: buildings missing in the building layer
 
 
 def read(raw, layer, columns=None):
@@ -116,14 +117,18 @@ def build_energy(raw, blocks: pd.DataFrame) -> pd.DataFrame:
     el_conflict = df["el_heating_mwh"] >= df["el_mwh"]
 
     heat = df["gas_mwh"] + df["dh_mwh"] + estimated
-    too_low = (residents >= MIN_RESIDENTS) & (heat * 1000 < MIN_HEAT_KWH_M2 * floor_area)
+    inhabited = residents >= MIN_RESIDENTS
+    too_low = inhabited & (heat * 1000 < MIN_HEAT_KWH_M2 * floor_area)
+    buildings_missing = inhabited & (floor_area < MIN_FLOOR_M2_PERSON * residents)
+    too_high = heat * 1000 > MAX_HEAT_KWH_M2 * floor_area
 
     df["block_status"] = np.select(
         [buildings == 0, ~(df["el_mwh"] > 0), hidden, df["gas_mwh"].isna(), dh_gap,
-         el_conflict, too_low],
+         el_conflict, too_low, buildings_missing, too_high],
         ["no buildings", "no electricity figure", "gas hidden (privacy)",
          "gas unknown", "district heating gap",
-         "electric heating above metered electricity", "heat implausibly low"],
+         "electric heating above metered electricity", "heat implausibly low",
+         "buildings missing", "heat implausibly high"],
         default=IN_SCOPE)
 
     scope = df["block_status"] == IN_SCOPE

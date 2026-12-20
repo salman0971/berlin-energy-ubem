@@ -1,4 +1,4 @@
-"""Building age, house types and urban structure type per block.
+"""District, building age, house types and urban structure type per block.
 
 Used by clean_data.py. Both source layers describe sub-blocks; they are assigned
 to blocks by the block number in their key, or by location where the block
@@ -68,8 +68,17 @@ def structure_type(raw, blocks, mapping_csv) -> pd.DataFrame:
     return area[["urban_structure_type", "structure_type_share"]]
 
 
+def district(raw, blocks) -> pd.Series:
+    """Name of the district (Bezirk) each block lies in."""
+    areas = gpd.read_file(raw / "gas_districts.gpkg")[["bezirk", "geometry"]]
+    points = blocks.set_index("blknr").copy()
+    points["geometry"] = points.representative_point()
+    return gpd.sjoin(points, areas, how="left", predicate="within")["bezirk"].rename("district")
+
+
 def build_character(raw, blocks: gpd.GeoDataFrame, mapping_csv) -> pd.DataFrame:
     df = blocks[["blknr"]].set_index("blknr")
+    df = df.join(district(raw, blocks))
     df = df.join(structure_type(raw, blocks, mapping_csv)).join(building_age(raw, blocks))
     df["age_buildings"] = df["age_buildings"].fillna(0).astype(int)
     df["age_missing"] = (df["age_buildings"] == 0).astype(int)

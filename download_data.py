@@ -43,6 +43,9 @@ LAYERS = {
     "district_heating": ("ua_fernwaerme", "ua_fernwaerme:a_verbrauchfwblock", "blknr"),
     "population":       ("ua_einwohnerdichte_2023", "ua_einwohnerdichte_2023:einwohnerdichte2023", "schluessel"),
     "building_age":     ("ua_gebaeudealter", "ua_gebaeudealter:ua_gebaeudealter_baualter", "schluessel"),
+    # official totals per district, for the district check
+    "gas_districts":    ("ua_gas", "ua_gas:b_sp08_10_3verbrauchgasbez", "id_bezirk"),
+    "dh_districts":     ("ua_fernwaerme", "ua_fernwaerme:b_verbrauchfwbez", "id_bezirk"),
     # municipal heat plan, status-quo analysis
     "heat_sources":     ("waermeplanung", "waermeplanung:bc_endenergie_hauptquelle", "blocknr"),
     "heat_density":     ("waermeplanung", "waermeplanung:ba_waermeverbrauchsdichte", "blocknr"),

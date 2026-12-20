@@ -39,6 +39,7 @@ WORK = INTERIM / "work.gpkg"
 OUT = MASTER / "master_table.gpkg"
 OUT_LAYER = "master_table"
 COLUMNS_TXT = MASTER / "columns_used.txt"
+DISTRICT_TOTALS = MASTER / "district_totals.csv"
 EPSG = "EPSG:25833"
 
 POPULATION_COLUMN = "ew2023"
@@ -173,6 +174,16 @@ def add_character() -> None:
           f"{(character['age_missing'] == 0).sum()} with building age")
 
 
+def write_district_totals() -> None:
+    """Official gas and district heating use per district in 2023, in GWh."""
+    gas = gpd.read_file(RAW / "gas_districts.gpkg", ignore_geometry=True)
+    dh = gpd.read_file(RAW / "dh_districts.gpkg", ignore_geometry=True)
+    totals = gas[["bezirk", "j2023g"]].merge(dh[["bezirk", "j2023g"]], on="bezirk",
+                                             suffixes=("_gas", "_dh"), validate="1:1")
+    totals.columns = ["district", "gas_gwh", "dh_gwh"]
+    totals.to_csv(DISTRICT_TOTALS, index=False)
+
+
 # --- 6. final master table (all blocks, LEFT JOIN, derived columns) ----------
 S = {k: f"COALESCE(s.{k}_fa,0)" for k in ("residential", "commercial", "industrial", "public")}
 NON_ANC = f"({S['residential']} + {S['commercial']} + {S['industrial']} + {S['public']})"
@@ -226,6 +237,7 @@ SELECT
     e.block_status                                  AS block_status,
     e.other_network                                 AS other_network,
     e.heat_plan_missing                             AS heat_plan_missing,
+    c.district                                      AS district,
     c.urban_structure_type                          AS urban_structure_type,
     c.structure_type_share                          AS structure_type_share,
     c.age_buildings                                 AS age_buildings,
@@ -277,6 +289,7 @@ def write_columns_used() -> str:
         ("el_heating, oil, coal, wood, dh_estimated (_mwh)", "heat_sources", "ant_*"),
         ("other_network", "heat_networks", "betr_wn_2025"),
         ("other_network", "heat_local", "blocknr"),
+        ("district", "gas_districts", "bezirk"),
         ("urban_structure_type", "population", "typklar"),
         ("mean_construction_year, era_*", "building_age", "x_bis_1900 ... "),
         ("detached/semi_detached/terraced/other_house_share", "building_age", "house types"),
@@ -307,6 +320,7 @@ def main() -> None:
     add_energy()
     print("5/7 building age and urban structure type")
     add_character()
+    write_district_totals()
     print("6/7 master table")
     n = build_master()
     print(f"  {n} blocks -> {OUT.relative_to(ROOT)}")
