@@ -1,0 +1,6 @@
+Master table built 2026-12-09 16:44 UTC
+
+master column                                             source layer  source column       downloaded (UTC)
+verbrauch_mwh                                             electricity   verbrauch_mwh2023   2026-12-09  (ua_stromverbrauch:a_verbrauchstromblock)
+ew2024                                                    population    ew2024              2026-12-09  (ua_einwohnerdichte_2024:ua_einwohnerdichte_2024)
+buildings (hoehe, geschosse, shape_area, efunktion_txt)   buildings     -                   2026-12-09  (ua_gebaeudehoehen:gebaeudehoehen)

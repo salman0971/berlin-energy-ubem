@@ -1,0 +1,198 @@
+efunktion_txt,bucket
+Residential dwelling,residential
+Residential building,residential
+Residential building incl. trade and service use,residential
+Residential building incl. commercial and industrial use,residential
+Residential building incl. public use,residential
+Residential accommodation,residential
+Mixed-use building incl. residential use,residential
+Building for accommodation,residential
+Weekend home,residential
+Holiday home,residential
+"Halls of residence for students, pupils",residential
+Nurses’ residence,residential
+Forester’s lodge,residential
+Agricultural and forestry residential building,residential
+Building for business or trade use,commercial
+Building for trade and service use,commercial
+Trade and service building incl. residential use,commercial
+Office building,commercial
+Commercial building,commercial
+Shop,commercial
+Shopping centre,commercial
+Department store,commercial
+Market hall,commercial
+Kiosk,commercial
+"Hotel, motel, guesthouse",commercial
+Youth hostel,commercial
+Campsite building,commercial
+Restaurant,commercial
+Building used for catering,commercial
+Canteen,commercial
+Bank,commercial
+Insurance,commercial
+Petrol station,commercial
+Cinema,commercial
+Casino,commercial
+Bowling alley (nine-pin or ten-pin bowling),commercial
+Ballroom,commercial
+Event building,commercial
+Exhibition hall,commercial
+Leisure and entertainment centre,commercial
+Spa building,commercial
+Factory,industrial
+Workshop,industrial
+Commercial and industrial building,industrial
+Commercial and industrial building incl. residential use,industrial
+Other commercial or industrial building,industrial
+"Warehouse, storage shed, storehouse",industrial
+Storage building,industrial
+Supply storage building,industrial
+Supply building,industrial
+Cold store,industrial
+Power supply building,industrial
+Power generation plant,industrial
+Heating plant,industrial
+Gasworks,industrial
+Waterworks,industrial
+Water supply building,industrial
+Waste bunker,industrial
+Waste disposal building,industrial
+Waste treatment building,industrial
+Waste incineration building,industrial
+Sewage disposal building,industrial
+Sewage treatment plant building,industrial
+Pumping station,industrial
+Pumping station (not for water supply),industrial
+Telecommunications building,industrial
+"Radio, television",industrial
+Vehicle hall,industrial
+"Locomotive shed, depot",industrial
+Road maintenance depot,industrial
+Forwarding building,industrial
+Hangar,industrial
+Shipyard (hall),industrial
+Dock (hall),industrial
+General education school,public
+Vocational school,public
+School hostel,public
+"Crèche, kindergarten, day nursery",public
+"Building of a tertiary institution (college, university)",public
+Education and research building,public
+Research institute,public
+Research building,public
+Hospital,public
+Healthcare building,public
+"Sanatorium, nursing home, nursing facility",residential
+Retirement home,residential
+Senior citizens’ centre,public
+Medical bath building,public
+Children’s home,residential
+Homeless shelter,public
+Building for social use,public
+Building used for company social services,public
+Community hall,public
+Leisure centre,public
+"Leisure centre, clubhouse, village community centre, community centre",public
+Youth centre,public
+Recreational building,public
+Administration building,public
+Townhall,public
+Parliament,public
+Court,public
+Police,public
+Building used by law enforcement,public
+Prison,public
+Fire brigade,public
+Barracks,public
+Customs office,public
+"Embassy, Consulate",public
+Public use building,public
+Public use building incl. residential use,public
+Post office,public
+Church,public
+Chapel,public
+Synagogue,public
+Mosque,public
+Place of worship,public
+Building used for religious purposes,public
+Crematorium,public
+Mourning hall,public
+Cemetery building,public
+Museum,public
+Library,public
+"Theatre, opera",public
+Concert building,public
+Building used for cultural purposes,public
+Castle,public
+Fortification (fortified castle ruins),public
+"Sports hall, gymnasium",public
+Building used for sports,public
+Sports field building,public
+Stadium,public
+Indoor swimming pool,public
+Swimming pool building,public
+Building at an outdoor swimming pool facility,public
+Zoo building,public
+Zoo entrance building,public
+"Aquarium, terrarium, aviary",public
+Botanical garden entrance building,public
+Building in the botanical garden,public
+Greenhouse (botany),public
+Reception building,public
+City railway station building,public
+Railway station building,public
+Underground station building,public
+Bus station building,public
+Waiting hall,public
+"Signal box, block station",public
+Signalman’s house,public
+Operational building used for rail traffic,public
+Operational building of the goods station,public
+Operational building for air traffic,public
+Operational building for maritime transport,public
+Operational building used for road traffic,public
+Operational building relating to traffic facilities (general),public
+Operational building relating to the sluice,public
+Control tower,public
+Airport building,public
+Roofing,ancillary
+Garage,ancillary
+Carport,ancillary
+Building for parking,ancillary
+Car park,ancillary
+Parking level,ancillary
+Shed,ancillary
+Garden house,ancillary
+Greenhouse,ancillary
+"Greenhouse, mobile",ancillary
+Stable,ancillary
+Stable in the zoo,ancillary
+Stable for large animal husbandry,ancillary
+Barn,ancillary
+Barn and stable,ancillary
+Animal house,ancillary
+Agriculture and forestry building,ancillary
+Farm and forestry building,ancillary
+Agricultural and forestry residential and operational building,ancillary
+Boathouse,ancillary
+Toilet,ancillary
+Stand,ancillary
+Transformer,ancillary
+Transformer station,ancillary
+Building connected to underground lines,ancillary
+Water tank,ancillary
+Water tower,ancillary
+Chimney,ancillary
+Mast,ancillary
+"Broadcasting tower, radio tower, telecommunications tower",ancillary
+Observation tower,ancillary
+Windmill,ancillary
+Protective Bunker,ancillary
+Shelter,ancillary
+"Memorial, monument, memorial stone, statue",ancillary
+Town wall,ancillary
+Conservatory,ancillary
+"Overhead crane, bridge crane",ancillary
+Gantry crane,ancillary
+Sources do not allow for specification,ancillary

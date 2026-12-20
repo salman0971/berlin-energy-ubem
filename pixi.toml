@@ -1,0 +1,25 @@
+[workspace]
+channels = ['conda-forge']
+name = "berlin-energy-ubem"
+platforms = ['osx-arm64', 'win-64', 'linux-64']
+version = "0.1.0"
+
+[tasks]
+download = "python download_data.py"
+clean = "python clean_data.py"
+models = "python run_models.py"
+all = { depends-on = ["download", "clean", "models"] }
+
+[dependencies]
+python = "3.12.*"
+gdal = ">=3.13.3,<4"
+pandas = ">=3.1.2,<4"
+numpy = ">=2.5.5,<3"
+scikit-learn = ">=1.9.1,<2"
+xgboost = ">=3.4.2,<4"
+geopandas = ">=1.2.1,<2"
+pyogrio = ">=0.13.0,<0.14"
+matplotlib = ">=3.11.2,<4"
+seaborn = ">=0.13.2,<0.14"
+shap = ">=0.54.1,<0.55"
+requests = ">=2.34.2,<3"

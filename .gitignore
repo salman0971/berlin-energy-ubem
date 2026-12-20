@@ -1,0 +1,15 @@
+# environment
+.pixi/
+__pycache__/
+*.pyc
+
+# raw downloads are fetched by download_data.py, never committed
+data/raw/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# scratch output of clean_data.py
+data/interim/

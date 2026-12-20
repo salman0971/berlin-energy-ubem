@@ -1,0 +1,234 @@
+#!/usr/bin/env python
+"""Build the block-level master table from the raw downloads.
+
+Aggregates buildings and residents to Berlin's building blocks and joins them
+with the electricity consumption. Needs no internet; run download_data.py first.
+
+    pixi run python clean_data.py
+
+Reads:  data/raw/{buildings,electricity,population}.gpkg, config/function_buckets.csv
+Writes: data/interim/work.gpkg              (scratch, not committed)
+        data/master/master_table.gpkg       (layer: master_table)
+        data/master/columns_used.txt        (which source column feeds what)
+"""
+import csv
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+from osgeo import gdal, ogr
+
+gdal.UseExceptions()
+
+ROOT = Path(__file__).resolve().parent
+RAW = ROOT / "data" / "raw"
+INTERIM = ROOT / "data" / "interim"
+MASTER = ROOT / "data" / "master"
+BUCKETS_CSV = ROOT / "config" / "function_buckets.csv"
+WORK = INTERIM / "work.gpkg"
+OUT = MASTER / "master_table.gpkg"
+OUT_LAYER = "master_table"
+COLUMNS_TXT = MASTER / "columns_used.txt"
+EPSG = "EPSG:25833"
+
+# Source column for each value in the master table. The baseline uses the
+# 2023 electricity figures.
+ELECTRICITY_COLUMN = "verbrauch_mwh2023"
+POPULATION_COLUMN = "ew2024"
+
+
+def remove_gpkg(path: Path) -> None:
+    for p in (path, Path(f"{path}-wal"), Path(f"{path}-shm")):
+        p.unlink(missing_ok=True)
+
+
+def translate(dst: Path, src: Path, layer: str, sql: str, append: bool = False) -> None:
+    gdal.VectorTranslate(
+        str(dst), str(src),
+        options=gdal.VectorTranslateOptions(
+            format="GPKG", layerName=layer, SQLStatement=sql, SQLDialect="SQLITE",
+            dstSRS=EPSG, accessMode="append" if append else None))
+
+
+# --- 1. function lookup ------------------------------------------------------
+def load_buckets() -> dict[str, str]:
+    buckets = {}
+    with open(BUCKETS_CSV, encoding="utf-8") as f:
+        reader = csv.reader(f)
+        next(reader)  # header
+        for row in reader:
+            if row:
+                name = (",".join(row[:-1]) if len(row) > 2 else row[0]).strip()
+                buckets[name] = row[-1].strip()
+    return buckets
+
+
+def check_coverage(buckets: dict[str, str]) -> None:
+    ds = gdal.OpenEx(str(RAW / "buildings.gpkg"), gdal.OF_VECTOR)
+    res = ds.ExecuteSQL("SELECT DISTINCT TRIM(efunktion_txt) AS f FROM buildings "
+                        "WHERE efunktion_txt IS NOT NULL")
+    unmapped = sorted(feat.GetField(0) for feat in res if feat.GetField(0) not in buckets)
+    ds.ReleaseResultSet(res)
+    if unmapped:
+        print(f"  WARNING: {len(unmapped)} function value(s) not in the CSV (-> ancillary):")
+        for u in unmapped:
+            print(f"    [{u}]")
+    else:
+        print("  all function values are covered by the CSV")
+
+
+def bucket_case(buckets: dict[str, str]) -> str:
+    def esc(s: str) -> str:
+        return s.replace("'", "''")
+    lines = [f"WHEN TRIM(efunktion_txt) = '{esc(n)}' THEN '{b}'" for n, b in buckets.items()]
+    return "CASE " + " ".join(lines) + " ELSE 'ancillary' END"
+
+
+# --- 2. working database: blocks, building centroids, population centroids --
+def build_work_db(buckets: dict[str, str]) -> None:
+    remove_gpkg(WORK)
+    translate(WORK, RAW / "electricity.gpkg", "blocks",
+              f'SELECT geom, blknr, "{ELECTRICITY_COLUMN}" AS verbrauch_mwh FROM electricity')
+    print("  blocks written")
+    translate(WORK, RAW / "buildings.gpkg", "bld", f"""
+        SELECT ST_Centroid(ST_MakeValid(geom)) AS geom,
+               hoehe,
+               shape_area * COALESCE(NULLIF(CAST(geschosse AS INTEGER), 0), 1) AS total_floor_area,
+               {bucket_case(buckets)} AS function_bucket
+        FROM buildings WHERE geom IS NOT NULL""", append=True)
+    print("  building centroids written")
+    translate(WORK, RAW / "population.gpkg", "pop", f"""
+        SELECT ST_Centroid(ST_MakeValid(geom)) AS geom, "{POPULATION_COLUMN}" AS ew2024
+        FROM population WHERE geom IS NOT NULL""", append=True)
+    print("  population centroids written")
+
+
+# --- 3. centroid-in-block aggregation (rtree prefilter + exact ST_Within) ----
+RTREE_JOIN = """
+JOIN blocks b ON b.fid IN (
+    SELECT id FROM rtree_blocks_geom
+    WHERE ST_MinX({a}.geom) <= maxx AND ST_MaxX({a}.geom) >= minx
+      AND ST_MinY({a}.geom) <= maxy AND ST_MaxY({a}.geom) >= miny)
+AND ST_Within({a}.geom, b.geom)"""
+
+BLD_SUMMARY = f"""
+CREATE TABLE bld_summary AS
+SELECT b.blknr AS blknr,
+       COUNT(*)                AS building_count,
+       SUM(c.total_floor_area) AS total_floor_area,
+       AVG(c.hoehe)            AS mean_hoehe,
+       SUM(CASE WHEN c.function_bucket='residential' THEN c.total_floor_area ELSE 0 END) AS residential_fa,
+       SUM(CASE WHEN c.function_bucket='commercial'  THEN c.total_floor_area ELSE 0 END) AS commercial_fa,
+       SUM(CASE WHEN c.function_bucket='industrial'  THEN c.total_floor_area ELSE 0 END) AS industrial_fa,
+       SUM(CASE WHEN c.function_bucket='public'      THEN c.total_floor_area ELSE 0 END) AS public_fa,
+       SUM(CASE WHEN c.function_bucket='ancillary'   THEN c.total_floor_area ELSE 0 END) AS ancillary_fa
+FROM bld c {RTREE_JOIN.format(a='c')}
+GROUP BY b.blknr"""
+
+POP_SUMMARY = f"""
+CREATE TABLE pop_summary AS
+SELECT b.blknr AS blknr, SUM(p.ew2024) AS ew2024
+FROM pop p {RTREE_JOIN.format(a='p')}
+GROUP BY b.blknr"""
+
+
+def aggregate() -> None:
+    ds = gdal.OpenEx(str(WORK), gdal.OF_VECTOR | gdal.OF_UPDATE)
+    ds.ExecuteSQL(BLD_SUMMARY)
+    print("  building summary done")
+    ds.ExecuteSQL(POP_SUMMARY)
+    print("  population summary done")
+    ds = None
+
+
+# --- 4. final master table (all blocks, LEFT JOIN, derived columns) ----------
+S = {k: f"COALESCE(s.{k}_fa,0)" for k in ("residential", "commercial", "industrial", "public")}
+NON_ANC = f"({S['residential']} + {S['commercial']} + {S['industrial']} + {S['public']})"
+
+FINAL_SQL = f"""
+SELECT
+    b.geom AS geom,
+    b.blknr AS blknr,
+    CAST(b.verbrauch_mwh AS REAL)                   AS verbrauch_mwh,
+    CAST(COALESCE(s.building_count, 0) AS INTEGER)  AS building_count,
+    CAST(COALESCE(s.total_floor_area, 0) AS REAL)   AS total_floor_area,
+    CAST(s.mean_hoehe AS REAL)                      AS mean_hoehe,
+    CAST({S['residential']} AS REAL)                AS residential_fa,
+    CAST({S['commercial']} AS REAL)                 AS commercial_fa,
+    CAST({S['industrial']} AS REAL)                 AS industrial_fa,
+    CAST({S['public']} AS REAL)                     AS public_fa,
+    CAST(COALESCE(s.ancillary_fa, 0) AS REAL)       AS ancillary_fa,
+    CAST(COALESCE(p.ew2024, 0) AS INTEGER)          AS ew2024,
+    ST_Area(b.geom)                                 AS block_area,
+    CASE WHEN ST_Area(b.geom) > 0
+         THEN CAST(b.verbrauch_mwh AS REAL) / ST_Area(b.geom) END                     AS intensity_land,
+    CASE WHEN COALESCE(s.total_floor_area,0) > 0
+         THEN CAST(b.verbrauch_mwh AS REAL) / CAST(s.total_floor_area AS REAL) END     AS intensity_floor,
+    CASE WHEN COALESCE(p.ew2024,0) > 0
+         THEN CAST(b.verbrauch_mwh AS REAL) / CAST(p.ew2024 AS REAL) END               AS intensity_capita,
+    CASE WHEN ST_Area(b.geom) > 0
+         THEN CAST(COALESCE(p.ew2024,0) AS REAL) / (ST_Area(b.geom) / 10000.0) END    AS ew_ha_2024,
+    CASE
+        WHEN {NON_ANC} = 0 THEN NULL
+        WHEN {S['residential']} >= {S['commercial']} AND {S['residential']} >= {S['industrial']}
+         AND {S['residential']} >= {S['public']} THEN 'residential'
+        WHEN {S['commercial']} >= {S['industrial']} AND {S['commercial']} >= {S['public']} THEN 'commercial'
+        WHEN {S['industrial']} >= {S['public']} THEN 'industrial'
+        ELSE 'public'
+    END                                             AS dominant_function,
+    CASE WHEN {NON_ANC} = 0 THEN NULL
+         ELSE MAX({S['residential']}, {S['commercial']}, {S['industrial']}, {S['public']}) / {NON_ANC}
+    END                                             AS dominant_share
+FROM blocks b
+LEFT JOIN bld_summary s ON b.blknr = s.blknr
+LEFT JOIN pop_summary p ON b.blknr = p.blknr
+"""
+
+
+def build_master() -> int:
+    remove_gpkg(OUT)
+    translate(OUT, WORK, OUT_LAYER, FINAL_SQL)
+    ds = ogr.Open(str(OUT))
+    n = ds.GetLayerByName(OUT_LAYER).GetFeatureCount()
+    ds = None
+    return n
+
+
+# --- 5. record which source columns were used --------------------------------
+def write_columns_used() -> str:
+    manifest = json.loads((RAW / "manifest.json").read_text(encoding="utf-8"))
+    rows = [
+        ("verbrauch_mwh", "electricity", ELECTRICITY_COLUMN),
+        ("ew2024", "population", POPULATION_COLUMN),
+        ("buildings (hoehe, geschosse, shape_area, efunktion_txt)", "buildings", "-"),
+    ]
+    lines = [f"Master table built {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC",
+             "", f"{'master column':<58}{'source layer':<14}{'source column':<20}downloaded (UTC)"]
+    for col, layer, src in rows:
+        m = manifest[layer]
+        lines.append(f"{col:<58}{layer:<14}{src:<20}{m['downloaded_utc'][:10]}  ({m['typeName']})")
+    text = "\n".join(lines) + "\n"
+    COLUMNS_TXT.write_text(text, encoding="utf-8")
+    return text
+
+
+def main() -> None:
+    INTERIM.mkdir(parents=True, exist_ok=True)
+    MASTER.mkdir(parents=True, exist_ok=True)
+    print("1/5 function lookup")
+    buckets = load_buckets()
+    print(f"  {len(buckets)} function -> bucket mappings")
+    check_coverage(buckets)
+    print("2/5 working database (centroids of ~954k buildings)")
+    build_work_db(buckets)
+    print("3/5 spatial aggregation")
+    aggregate()
+    print("4/5 master table")
+    n = build_master()
+    print(f"  {n} blocks -> {OUT.relative_to(ROOT)}")
+    print("5/5 columns used\n")
+    print(write_columns_used())
+
+
+if __name__ == "__main__":
+    main()
