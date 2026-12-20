@@ -25,7 +25,7 @@ pixi run models     # train and compare the four models   -> results/
 | Script | What it does |
 |---|---|
 | `download_data.py` | Downloads ten layers from `gdi.berlin.de` WFS in EPSG:25833, paged and resumable. Writes `data/raw/manifest.json` (URL, date, feature count, SHA-256). |
-| `clean_data.py` | 1. Buildings: floor area = footprint × storeys (missing/0 storeys → 1); function bucket from `config/function_buckets.csv`; centroids.<br>2. Population: centroids.<br>3. Assigns centroids to blocks (R-tree prefilter + `ST_Within`) and aggregates per block.<br>4. Block rules and energy targets (`energy_targets.py`, see below).<br>5. Master table: all 16,390 blocks, with block area, intensities, population density, dominant function, carriers, status and targets. |
+| `clean_data.py` | 1. Buildings: floor area = footprint × storeys (missing/0 storeys → 1); function bucket from `config/function_buckets.csv`; centroids.<br>2. Population: centroids.<br>3. Assigns centroids to blocks (R-tree prefilter + `ST_Within`) and aggregates per block.<br>4. Block rules and energy targets (`energy_targets.py`, see below).<br>5. Building age, house types and urban structure type (`block_character.py`, see below).<br>6. Master table: all 16,390 blocks, with block area, intensities, population density, dominant function, carriers, status, targets and block character. |
 | `run_models.py` | Scope: blocks with buildings and consumption > 0 (12,533). Three analyses:<br>1. **Consumption model**: target `log1p(MWh)`. Linear, Random Forest, XGBoost and MLP on one 80/20 split (seed 42).<br>2. **Intensity model**: target `log1p(MWh / m² floor area)`, size-independent features only (function shares, height, population density, dominant share, block area, building count). Same four models and split.<br>3. **Typology clustering**: K-means (k = 6) on block character (function shares, height, residents per floor area, building density). Consumption is not used, so it can be compared across clusters afterwards. |
 
 Every run writes `data/master/columns_used.txt`, which lists the exact source
@@ -69,6 +69,25 @@ In scope, 23 % of the heat target is estimated.
   district heating layer does not cover.
 - No value is filled from another year.
 
+## Block character
+
+| Column | Contents |
+|---|---|
+| `mean_construction_year` | mean over the residential buildings, from the decade of each building |
+| `era_*` | share of residential buildings per era (to 1920, 1921–1950, 1951–1980, 1981–2000, 2001–2015) |
+| `detached_share`, `semi_detached_share`, `terraced_share`, `other_house_share` | share of residential buildings per house type |
+| `age_missing` | 1 = no building age data for the block |
+| `urban_structure_type` | one of 16 types, the one with the largest area in the block |
+| `structure_type_share` | area share of that type in the block |
+
+- The 51 types in the population layer (`typklar`) are grouped into 16 in
+  `config/urban_structure_types.csv`.
+- Both layers describe sub-blocks. They are matched to blocks by block number, or
+  by location where the block numbers differ.
+- Building age covers residential buildings up to 2015. In scope, 499 blocks have
+  no age data. Their age columns stay empty.
+- Counts of 1 to 3 buildings for 2011–2015 are published as a range and counted as 2.
+
 ## Data
 
 | Layer | WFS typeName | Year | Used for |
@@ -77,12 +96,12 @@ In scope, 23 % of the heat target is estimated.
 | Electricity | `ua_stromverbrauch:a_verbrauchstromblock` | 2023 (`verbrauch_mwh2023`) | block shapes, electricity |
 | Gas | `ua_gas:a_sp08_10_3verbrauchgasblock` | 2023 (`verbrauch_mwh`) | heat |
 | District heating | `ua_fernwaerme:a_verbrauchfwblock` | 2023 (`verbrauch_mwh`) | heat |
-| Population density | `ua_einwohnerdichte_2023:einwohnerdichte2023` | 2023 (`ew2023`) | residents |
+| Population density | `ua_einwohnerdichte_2023:einwohnerdichte2023` | 2023 (`ew2023`, `typklar`) | residents, urban structure type |
 | Heat use per hectare | `waermeplanung:ba_waermeverbrauchsdichte` | mean 2021–2023 | estimated carriers |
 | Energy shares | `waermeplanung:bc_endenergie_hauptquelle` | mean 2021–2023, chimney sweeps 2024 | estimated carriers, block rules |
 | Heat supply areas | `waermeplanung:ae_waermeversorgungsgeb_2025` | 2025 | `other_network` |
 | Local heat networks | `waermeplanung:bu_nahwaermenetz` | 2025 | `other_network` |
-| Building age | `ua_gebaeudealter:ua_gebaeudealter_baualter` | 2016 | downloaded, not used yet |
+| Building age | `ua_gebaeudealter:ua_gebaeudealter_baualter` | 2016 | building age, house types |
 
 The gas and district heating layers do not label their current column with a
 year. It is 2023: in the district layers of the same services, the column

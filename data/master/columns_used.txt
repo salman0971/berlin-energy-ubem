@@ -1,4 +1,4 @@
-Master table built 2026-12-20 15:50 UTC
+Master table built 2026-12-20 15:56 UTC
 
 master column                                             source layer      source column       downloaded (UTC)
 verbrauch_mwh                                             electricity       verbrauch_mwh2023   2026-12-09  (ua_stromverbrauch:a_verbrauchstromblock)
@@ -9,4 +9,7 @@ plan_heat_mwh                                             heat_density      wd_m
 el_heating, oil, coal, wood, dh_estimated (_mwh)          heat_sources      ant_*               2026-12-20  (waermeplanung:bc_endenergie_hauptquelle)
 other_network                                             heat_networks     betr_wn_2025        2026-12-20  (waermeplanung:ae_waermeversorgungsgeb_2025)
 other_network                                             heat_local        blocknr             2026-12-20  (waermeplanung:bu_nahwaermenetz)
+urban_structure_type                                      population        typklar             2026-12-20  (ua_einwohnerdichte_2023:einwohnerdichte2023)
+mean_construction_year, era_*                             building_age      x_bis_1900 ...      2026-12-09  (ua_gebaeudealter:ua_gebaeudealter_baualter)
+detached/semi_detached/terraced/other_house_share         building_age      house types         2026-12-09  (ua_gebaeudealter:ua_gebaeudealter_baualter)
 buildings (hoehe, geschosse, shape_area, efunktion_txt)   buildings         -                   2026-12-09  (ua_gebaeudehoehen:gebaeudehoehen)

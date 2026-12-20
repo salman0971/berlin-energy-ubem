@@ -2,12 +2,13 @@
 """Build the block-level master table from the raw downloads.
 
 Aggregates buildings and residents to Berlin's building blocks and joins them
-with electricity, gas, district heating and the heat plan (energy_targets.py).
+with electricity, gas, district heating and the heat plan (energy_targets.py)
+and with building age and urban structure type (block_character.py).
 Needs no internet; run download_data.py first.
 
     pixi run python clean_data.py
 
-Reads:  data/raw/*.gpkg, config/function_buckets.csv
+Reads:  data/raw/*.gpkg, config/function_buckets.csv, config/urban_structure_types.csv
 Writes: data/interim/work.gpkg              (scratch, not committed)
         data/master/master_table.gpkg       (layer: master_table)
         data/master/columns_used.txt        (which source column feeds what)
@@ -19,9 +20,11 @@ from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
+import geopandas as gpd
 import pandas as pd
 from osgeo import gdal, ogr
 
+from block_character import build_character
 from energy_targets import DH_COLUMN, ELECTRICITY_COLUMN, GAS_COLUMN, build_energy, report
 
 gdal.UseExceptions()
@@ -31,6 +34,7 @@ RAW = ROOT / "data" / "raw"
 INTERIM = ROOT / "data" / "interim"
 MASTER = ROOT / "data" / "master"
 BUCKETS_CSV = ROOT / "config" / "function_buckets.csv"
+STRUCTURE_TYPES_CSV = ROOT / "config" / "urban_structure_types.csv"
 WORK = INTERIM / "work.gpkg"
 OUT = MASTER / "master_table.gpkg"
 OUT_LAYER = "master_table"
@@ -157,7 +161,19 @@ def add_energy() -> None:
     report(energy)
 
 
-# --- 5. final master table (all blocks, LEFT JOIN, derived columns) ----------
+# --- 5. building age and urban structure type --------------------------------
+def add_character() -> None:
+    blocks = gpd.read_file(WORK, layer="blocks", columns=["blknr"])
+    character = build_character(RAW, blocks, STRUCTURE_TYPES_CSV)
+    with closing(sqlite3.connect(WORK)) as con:
+        character.to_sql("character", con, index=False)
+        con.execute("CREATE INDEX idx_character_blknr ON character (blknr)")
+        con.commit()
+    print(f"  {character['urban_structure_type'].notna().sum()} blocks with a structure type, "
+          f"{(character['age_missing'] == 0).sum()} with building age")
+
+
+# --- 6. final master table (all blocks, LEFT JOIN, derived columns) ----------
 S = {k: f"COALESCE(s.{k}_fa,0)" for k in ("residential", "commercial", "industrial", "public")}
 NON_ANC = f"({S['residential']} + {S['commercial']} + {S['industrial']} + {S['public']})"
 
@@ -209,11 +225,26 @@ SELECT
     e.heat_estimated_share                          AS heat_estimated_share,
     e.block_status                                  AS block_status,
     e.other_network                                 AS other_network,
-    e.heat_plan_missing                             AS heat_plan_missing
+    e.heat_plan_missing                             AS heat_plan_missing,
+    c.urban_structure_type                          AS urban_structure_type,
+    c.structure_type_share                          AS structure_type_share,
+    c.age_buildings                                 AS age_buildings,
+    c.mean_construction_year                        AS mean_construction_year,
+    c.era_to_1920                                   AS era_to_1920,
+    c.era_1921_1950                                 AS era_1921_1950,
+    c.era_1951_1980                                 AS era_1951_1980,
+    c.era_1981_2000                                 AS era_1981_2000,
+    c.era_2001_2015                                 AS era_2001_2015,
+    c.detached_share                                AS detached_share,
+    c.semi_detached_share                           AS semi_detached_share,
+    c.terraced_share                                AS terraced_share,
+    c.other_house_share                             AS other_house_share,
+    c.age_missing                                   AS age_missing
 FROM blocks b
 LEFT JOIN bld_summary s ON b.blknr = s.blknr
 LEFT JOIN pop_summary p ON b.blknr = p.blknr
 LEFT JOIN energy e ON b.blknr = e.blknr
+LEFT JOIN character c ON b.blknr = c.blknr
 """
 
 
@@ -226,14 +257,15 @@ def build_master() -> int:
     layer = ds.GetLayerByName(OUT_LAYER)
     n = layer.GetFeatureCount()
     text = [f.GetName() for f in layer.schema
-            if f.GetName().endswith("_mwh") and f.GetType() != ogr.OFTReal]
+            if (f.GetName().endswith(("_mwh", "_share", "_year")) or f.GetName().startswith("era_"))
+            and f.GetType() != ogr.OFTReal]
     if text:
         raise RuntimeError(f"not stored as numbers: {text}")
     ds = None
     return n
 
 
-# --- 6. record which source columns were used --------------------------------
+# --- 7. record which source columns were used --------------------------------
 def write_columns_used() -> str:
     manifest = json.loads((RAW / "manifest.json").read_text(encoding="utf-8"))
     rows = [
@@ -245,6 +277,9 @@ def write_columns_used() -> str:
         ("el_heating, oil, coal, wood, dh_estimated (_mwh)", "heat_sources", "ant_*"),
         ("other_network", "heat_networks", "betr_wn_2025"),
         ("other_network", "heat_local", "blocknr"),
+        ("urban_structure_type", "population", "typklar"),
+        ("mean_construction_year, era_*", "building_age", "x_bis_1900 ... "),
+        ("detached/semi_detached/terraced/other_house_share", "building_age", "house types"),
         ("buildings (hoehe, geschosse, shape_area, efunktion_txt)", "buildings", "-"),
     ]
     lines = [f"Master table built {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC",
@@ -260,20 +295,22 @@ def write_columns_used() -> str:
 def main() -> None:
     INTERIM.mkdir(parents=True, exist_ok=True)
     MASTER.mkdir(parents=True, exist_ok=True)
-    print("1/6 function lookup")
+    print("1/7 function lookup")
     buckets = load_buckets()
     print(f"  {len(buckets)} function -> bucket mappings")
     check_coverage(buckets)
-    print("2/6 working database (centroids of ~954k buildings)")
+    print("2/7 working database (centroids of ~954k buildings)")
     build_work_db(buckets)
-    print("3/6 spatial aggregation")
+    print("3/7 spatial aggregation")
     aggregate()
-    print("4/6 block rules and energy targets")
+    print("4/7 block rules and energy targets")
     add_energy()
-    print("5/6 master table")
+    print("5/7 building age and urban structure type")
+    add_character()
+    print("6/7 master table")
     n = build_master()
     print(f"  {n} blocks -> {OUT.relative_to(ROOT)}")
-    print("6/6 columns used\n")
+    print("7/7 columns used\n")
     print(write_columns_used())
 
 
