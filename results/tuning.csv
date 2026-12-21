@@ -1,836 +1,836 @@
 run,model,seed,held_out,alpha,total_ratio_electricity,total_ratio_heat,learning_rate_init,hidden_layer_sizes,min_samples_leaf,max_features,max_depth,reg_lambda,n_estimators,min_child_weight,learning_rate,colsample_bytree
-random_split,Linear,1,random 20 %,0.65793,1.0643,1.0395,,,,,,,,,,
-random_split,Linear,2,random 20 %,0.65793,1.0618,1.0374,,,,,,,,,,
-random_split,Linear,3,random 20 %,0.65793,1.0666,1.0371,,,,,,,,,,
-random_split,Linear,4,random 20 %,0.65793,1.0632,1.0417,,,,,,,,,,
-random_split,Linear,5,random 20 %,1.8738,1.0663,1.0406,,,,,,,,,,
-random_split,Neural Net (MLP),1,random 20 %,0.1,1.0498,1.0473,0.003,"(128, 64)",,,,,,,,
-random_split,Neural Net (MLP),2,random 20 %,0.1,1.0443,1.0272,0.0005,"(128, 64)",,,,,,,,
-random_split,Neural Net (MLP),3,random 20 %,0.1,1.0374,1.036,0.001,"(128, 64)",,,,,,,,
-random_split,Neural Net (MLP),4,random 20 %,0.1,1.0755,1.0277,0.003,"(64, 32, 16)",,,,,,,,
-random_split,Neural Net (MLP),5,random 20 %,0.1,1.0649,1.0386,0.0005,"(64, 32, 16)",,,,,,,,
-random_split,Random Forest,1,random 20 %,,1.0726,1.0473,,,2,0.5,20,,,,,
-random_split,Random Forest,2,random 20 %,,1.0674,1.0466,,,2,0.5,,,,,,
-random_split,Random Forest,3,random 20 %,,1.0724,1.0464,,,2,0.5,20,,,,,
-random_split,Random Forest,4,random 20 %,,1.0671,1.0457,,,2,0.5,20,,,,,
-random_split,Random Forest,5,random 20 %,,1.069,1.0456,,,2,0.5,,,,,,
-random_split,XGBoost,1,random 20 %,,1.0589,1.0363,,,,,8,5,400,10,0.03,0.8
-random_split,XGBoost,2,random 20 %,,1.063,1.0452,,,,,8,1,200,10,0.03,0.8
-random_split,XGBoost,3,random 20 %,,1.0696,1.0453,,,,,6,1,200,5,0.03,0.8
-random_split,XGBoost,4,random 20 %,,1.0613,1.0397,,,,,6,5,200,10,0.05,0.8
-random_split,XGBoost,5,random 20 %,,1.0679,1.0429,,,,,8,5,400,1,0.03,0.8
-district,Linear,1,Charlottenburg-Wilmersdorf,1.8738,1.0609,1.0376,,,,,,,,,,
-district,Linear,1,Friedrichshain-Kreuzberg,1.8738,1.0672,1.0378,,,,,,,,,,
-district,Linear,1,Lichtenberg,0.65793,1.0585,1.035,,,,,,,,,,
-district,Linear,1,Marzahn-Hellersdorf,0.65793,1.0518,1.0313,,,,,,,,,,
-district,Linear,1,Mitte,1.8738,1.0559,1.032,,,,,,,,,,
-district,Linear,1,Neukölln,1.8738,1.0604,1.0326,,,,,,,,,,
-district,Linear,1,Pankow,1.8738,1.058,1.033,,,,,,,,,,
-district,Linear,1,Reinickendorf,5.3367,1.0665,1.0348,,,,,,,,,,
-district,Linear,1,Spandau,5.3367,1.0619,1.035,,,,,,,,,,
-district,Linear,1,Steglitz-Zehlendorf,5.3367,1.063,1.032,,,,,,,,,,
-district,Linear,1,Tempelhof-Schöneberg,5.3367,1.0571,1.0284,,,,,,,,,,
-district,Linear,1,Treptow-Köpenick,5.3367,1.0583,1.0301,,,,,,,,,,
-district,Linear,2,Charlottenburg-Wilmersdorf,5.3367,1.0642,1.0434,,,,,,,,,,
-district,Linear,2,Friedrichshain-Kreuzberg,1.8738,1.0677,1.0424,,,,,,,,,,
-district,Linear,2,Lichtenberg,0.65793,1.0675,1.0427,,,,,,,,,,
-district,Linear,2,Marzahn-Hellersdorf,0.23101,1.0666,1.0386,,,,,,,,,,
-district,Linear,2,Mitte,0.65793,1.0651,1.04,,,,,,,,,,
-district,Linear,2,Neukölln,1.8738,1.0671,1.0448,,,,,,,,,,
-district,Linear,2,Pankow,1.8738,1.0674,1.0419,,,,,,,,,,
-district,Linear,2,Reinickendorf,1.8738,1.0714,1.0378,,,,,,,,,,
-district,Linear,2,Spandau,1.8738,1.0682,1.0334,,,,,,,,,,
-district,Linear,2,Steglitz-Zehlendorf,1.8738,1.0732,1.0314,,,,,,,,,,
-district,Linear,2,Tempelhof-Schöneberg,0.65793,1.0729,1.0301,,,,,,,,,,
-district,Linear,2,Treptow-Köpenick,1.8738,1.0677,1.0291,,,,,,,,,,
-district,Linear,3,Charlottenburg-Wilmersdorf,15.199,1.0597,1.0363,,,,,,,,,,
-district,Linear,3,Friedrichshain-Kreuzberg,5.3367,1.0612,1.0326,,,,,,,,,,
-district,Linear,3,Lichtenberg,0.65793,1.0624,1.0384,,,,,,,,,,
-district,Linear,3,Marzahn-Hellersdorf,1.8738,1.0593,1.0358,,,,,,,,,,
-district,Linear,3,Mitte,1.8738,1.0574,1.0416,,,,,,,,,,
-district,Linear,3,Neukölln,1.8738,1.0655,1.0468,,,,,,,,,,
-district,Linear,3,Pankow,1.8738,1.054,1.0384,,,,,,,,,,
-district,Linear,3,Reinickendorf,0.65793,1.0621,1.036,,,,,,,,,,
-district,Linear,3,Spandau,0.65793,1.0584,1.0345,,,,,,,,,,
-district,Linear,3,Steglitz-Zehlendorf,0.01,1.0611,1.0351,,,,,,,,,,
-district,Linear,3,Tempelhof-Schöneberg,0.081113,1.0651,1.0372,,,,,,,,,,
-district,Linear,3,Treptow-Köpenick,5.3367,1.0589,1.0373,,,,,,,,,,
-district,Linear,4,Charlottenburg-Wilmersdorf,1.8738,1.069,1.0299,,,,,,,,,,
-district,Linear,4,Friedrichshain-Kreuzberg,1.8738,1.0715,1.0293,,,,,,,,,,
-district,Linear,4,Lichtenberg,1.8738,1.0609,1.0315,,,,,,,,,,
-district,Linear,4,Marzahn-Hellersdorf,0.65793,1.0574,1.0269,,,,,,,,,,
-district,Linear,4,Mitte,1.8738,1.0552,1.0327,,,,,,,,,,
-district,Linear,4,Neukölln,1.8738,1.0588,1.0333,,,,,,,,,,
-district,Linear,4,Pankow,1.8738,1.0566,1.035,,,,,,,,,,
-district,Linear,4,Reinickendorf,5.3367,1.0602,1.038,,,,,,,,,,
-district,Linear,4,Spandau,15.199,1.0599,1.0393,,,,,,,,,,
-district,Linear,4,Steglitz-Zehlendorf,15.199,1.0604,1.0404,,,,,,,,,,
-district,Linear,4,Tempelhof-Schöneberg,15.199,1.0522,1.0365,,,,,,,,,,
-district,Linear,4,Treptow-Köpenick,15.199,1.0546,1.0387,,,,,,,,,,
-district,Linear,5,Charlottenburg-Wilmersdorf,0.65793,1.0394,1.0317,,,,,,,,,,
-district,Linear,5,Friedrichshain-Kreuzberg,0.65793,1.0439,1.0295,,,,,,,,,,
-district,Linear,5,Lichtenberg,1.8738,1.0339,1.0238,,,,,,,,,,
-district,Linear,5,Marzahn-Hellersdorf,1.8738,1.0402,1.0246,,,,,,,,,,
-district,Linear,5,Mitte,1.8738,1.0498,1.0329,,,,,,,,,,
-district,Linear,5,Neukölln,5.3367,1.0584,1.0384,,,,,,,,,,
-district,Linear,5,Pankow,1.8738,1.0588,1.0412,,,,,,,,,,
-district,Linear,5,Reinickendorf,1.8738,1.0689,1.0416,,,,,,,,,,
-district,Linear,5,Spandau,1.8738,1.0627,1.0368,,,,,,,,,,
-district,Linear,5,Steglitz-Zehlendorf,1.8738,1.0644,1.0368,,,,,,,,,,
-district,Linear,5,Tempelhof-Schöneberg,1.8738,1.0638,1.038,,,,,,,,,,
-district,Linear,5,Treptow-Köpenick,1.8738,1.0559,1.0367,,,,,,,,,,
-district,Neural Net (MLP),1,Charlottenburg-Wilmersdorf,0.1,1.0618,1.0291,0.003,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),1,Friedrichshain-Kreuzberg,0.1,1.0712,1.0327,0.003,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),1,Lichtenberg,0.1,1.048,1.016,0.003,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),1,Marzahn-Hellersdorf,0.1,1.0385,1.0343,0.0005,"(64,)",,,,,,,,
-district,Neural Net (MLP),1,Mitte,0.1,1.0413,1.0231,0.0005,"(64,)",,,,,,,,
-district,Neural Net (MLP),1,Neukölln,0.1,1.034,1.0256,0.0005,"(64,)",,,,,,,,
-district,Neural Net (MLP),1,Pankow,0.1,1.0667,1.025,0.003,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),1,Reinickendorf,0.1,1.0783,1.0291,0.003,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),1,Spandau,0.1,1.0544,1.032,0.003,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),1,Steglitz-Zehlendorf,0.1,1.0653,1.0435,0.0005,"(64,)",,,,,,,,
-district,Neural Net (MLP),1,Tempelhof-Schöneberg,0.1,1.0674,1.0153,0.003,"(64,)",,,,,,,,
-district,Neural Net (MLP),1,Treptow-Köpenick,0.1,1.0867,1.0407,0.003,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),2,Charlottenburg-Wilmersdorf,0.1,1.0595,1.0575,0.001,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),2,Friedrichshain-Kreuzberg,0.1,1.0558,1.0147,0.001,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),2,Lichtenberg,0.001,1.0656,1.0462,0.0005,"(64,)",,,,,,,,
-district,Neural Net (MLP),2,Marzahn-Hellersdorf,0.1,1.0713,1.0445,0.001,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),2,Mitte,0.1,1.0864,1.0619,0.001,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),2,Neukölln,0.1,1.032,1.0449,0.001,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),2,Pankow,0.1,1.0229,1.0413,0.001,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),2,Reinickendorf,0.1,1.0638,1.0385,0.0005,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),2,Spandau,0.1,1.0511,1.037,0.0005,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),2,Steglitz-Zehlendorf,0.01,1.0671,1.0472,0.003,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),2,Tempelhof-Schöneberg,0.1,1.0553,1.0357,0.001,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),2,Treptow-Köpenick,0.1,1.0791,1.0376,0.0005,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),3,Charlottenburg-Wilmersdorf,0.1,1.0781,1.0379,0.001,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),3,Friedrichshain-Kreuzberg,0.1,1.0626,1.0287,0.0005,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),3,Lichtenberg,0.1,1.063,1.0423,0.001,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),3,Marzahn-Hellersdorf,0.1,1.0434,1.0424,0.001,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),3,Mitte,0.1,1.06,1.038,0.0005,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),3,Neukölln,0.1,1.0601,1.036,0.0005,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),3,Pankow,0.1,1.0538,1.0437,0.001,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),3,Reinickendorf,0.1,1.049,1.031,0.001,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),3,Spandau,0.1,1.0564,1.0385,0.003,"(64,)",,,,,,,,
-district,Neural Net (MLP),3,Steglitz-Zehlendorf,0.1,1.0375,1.0412,0.003,"(64,)",,,,,,,,
-district,Neural Net (MLP),3,Tempelhof-Schöneberg,0.1,1.0811,1.0553,0.001,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),3,Treptow-Köpenick,0.1,1.0688,1.0364,0.003,"(64,)",,,,,,,,
-district,Neural Net (MLP),4,Charlottenburg-Wilmersdorf,0.1,1.0381,1.0311,0.003,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),4,Friedrichshain-Kreuzberg,0.1,1.0489,1.039,0.003,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),4,Lichtenberg,0.1,1.0599,1.0236,0.003,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),4,Marzahn-Hellersdorf,0.1,1.0291,1.0087,0.003,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),4,Mitte,0.1,1.0641,1.0518,0.003,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),4,Neukölln,0.1,1.0305,1.0288,0.003,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),4,Pankow,0.1,1.0364,1.0415,0.003,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),4,Reinickendorf,0.1,1.0589,1.0327,0.003,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),4,Spandau,0.1,1.0868,1.0229,0.003,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),4,Steglitz-Zehlendorf,0.1,1.0601,1.0422,0.003,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),4,Tempelhof-Schöneberg,0.1,1.0595,1.0332,0.003,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),4,Treptow-Köpenick,0.1,1.0343,1.0229,0.003,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),5,Charlottenburg-Wilmersdorf,0.1,1.0377,1.0254,0.0005,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),5,Friedrichshain-Kreuzberg,0.1,1.0342,1.0305,0.0005,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),5,Lichtenberg,0.0001,1.0238,1.0269,0.0005,"(64, 32)",,,,,,,,
-district,Neural Net (MLP),5,Marzahn-Hellersdorf,0.0001,1.0439,1.0329,0.0005,"(64, 32)",,,,,,,,
-district,Neural Net (MLP),5,Mitte,0.1,1.0488,1.0325,0.0005,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),5,Neukölln,0.1,1.066,1.0291,0.0005,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),5,Pankow,0.1,1.053,1.0404,0.0005,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),5,Reinickendorf,0.1,1.0446,1.0348,0.0005,"(64, 32, 16)",,,,,,,,
-district,Neural Net (MLP),5,Spandau,0.1,1.0623,1.0254,0.0005,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),5,Steglitz-Zehlendorf,0.1,1.0522,1.0265,0.0005,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),5,Tempelhof-Schöneberg,0.1,1.0534,1.0319,0.0005,"(128, 64)",,,,,,,,
-district,Neural Net (MLP),5,Treptow-Köpenick,0.1,1.048,1.0365,0.0005,"(64, 32, 16)",,,,,,,,
-district,Random Forest,1,Charlottenburg-Wilmersdorf,,1.0694,1.0499,,,2,0.5,20,,,,,
-district,Random Forest,1,Friedrichshain-Kreuzberg,,1.073,1.0526,,,4,0.5,,,,,,
-district,Random Forest,1,Lichtenberg,,1.0661,1.0474,,,4,0.5,,,,,,
-district,Random Forest,1,Marzahn-Hellersdorf,,1.0631,1.0449,,,2,0.5,20,,,,,
-district,Random Forest,1,Mitte,,1.0652,1.0468,,,4,0.5,,,,,,
-district,Random Forest,1,Neukölln,,1.0653,1.0462,,,4,0.5,20,,,,,
-district,Random Forest,1,Pankow,,1.0661,1.0442,,,2,0.5,20,,,,,
-district,Random Forest,1,Reinickendorf,,1.0707,1.0491,,,4,0.5,,,,,,
-district,Random Forest,1,Spandau,,1.065,1.0457,,,2,0.5,20,,,,,
-district,Random Forest,1,Steglitz-Zehlendorf,,1.0654,1.045,,,2,0.5,20,,,,,
-district,Random Forest,1,Tempelhof-Schöneberg,,1.0628,1.0451,,,2,0.5,20,,,,,
-district,Random Forest,1,Treptow-Köpenick,,1.063,1.0426,,,2,0.5,20,,,,,
-district,Random Forest,2,Charlottenburg-Wilmersdorf,,1.0725,1.0566,,,2,0.5,,,,,,
-district,Random Forest,2,Friedrichshain-Kreuzberg,,1.078,1.0557,,,2,0.5,,,,,,
-district,Random Forest,2,Lichtenberg,,1.0766,1.0534,,,2,0.5,,,,,,
-district,Random Forest,2,Marzahn-Hellersdorf,,1.0771,1.0526,,,2,0.5,,,,,,
-district,Random Forest,2,Mitte,,1.0795,1.0585,,,2,0.5,,,,,,
-district,Random Forest,2,Neukölln,,1.0822,1.0643,,,2,0.5,,,,,,
-district,Random Forest,2,Pankow,,1.0837,1.0598,,,2,0.5,,,,,,
-district,Random Forest,2,Reinickendorf,,1.0768,1.0521,,,2,0.5,,,,,,
-district,Random Forest,2,Spandau,,1.0772,1.0518,,,2,0.5,,,,,,
-district,Random Forest,2,Steglitz-Zehlendorf,,1.0762,1.0489,,,2,0.5,,,,,,
-district,Random Forest,2,Tempelhof-Schöneberg,,1.0763,1.0467,,,2,0.5,,,,,,
-district,Random Forest,2,Treptow-Köpenick,,1.0755,1.0461,,,2,0.5,,,,,,
-district,Random Forest,3,Charlottenburg-Wilmersdorf,,1.0703,1.0486,,,2,0.5,20,,,,,
-district,Random Forest,3,Friedrichshain-Kreuzberg,,1.0923,1.0606,,,2,0.3,,,,,,
-district,Random Forest,3,Lichtenberg,,1.0709,1.0478,,,2,0.5,20,,,,,
-district,Random Forest,3,Marzahn-Hellersdorf,,1.0915,1.0632,,,2,0.3,,,,,,
-district,Random Forest,3,Mitte,,1.077,1.0568,,,2,0.5,20,,,,,
-district,Random Forest,3,Neukölln,,1.0798,1.0591,,,2,0.5,20,,,,,
-district,Random Forest,3,Pankow,,1.0752,1.0531,,,2,0.5,20,,,,,
-district,Random Forest,3,Reinickendorf,,1.0767,1.0515,,,2,0.5,20,,,,,
-district,Random Forest,3,Spandau,,1.0757,1.0496,,,2,0.5,20,,,,,
-district,Random Forest,3,Steglitz-Zehlendorf,,1.0777,1.051,,,2,0.5,20,,,,,
-district,Random Forest,3,Tempelhof-Schöneberg,,1.0803,1.0578,,,2,0.5,20,,,,,
-district,Random Forest,3,Treptow-Köpenick,,1.0691,1.0496,,,2,0.5,20,,,,,
-district,Random Forest,4,Charlottenburg-Wilmersdorf,,1.075,1.045,,,2,0.5,20,,,,,
-district,Random Forest,4,Friedrichshain-Kreuzberg,,1.0766,1.0461,,,2,0.5,20,,,,,
-district,Random Forest,4,Lichtenberg,,1.0697,1.0456,,,4,0.5,,,,,,
-district,Random Forest,4,Marzahn-Hellersdorf,,1.0631,1.0424,,,2,0.5,20,,,,,
-district,Random Forest,4,Mitte,,1.0615,1.0477,,,2,0.5,20,,,,,
-district,Random Forest,4,Neukölln,,1.0591,1.045,,,2,0.5,20,,,,,
-district,Random Forest,4,Pankow,,1.0655,1.0464,,,2,0.5,20,,,,,
-district,Random Forest,4,Reinickendorf,,1.0653,1.0487,,,2,0.5,20,,,,,
-district,Random Forest,4,Spandau,,1.0623,1.0466,,,2,0.5,20,,,,,
-district,Random Forest,4,Steglitz-Zehlendorf,,1.066,1.0499,,,2,0.5,20,,,,,
-district,Random Forest,4,Tempelhof-Schöneberg,,1.0628,1.0504,,,2,0.5,20,,,,,
-district,Random Forest,4,Treptow-Köpenick,,1.0648,1.0487,,,4,0.5,,,,,,
-district,Random Forest,5,Charlottenburg-Wilmersdorf,,1.0548,1.0422,,,2,0.5,20,,,,,
-district,Random Forest,5,Friedrichshain-Kreuzberg,,1.0576,1.0435,,,2,0.5,,,,,,
-district,Random Forest,5,Lichtenberg,,1.0498,1.0373,,,2,0.5,,,,,,
-district,Random Forest,5,Marzahn-Hellersdorf,,1.051,1.0384,,,2,0.5,,,,,,
-district,Random Forest,5,Mitte,,1.0586,1.0445,,,2,0.5,,,,,,
-district,Random Forest,5,Neukölln,,1.0649,1.0484,,,2,0.5,,,,,,
-district,Random Forest,5,Pankow,,1.0676,1.0544,,,2,0.5,,,,,,
-district,Random Forest,5,Reinickendorf,,1.0711,1.0518,,,2,0.5,,,,,,
-district,Random Forest,5,Spandau,,1.0671,1.0497,,,2,0.5,,,,,,
-district,Random Forest,5,Steglitz-Zehlendorf,,1.0739,1.0479,,,2,0.5,,,,,,
-district,Random Forest,5,Tempelhof-Schöneberg,,1.0741,1.0561,,,2,0.5,20,,,,,
-district,Random Forest,5,Treptow-Köpenick,,1.0644,1.049,,,2,0.5,20,,,,,
-district,XGBoost,1,Charlottenburg-Wilmersdorf,,1.0607,1.0432,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,1,Friedrichshain-Kreuzberg,,1.0608,1.0437,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,1,Lichtenberg,,1.0585,1.0387,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,1,Marzahn-Hellersdorf,,1.0535,1.0389,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,1,Mitte,,1.0573,1.04,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,1,Neukölln,,1.0538,1.037,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,1,Pankow,,1.0626,1.0387,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,1,Reinickendorf,,1.0632,1.042,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,1,Spandau,,1.0626,1.039,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,1,Steglitz-Zehlendorf,,1.0644,1.0404,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,1,Tempelhof-Schöneberg,,1.0593,1.0401,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,1,Treptow-Köpenick,,1.0578,1.037,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,2,Charlottenburg-Wilmersdorf,,1.0574,1.0428,,,,,4,1,700,1,0.03,0.8
-district,XGBoost,2,Friedrichshain-Kreuzberg,,1.0739,1.0529,,,,,8,1,200,10,0.03,0.8
-district,XGBoost,2,Lichtenberg,,1.0727,1.0519,,,,,8,1,200,10,0.03,0.8
-district,XGBoost,2,Marzahn-Hellersdorf,,1.0612,1.0411,,,,,4,1,700,1,0.03,0.8
-district,XGBoost,2,Mitte,,1.0776,1.0586,,,,,8,1,200,10,0.03,0.8
-district,XGBoost,2,Neukölln,,1.0638,1.0558,,,,,4,1,700,1,0.03,0.8
-district,XGBoost,2,Pankow,,1.0655,1.0497,,,,,4,1,700,1,0.03,0.8
-district,XGBoost,2,Reinickendorf,,1.0609,1.0435,,,,,4,1,700,1,0.03,0.8
-district,XGBoost,2,Spandau,,1.0685,1.0457,,,,,8,1,200,10,0.03,0.8
-district,XGBoost,2,Steglitz-Zehlendorf,,1.0673,1.0467,,,,,8,1,200,10,0.03,0.8
-district,XGBoost,2,Tempelhof-Schöneberg,,1.0692,1.045,,,,,8,1,200,10,0.03,0.8
-district,XGBoost,2,Treptow-Köpenick,,1.0693,1.0425,,,,,8,1,200,10,0.03,0.8
-district,XGBoost,3,Charlottenburg-Wilmersdorf,,1.0594,1.0418,,,,,4,5,200,1,0.05,0.8
-district,XGBoost,3,Friedrichshain-Kreuzberg,,1.0615,1.0418,,,,,6,5,400,10,0.03,0.8
-district,XGBoost,3,Lichtenberg,,1.0611,1.0436,,,,,6,5,400,10,0.03,0.8
-district,XGBoost,3,Marzahn-Hellersdorf,,1.0625,1.0421,,,,,6,5,400,10,0.03,0.8
-district,XGBoost,3,Mitte,,1.0704,1.0575,,,,,4,5,200,1,0.05,0.8
-district,XGBoost,3,Neukölln,,1.0682,1.0576,,,,,4,1,200,5,0.05,0.8
-district,XGBoost,3,Pankow,,1.0654,1.0484,,,,,6,5,400,10,0.03,0.8
-district,XGBoost,3,Reinickendorf,,1.0671,1.0498,,,,,4,5,200,1,0.05,0.8
-district,XGBoost,3,Spandau,,1.0652,1.0427,,,,,6,5,400,10,0.03,0.8
-district,XGBoost,3,Steglitz-Zehlendorf,,1.0668,1.0519,,,,,4,1,200,5,0.05,0.8
-district,XGBoost,3,Tempelhof-Schöneberg,,1.0757,1.0532,,,,,6,5,400,10,0.03,0.8
-district,XGBoost,3,Treptow-Köpenick,,1.0645,1.0437,,,,,6,5,400,10,0.03,0.8
-district,XGBoost,4,Charlottenburg-Wilmersdorf,,1.0648,1.037,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,4,Friedrichshain-Kreuzberg,,1.0646,1.0386,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,4,Lichtenberg,,1.0558,1.0376,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,4,Marzahn-Hellersdorf,,1.0551,1.0343,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,4,Mitte,,1.0562,1.0412,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,4,Neukölln,,1.0512,1.0377,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,4,Pankow,,1.0575,1.0396,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,4,Reinickendorf,,1.0559,1.0413,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,4,Spandau,,1.0566,1.0393,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,4,Steglitz-Zehlendorf,,1.0593,1.0439,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,4,Tempelhof-Schöneberg,,1.0559,1.042,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,4,Treptow-Köpenick,,1.0543,1.0389,,,,,6,5,200,10,0.05,0.8
-district,XGBoost,5,Charlottenburg-Wilmersdorf,,1.0518,1.0408,,,,,8,5,400,1,0.03,0.8
-district,XGBoost,5,Friedrichshain-Kreuzberg,,1.0483,1.0389,,,,,8,5,400,1,0.03,0.8
-district,XGBoost,5,Lichtenberg,,1.032,1.0288,,,,,6,5,200,1,0.1,0.8
-district,XGBoost,5,Marzahn-Hellersdorf,,1.0408,1.0347,,,,,4,1,200,5,0.05,0.5
-district,XGBoost,5,Mitte,,1.0437,1.0319,,,,,6,5,700,5,0.03,0.8
-district,XGBoost,5,Neukölln,,1.0493,1.0364,,,,,6,5,700,5,0.03,0.8
-district,XGBoost,5,Pankow,,1.0527,1.0395,,,,,6,5,700,5,0.03,0.8
-district,XGBoost,5,Reinickendorf,,1.0555,1.0392,,,,,6,5,700,5,0.03,0.8
-district,XGBoost,5,Spandau,,1.0548,1.0373,,,,,6,5,700,5,0.03,0.8
-district,XGBoost,5,Steglitz-Zehlendorf,,1.0605,1.0368,,,,,6,5,700,5,0.03,0.8
-district,XGBoost,5,Tempelhof-Schöneberg,,1.0594,1.0461,,,,,6,5,700,5,0.03,0.8
-district,XGBoost,5,Treptow-Köpenick,,1.0622,1.0496,,,,,8,5,400,1,0.03,0.8
-structure_type,Linear,1,Commercial / mixed,1.8738,1.0589,1.0327,,,,,,,,,,
-structure_type,Linear,1,Gründerzeit,1.8738,1.0783,1.0427,,,,,,,,,,
-structure_type,Linear,1,Interwar housing,1.8738,1.0625,1.0313,,,,,,,,,,
-structure_type,Linear,1,Large estates,1.8738,1.0619,1.0325,,,,,,,,,,
-structure_type,Linear,1,Open land / infrastructure,1.8738,1.0522,1.031,,,,,,,,,,
-structure_type,Linear,1,Post-war housing,1.8738,1.0647,1.03,,,,,,,,,,
-structure_type,Linear,1,Public buildings,1.8738,1.0613,1.0331,,,,,,,,,,
-structure_type,Linear,1,Recent housing,0.65793,1.0574,1.0332,,,,,,,,,,
-structure_type,Linear,1,Single-family houses,0.01,1.0563,1.0351,,,,,,,,,,
-structure_type,Linear,1,Villas / low-rise mixed,1.8738,1.0638,1.0333,,,,,,,,,,
-structure_type,Linear,2,Commercial / mixed,1.8738,1.053,1.033,,,,,,,,,,
-structure_type,Linear,2,Gründerzeit,1.8738,1.0665,1.0424,,,,,,,,,,
-structure_type,Linear,2,Interwar housing,1.8738,1.0547,1.0324,,,,,,,,,,
-structure_type,Linear,2,Large estates,1.8738,1.0571,1.0287,,,,,,,,,,
-structure_type,Linear,2,Open land / infrastructure,0.01,1.0446,1.031,,,,,,,,,,
-structure_type,Linear,2,Post-war housing,1.8738,1.0564,1.032,,,,,,,,,,
-structure_type,Linear,2,Public buildings,1.8738,1.0526,1.0334,,,,,,,,,,
-structure_type,Linear,2,Recent housing,1.8738,1.0497,1.0334,,,,,,,,,,
-structure_type,Linear,2,Single-family houses,1.8738,1.0437,1.0373,,,,,,,,,,
-structure_type,Linear,2,Villas / low-rise mixed,5.3367,1.0541,1.0339,,,,,,,,,,
-structure_type,Linear,3,Commercial / mixed,1.8738,1.0593,1.0387,,,,,,,,,,
-structure_type,Linear,3,Gründerzeit,0.65793,1.0657,1.0452,,,,,,,,,,
-structure_type,Linear,3,Interwar housing,1.8738,1.0624,1.0384,,,,,,,,,,
-structure_type,Linear,3,Large estates,1.8738,1.0654,1.0362,,,,,,,,,,
-structure_type,Linear,3,Open land / infrastructure,1.8738,1.0546,1.0377,,,,,,,,,,
-structure_type,Linear,3,Post-war housing,1.8738,1.0653,1.0398,,,,,,,,,,
-structure_type,Linear,3,Public buildings,1.8738,1.0602,1.0402,,,,,,,,,,
-structure_type,Linear,3,Recent housing,0.65793,1.0557,1.0393,,,,,,,,,,
-structure_type,Linear,3,Single-family houses,5.3367,1.056,1.0434,,,,,,,,,,
-structure_type,Linear,3,Villas / low-rise mixed,1.8738,1.0636,1.0399,,,,,,,,,,
-structure_type,Linear,4,Commercial / mixed,1.8738,1.0664,1.0402,,,,,,,,,,
-structure_type,Linear,4,Gründerzeit,1.8738,1.0785,1.049,,,,,,,,,,
-structure_type,Linear,4,Interwar housing,1.8738,1.0705,1.0404,,,,,,,,,,
-structure_type,Linear,4,Large estates,1.8738,1.074,1.0375,,,,,,,,,,
-structure_type,Linear,4,Open land / infrastructure,0.01,1.0619,1.0389,,,,,,,,,,
-structure_type,Linear,4,Post-war housing,1.8738,1.0726,1.0405,,,,,,,,,,
-structure_type,Linear,4,Public buildings,1.8738,1.0685,1.0415,,,,,,,,,,
-structure_type,Linear,4,Recent housing,1.8738,1.0653,1.0406,,,,,,,,,,
-structure_type,Linear,4,Single-family houses,0.65793,1.0617,1.0411,,,,,,,,,,
-structure_type,Linear,4,Villas / low-rise mixed,5.3367,1.0717,1.0423,,,,,,,,,,
-structure_type,Linear,5,Commercial / mixed,0.01,1.0589,1.0387,,,,,,,,,,
-structure_type,Linear,5,Gründerzeit,0.01,1.0764,1.0494,,,,,,,,,,
-structure_type,Linear,5,Interwar housing,0.01,1.0616,1.0392,,,,,,,,,,
-structure_type,Linear,5,Large estates,0.01,1.0664,1.0365,,,,,,,,,,
-structure_type,Linear,5,Open land / infrastructure,0.01,1.0513,1.0375,,,,,,,,,,
-structure_type,Linear,5,Post-war housing,0.01,1.0643,1.0375,,,,,,,,,,
-structure_type,Linear,5,Public buildings,0.01,1.0602,1.0398,,,,,,,,,,
-structure_type,Linear,5,Recent housing,0.01,1.0572,1.0399,,,,,,,,,,
-structure_type,Linear,5,Single-family houses,0.65793,1.0558,1.041,,,,,,,,,,
-structure_type,Linear,5,Villas / low-rise mixed,0.65793,1.0614,1.0389,,,,,,,,,,
-structure_type,Neural Net (MLP),1,Commercial / mixed,0.1,1.0374,1.0208,0.0005,"(64,)",,,,,,,,
-structure_type,Neural Net (MLP),1,Gründerzeit,0.1,1.0602,1.0422,0.0005,"(64,)",,,,,,,,
-structure_type,Neural Net (MLP),1,Interwar housing,0.1,1.033,1.0033,0.003,"(64, 32, 16)",,,,,,,,
-structure_type,Neural Net (MLP),1,Large estates,0.1,1.0604,1.0367,0.0005,"(64,)",,,,,,,,
-structure_type,Neural Net (MLP),1,Open land / infrastructure,0.1,1.0424,1.0247,0.003,"(64, 32, 16)",,,,,,,,
-structure_type,Neural Net (MLP),1,Post-war housing,0.1,1.0706,1.0283,0.0005,"(64,)",,,,,,,,
-structure_type,Neural Net (MLP),1,Public buildings,0.1,1.0342,1.0201,0.003,"(64,)",,,,,,,,
-structure_type,Neural Net (MLP),1,Recent housing,0.1,1.047,1.0348,0.003,"(64,)",,,,,,,,
-structure_type,Neural Net (MLP),1,Single-family houses,0.1,1.0307,1.0393,0.003,"(64, 32, 16)",,,,,,,,
-structure_type,Neural Net (MLP),1,Villas / low-rise mixed,0.1,1.0507,1.0239,0.003,"(64, 32, 16)",,,,,,,,
-structure_type,Neural Net (MLP),2,Commercial / mixed,0.1,1.0373,1.0145,0.001,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),2,Gründerzeit,0.1,1.0511,1.0444,0.0005,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),2,Interwar housing,0.1,1.0336,1.0224,0.001,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),2,Large estates,0.1,1.0425,1.0154,0.001,"(64, 32, 16)",,,,,,,,
-structure_type,Neural Net (MLP),2,Open land / infrastructure,0.1,1.0243,1.0399,0.0005,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),2,Post-war housing,0.1,1.0482,1.022,0.001,"(64, 32, 16)",,,,,,,,
-structure_type,Neural Net (MLP),2,Public buildings,0.1,1.013,1.0247,0.0005,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),2,Recent housing,0.1,1.041,1.0149,0.001,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),2,Single-family houses,0.1,1.0498,1.0405,0.001,"(64, 32, 16)",,,,,,,,
-structure_type,Neural Net (MLP),2,Villas / low-rise mixed,0.1,1.0433,1.0423,0.001,"(64, 32, 16)",,,,,,,,
-structure_type,Neural Net (MLP),3,Commercial / mixed,0.1,1.0511,1.0521,0.0005,"(64, 32, 16)",,,,,,,,
-structure_type,Neural Net (MLP),3,Gründerzeit,0.1,1.0462,1.0315,0.0005,"(64, 32, 16)",,,,,,,,
-structure_type,Neural Net (MLP),3,Interwar housing,0.1,1.0662,1.0488,0.001,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),3,Large estates,0.1,1.0618,1.0141,0.001,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),3,Open land / infrastructure,0.1,1.0388,1.0339,0.001,"(64, 32, 16)",,,,,,,,
-structure_type,Neural Net (MLP),3,Post-war housing,0.1,1.0509,1.0573,0.003,"(64,)",,,,,,,,
-structure_type,Neural Net (MLP),3,Public buildings,0.1,1.0402,1.023,0.003,"(64,)",,,,,,,,
-structure_type,Neural Net (MLP),3,Recent housing,0.1,1.0392,1.0149,0.001,"(64, 32, 16)",,,,,,,,
-structure_type,Neural Net (MLP),3,Single-family houses,0.1,1.0518,1.0504,0.003,"(64,)",,,,,,,,
-structure_type,Neural Net (MLP),3,Villas / low-rise mixed,0.1,1.0441,1.0229,0.003,"(64,)",,,,,,,,
-structure_type,Neural Net (MLP),4,Commercial / mixed,0.1,1.0641,1.0795,0.003,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),4,Gründerzeit,0.1,1.0643,1.0488,0.003,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),4,Interwar housing,0.1,1.0206,1.0264,0.003,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),4,Large estates,0.1,1.0729,1.0149,0.003,"(64, 32, 16)",,,,,,,,
-structure_type,Neural Net (MLP),4,Open land / infrastructure,0.1,1.0699,1.0896,0.003,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),4,Post-war housing,0.1,1.0628,1.029,0.003,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),4,Public buildings,0.1,1.0726,1.0558,0.003,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),4,Recent housing,0.1,1.0614,1.0415,0.003,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),4,Single-family houses,0.1,1.051,1.0522,0.003,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),4,Villas / low-rise mixed,0.1,1.0515,1.0301,0.003,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),5,Commercial / mixed,0.1,1.0448,1.0286,0.0005,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),5,Gründerzeit,0.1,1.0631,1.0337,0.0005,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),5,Interwar housing,0.1,1.0407,1.0303,0.0005,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),5,Large estates,0.1,1.0563,1.04,0.0005,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),5,Open land / infrastructure,0.1,1.0269,1.0442,0.0005,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),5,Post-war housing,0.1,1.0382,1.0215,0.0005,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),5,Public buildings,0.1,1.0282,1.0263,0.0005,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),5,Recent housing,0.01,1.0445,1.0358,0.003,"(64,)",,,,,,,,
-structure_type,Neural Net (MLP),5,Single-family houses,0.1,1.0388,1.0342,0.0005,"(128, 64)",,,,,,,,
-structure_type,Neural Net (MLP),5,Villas / low-rise mixed,0.1,1.0409,1.033,0.0005,"(64, 32, 16)",,,,,,,,
-structure_type,Random Forest,1,Commercial / mixed,,1.0642,1.046,,,2,0.5,20,,,,,
-structure_type,Random Forest,1,Gründerzeit,,1.0861,1.0568,,,2,0.5,20,,,,,
-structure_type,Random Forest,1,Interwar housing,,1.0685,1.0456,,,2,0.5,20,,,,,
-structure_type,Random Forest,1,Large estates,,1.0677,1.0463,,,2,0.5,20,,,,,
-structure_type,Random Forest,1,Open land / infrastructure,,1.0587,1.043,,,2,0.5,20,,,,,
-structure_type,Random Forest,1,Post-war housing,,1.0724,1.0441,,,2,0.5,20,,,,,
-structure_type,Random Forest,1,Public buildings,,1.0687,1.0458,,,2,0.5,20,,,,,
-structure_type,Random Forest,1,Recent housing,,1.0648,1.0446,,,2,0.5,20,,,,,
-structure_type,Random Forest,1,Single-family houses,,1.0662,1.0464,,,2,0.5,20,,,,,
-structure_type,Random Forest,1,Villas / low-rise mixed,,1.0681,1.0452,,,2,0.5,20,,,,,
-structure_type,Random Forest,2,Commercial / mixed,,1.0569,1.0446,,,2,0.5,,,,,,
-structure_type,Random Forest,2,Gründerzeit,,1.0757,1.0566,,,2,0.5,,,,,,
-structure_type,Random Forest,2,Interwar housing,,1.0618,1.0441,,,2,0.5,,,,,,
-structure_type,Random Forest,2,Large estates,,1.0626,1.0424,,,2,0.5,,,,,,
-structure_type,Random Forest,2,Open land / infrastructure,,1.0528,1.0428,,,2,0.5,,,,,,
-structure_type,Random Forest,2,Post-war housing,,1.0659,1.0466,,,2,0.5,,,,,,
-structure_type,Random Forest,2,Public buildings,,1.0597,1.0449,,,2,0.5,,,,,,
-structure_type,Random Forest,2,Recent housing,,1.0581,1.0463,,,2,0.5,,,,,,
-structure_type,Random Forest,2,Single-family houses,,1.0578,1.0457,,,2,0.5,,,,,,
-structure_type,Random Forest,2,Villas / low-rise mixed,,1.0594,1.0441,,,2,0.5,,,,,,
-structure_type,Random Forest,3,Commercial / mixed,,1.0675,1.0486,,,2,0.5,20,,,,,
-structure_type,Random Forest,3,Gründerzeit,,1.0868,1.0611,,,2,0.5,20,,,,,
-structure_type,Random Forest,3,Interwar housing,,1.0739,1.0482,,,2,0.5,20,,,,,
-structure_type,Random Forest,3,Large estates,,1.0697,1.0474,,,2,0.5,20,,,,,
-structure_type,Random Forest,3,Open land / infrastructure,,1.0635,1.0464,,,2,0.5,20,,,,,
-structure_type,Random Forest,3,Post-war housing,,1.0777,1.0506,,,2,0.5,20,,,,,
-structure_type,Random Forest,3,Public buildings,,1.0707,1.0501,,,2,0.5,20,,,,,
-structure_type,Random Forest,3,Recent housing,,1.0682,1.049,,,2,0.5,20,,,,,
-structure_type,Random Forest,3,Single-family houses,,1.073,1.0513,,,2,0.5,20,,,,,
-structure_type,Random Forest,3,Villas / low-rise mixed,,1.0725,1.0486,,,2,0.5,20,,,,,
-structure_type,Random Forest,4,Commercial / mixed,,1.0693,1.0507,,,2,0.5,20,,,,,
-structure_type,Random Forest,4,Gründerzeit,,1.0843,1.0633,,,2,0.5,20,,,,,
-structure_type,Random Forest,4,Interwar housing,,1.0738,1.0502,,,2,0.5,20,,,,,
-structure_type,Random Forest,4,Large estates,,1.0757,1.0477,,,2,0.5,20,,,,,
-structure_type,Random Forest,4,Open land / infrastructure,,1.0651,1.0479,,,2,0.5,20,,,,,
-structure_type,Random Forest,4,Post-war housing,,1.0767,1.0498,,,2,0.5,20,,,,,
-structure_type,Random Forest,4,Public buildings,,1.0708,1.0504,,,2,0.5,20,,,,,
-structure_type,Random Forest,4,Recent housing,,1.0703,1.0505,,,2,0.5,20,,,,,
-structure_type,Random Forest,4,Single-family houses,,1.0705,1.0511,,,2,0.5,20,,,,,
-structure_type,Random Forest,4,Villas / low-rise mixed,,1.0735,1.05,,,2,0.5,20,,,,,
-structure_type,Random Forest,5,Commercial / mixed,,1.0643,1.0526,,,2,0.5,20,,,,,
-structure_type,Random Forest,5,Gründerzeit,,1.0877,1.0654,,,2,0.5,20,,,,,
-structure_type,Random Forest,5,Interwar housing,,1.0709,1.0525,,,2,0.5,20,,,,,
-structure_type,Random Forest,5,Large estates,,1.0712,1.0505,,,2,0.5,20,,,,,
-structure_type,Random Forest,5,Open land / infrastructure,,1.0624,1.0497,,,2,0.5,,,,,,
-structure_type,Random Forest,5,Post-war housing,,1.073,1.0538,,,2,0.5,,,,,,
-structure_type,Random Forest,5,Public buildings,,1.0684,1.0548,,,2,0.5,20,,,,,
-structure_type,Random Forest,5,Recent housing,,1.0664,1.0533,,,2,0.5,20,,,,,
-structure_type,Random Forest,5,Single-family houses,,1.068,1.0542,,,2,0.5,,,,,,
-structure_type,Random Forest,5,Villas / low-rise mixed,,1.0695,1.0519,,,2,0.5,,,,,,
-structure_type,XGBoost,1,Commercial / mixed,,1.061,1.0387,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,1,Gründerzeit,,1.0786,1.0483,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,1,Interwar housing,,1.0664,1.0405,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,1,Large estates,,1.0589,1.0382,,,,,8,5,400,10,0.03,0.8
-structure_type,XGBoost,1,Open land / infrastructure,,1.0526,1.0366,,,,,8,5,400,10,0.03,0.8
-structure_type,XGBoost,1,Post-war housing,,1.066,1.0383,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,1,Public buildings,,1.0629,1.0401,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,1,Recent housing,,1.0562,1.0409,,,,,8,5,400,10,0.03,0.8
-structure_type,XGBoost,1,Single-family houses,,1.0608,1.042,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,1,Villas / low-rise mixed,,1.0609,1.0406,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,2,Commercial / mixed,,1.0402,1.0351,,,,,4,1,700,1,0.03,0.8
-structure_type,XGBoost,2,Gründerzeit,,1.0564,1.0417,,,,,4,1,700,1,0.03,0.8
-structure_type,XGBoost,2,Interwar housing,,1.0454,1.0346,,,,,4,1,700,1,0.03,0.8
-structure_type,XGBoost,2,Large estates,,1.0502,1.036,,,,,6,1,200,1,0.05,0.8
-structure_type,XGBoost,2,Open land / infrastructure,,1.0389,1.0336,,,,,4,1,700,1,0.03,0.8
-structure_type,XGBoost,2,Post-war housing,,1.0584,1.0447,,,,,8,1,200,10,0.03,0.8
-structure_type,XGBoost,2,Public buildings,,1.054,1.0395,,,,,6,1,200,1,0.05,0.8
-structure_type,XGBoost,2,Recent housing,,1.0424,1.0351,,,,,4,1,700,1,0.03,0.8
-structure_type,XGBoost,2,Single-family houses,,1.0414,1.0366,,,,,4,1,700,1,0.03,0.8
-structure_type,XGBoost,2,Villas / low-rise mixed,,1.043,1.0321,,,,,4,1,700,1,0.03,0.8
-structure_type,XGBoost,3,Commercial / mixed,,1.0575,1.0433,,,,,6,5,400,10,0.03,0.8
-structure_type,XGBoost,3,Gründerzeit,,1.068,1.0499,,,,,6,5,400,10,0.03,0.8
-structure_type,XGBoost,3,Interwar housing,,1.0652,1.0429,,,,,6,5,400,10,0.03,0.8
-structure_type,XGBoost,3,Large estates,,1.0613,1.0396,,,,,6,5,400,10,0.03,0.8
-structure_type,XGBoost,3,Open land / infrastructure,,1.0527,1.0392,,,,,6,5,400,10,0.03,0.8
-structure_type,XGBoost,3,Post-war housing,,1.0659,1.0454,,,,,6,5,400,10,0.03,0.8
-structure_type,XGBoost,3,Public buildings,,1.0585,1.042,,,,,6,5,400,10,0.03,0.8
-structure_type,XGBoost,3,Recent housing,,1.0548,1.0413,,,,,6,5,400,10,0.03,0.8
-structure_type,XGBoost,3,Single-family houses,,1.0581,1.0476,,,,,4,1,200,5,0.05,0.8
-structure_type,XGBoost,3,Villas / low-rise mixed,,1.061,1.045,,,,,4,5,200,1,0.05,0.8
-structure_type,XGBoost,4,Commercial / mixed,,1.0623,1.0468,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,4,Gründerzeit,,1.0724,1.0542,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,4,Interwar housing,,1.0674,1.045,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,4,Large estates,,1.0657,1.041,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,4,Open land / infrastructure,,1.0582,1.0427,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,4,Post-war housing,,1.0587,1.0392,,,,,4,1,700,1,0.03,0.8
-structure_type,XGBoost,4,Public buildings,,1.0646,1.0467,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,4,Recent housing,,1.0633,1.0444,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,4,Single-family houses,,1.0619,1.0448,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,4,Villas / low-rise mixed,,1.0635,1.0437,,,,,6,5,200,10,0.05,0.8
-structure_type,XGBoost,5,Commercial / mixed,,1.0599,1.0479,,,,,8,5,400,1,0.03,0.8
-structure_type,XGBoost,5,Gründerzeit,,1.08,1.059,,,,,8,5,400,1,0.03,0.8
-structure_type,XGBoost,5,Interwar housing,,1.0572,1.0411,,,,,6,5,700,5,0.03,0.8
-structure_type,XGBoost,5,Large estates,,1.0643,1.0433,,,,,8,5,400,1,0.03,0.8
-structure_type,XGBoost,5,Open land / infrastructure,,1.0499,1.0375,,,,,6,5,700,5,0.03,0.8
-structure_type,XGBoost,5,Post-war housing,,1.0562,1.0428,,,,,6,5,700,5,0.03,0.8
-structure_type,XGBoost,5,Public buildings,,1.0632,1.0473,,,,,8,5,400,1,0.03,0.8
-structure_type,XGBoost,5,Recent housing,,1.0634,1.0485,,,,,8,5,400,1,0.03,0.8
-structure_type,XGBoost,5,Single-family houses,,1.0564,1.0477,,,,,4,1,200,5,0.05,0.5
-structure_type,XGBoost,5,Villas / low-rise mixed,,1.0653,1.0468,,,,,8,5,400,1,0.03,0.8
-floor_area_split,Linear,1,random 20 %,0.01,1.0877,1.0387,,,,,,,,,,
-floor_area_split,Linear,2,random 20 %,0.65793,1.0858,1.037,,,,,,,,,,
-floor_area_split,Linear,3,random 20 %,0.65793,1.0912,1.0369,,,,,,,,,,
-floor_area_split,Linear,4,random 20 %,0.01,1.0833,1.0387,,,,,,,,,,
-floor_area_split,Linear,5,random 20 %,0.01,1.0872,1.04,,,,,,,,,,
-floor_area_split,XGBoost,1,random 20 %,,1.0626,1.0432,,,,,4,1,700,1,0.03,0.5
-floor_area_split,XGBoost,2,random 20 %,,1.0736,1.0544,,,,,4,5,200,5,0.03,0.5
-floor_area_split,XGBoost,3,random 20 %,,1.0759,1.0522,,,,,4,5,200,10,0.03,0.8
-floor_area_split,XGBoost,4,random 20 %,,1.0724,1.0534,,,,,4,5,200,10,0.03,0.5
-floor_area_split,XGBoost,5,random 20 %,,1.0664,1.0476,,,,,4,1,200,5,0.05,0.5
-floor_area_district,Linear,1,Charlottenburg-Wilmersdorf,0.01,1.0887,1.0362,,,,,,,,,,
-floor_area_district,Linear,1,Friedrichshain-Kreuzberg,0.01,1.0909,1.0337,,,,,,,,,,
-floor_area_district,Linear,1,Lichtenberg,0.01,1.0867,1.034,,,,,,,,,,
-floor_area_district,Linear,1,Marzahn-Hellersdorf,0.01,1.0877,1.033,,,,,,,,,,
-floor_area_district,Linear,1,Mitte,0.01,1.0788,1.033,,,,,,,,,,
-floor_area_district,Linear,1,Neukölln,0.01,1.0837,1.0334,,,,,,,,,,
-floor_area_district,Linear,1,Pankow,0.01,1.0859,1.032,,,,,,,,,,
-floor_area_district,Linear,1,Reinickendorf,15.199,1.0912,1.0366,,,,,,,,,,
-floor_area_district,Linear,1,Spandau,15.199,1.0868,1.0337,,,,,,,,,,
-floor_area_district,Linear,1,Steglitz-Zehlendorf,15.199,1.0862,1.0395,,,,,,,,,,
-floor_area_district,Linear,1,Tempelhof-Schöneberg,15.199,1.0851,1.0341,,,,,,,,,,
-floor_area_district,Linear,1,Treptow-Köpenick,1.8738,1.0778,1.0318,,,,,,,,,,
-floor_area_district,Linear,2,Charlottenburg-Wilmersdorf,15.199,1.0904,1.0382,,,,,,,,,,
-floor_area_district,Linear,2,Friedrichshain-Kreuzberg,15.199,1.0933,1.0347,,,,,,,,,,
-floor_area_district,Linear,2,Lichtenberg,0.65793,1.0873,1.0338,,,,,,,,,,
-floor_area_district,Linear,2,Marzahn-Hellersdorf,15.199,1.0921,1.0363,,,,,,,,,,
-floor_area_district,Linear,2,Mitte,0.01,1.08,1.0327,,,,,,,,,,
-floor_area_district,Linear,2,Neukölln,15.199,1.0886,1.0386,,,,,,,,,,
-floor_area_district,Linear,2,Pankow,0.01,1.0892,1.0348,,,,,,,,,,
-floor_area_district,Linear,2,Reinickendorf,0.01,1.093,1.0367,,,,,,,,,,
-floor_area_district,Linear,2,Spandau,0.01,1.0891,1.0338,,,,,,,,,,
-floor_area_district,Linear,2,Steglitz-Zehlendorf,0.01,1.0933,1.0406,,,,,,,,,,
-floor_area_district,Linear,2,Tempelhof-Schöneberg,0.01,1.0925,1.0351,,,,,,,,,,
-floor_area_district,Linear,2,Treptow-Köpenick,0.01,1.0873,1.0364,,,,,,,,,,
-floor_area_district,Linear,3,Charlottenburg-Wilmersdorf,0.01,1.086,1.0369,,,,,,,,,,
-floor_area_district,Linear,3,Friedrichshain-Kreuzberg,0.01,1.0893,1.0363,,,,,,,,,,
-floor_area_district,Linear,3,Lichtenberg,0.23101,1.0862,1.0362,,,,,,,,,,
-floor_area_district,Linear,3,Marzahn-Hellersdorf,15.199,1.0911,1.0387,,,,,,,,,,
-floor_area_district,Linear,3,Mitte,0.01,1.0796,1.0345,,,,,,,,,,
-floor_area_district,Linear,3,Neukölln,0.01,1.0851,1.0355,,,,,,,,,,
-floor_area_district,Linear,3,Pankow,0.01,1.0866,1.0354,,,,,,,,,,
-floor_area_district,Linear,3,Reinickendorf,0.01,1.0895,1.0383,,,,,,,,,,
-floor_area_district,Linear,3,Spandau,0.01,1.0855,1.0358,,,,,,,,,,
-floor_area_district,Linear,3,Steglitz-Zehlendorf,0.01,1.086,1.0444,,,,,,,,,,
-floor_area_district,Linear,3,Tempelhof-Schöneberg,0.01,1.0852,1.0393,,,,,,,,,,
-floor_area_district,Linear,3,Treptow-Köpenick,1.8738,1.0788,1.0374,,,,,,,,,,
-floor_area_district,Linear,4,Charlottenburg-Wilmersdorf,0.01,1.0933,1.0438,,,,,,,,,,
-floor_area_district,Linear,4,Friedrichshain-Kreuzberg,0.01,1.0942,1.0388,,,,,,,,,,
-floor_area_district,Linear,4,Lichtenberg,0.01,1.0902,1.0374,,,,,,,,,,
-floor_area_district,Linear,4,Marzahn-Hellersdorf,0.01,1.0922,1.0365,,,,,,,,,,
-floor_area_district,Linear,4,Mitte,0.01,1.0809,1.033,,,,,,,,,,
-floor_area_district,Linear,4,Neukölln,0.01,1.0858,1.0359,,,,,,,,,,
-floor_area_district,Linear,4,Pankow,1.8738,1.0833,1.0337,,,,,,,,,,
-floor_area_district,Linear,4,Reinickendorf,43.288,1.0928,1.04,,,,,,,,,,
-floor_area_district,Linear,4,Spandau,43.288,1.0896,1.0383,,,,,,,,,,
-floor_area_district,Linear,4,Steglitz-Zehlendorf,43.288,1.0894,1.0422,,,,,,,,,,
-floor_area_district,Linear,4,Tempelhof-Schöneberg,43.288,1.0877,1.0345,,,,,,,,,,
-floor_area_district,Linear,4,Treptow-Köpenick,43.288,1.084,1.0352,,,,,,,,,,
-floor_area_district,Linear,5,Charlottenburg-Wilmersdorf,0.01,1.077,1.0332,,,,,,,,,,
-floor_area_district,Linear,5,Friedrichshain-Kreuzberg,0.01,1.0813,1.0307,,,,,,,,,,
-floor_area_district,Linear,5,Lichtenberg,0.01,1.0772,1.0308,,,,,,,,,,
-floor_area_district,Linear,5,Marzahn-Hellersdorf,0.01,1.0801,1.0318,,,,,,,,,,
-floor_area_district,Linear,5,Mitte,0.01,1.0733,1.0326,,,,,,,,,,
-floor_area_district,Linear,5,Neukölln,0.01,1.0808,1.036,,,,,,,,,,
-floor_area_district,Linear,5,Pankow,5.3367,1.0868,1.038,,,,,,,,,,
-floor_area_district,Linear,5,Reinickendorf,0.01,1.0937,1.0397,,,,,,,,,,
-floor_area_district,Linear,5,Spandau,0.01,1.0893,1.035,,,,,,,,,,
-floor_area_district,Linear,5,Steglitz-Zehlendorf,0.01,1.0909,1.0409,,,,,,,,,,
-floor_area_district,Linear,5,Tempelhof-Schöneberg,0.01,1.0906,1.034,,,,,,,,,,
-floor_area_district,Linear,5,Treptow-Köpenick,0.01,1.0851,1.0339,,,,,,,,,,
-floor_area_district,XGBoost,1,Charlottenburg-Wilmersdorf,,1.0697,1.0511,,,,,4,1,700,1,0.03,0.5
-floor_area_district,XGBoost,1,Friedrichshain-Kreuzberg,,1.0721,1.0511,,,,,4,1,700,1,0.03,0.5
-floor_area_district,XGBoost,1,Lichtenberg,,1.0681,1.0465,,,,,4,1,700,1,0.03,0.5
-floor_area_district,XGBoost,1,Marzahn-Hellersdorf,,1.0674,1.0455,,,,,4,1,700,1,0.03,0.5
-floor_area_district,XGBoost,1,Mitte,,1.0655,1.0492,,,,,4,1,700,1,0.03,0.5
-floor_area_district,XGBoost,1,Neukölln,,1.0631,1.0468,,,,,4,1,700,1,0.03,0.5
-floor_area_district,XGBoost,1,Pankow,,1.0678,1.0489,,,,,4,1,700,1,0.03,0.5
-floor_area_district,XGBoost,1,Reinickendorf,,1.0658,1.0482,,,,,4,1,700,1,0.03,0.5
-floor_area_district,XGBoost,1,Spandau,,1.0644,1.0452,,,,,4,1,700,1,0.03,0.5
-floor_area_district,XGBoost,1,Steglitz-Zehlendorf,,1.064,1.0448,,,,,4,1,700,1,0.03,0.5
-floor_area_district,XGBoost,1,Tempelhof-Schöneberg,,1.0616,1.0468,,,,,4,1,700,1,0.03,0.5
-floor_area_district,XGBoost,1,Treptow-Köpenick,,1.0561,1.0417,,,,,4,1,700,1,0.03,0.5
-floor_area_district,XGBoost,2,Charlottenburg-Wilmersdorf,,1.076,1.0573,,,,,4,5,200,5,0.03,0.5
-floor_area_district,XGBoost,2,Friedrichshain-Kreuzberg,,1.0804,1.0551,,,,,4,5,200,5,0.03,0.5
-floor_area_district,XGBoost,2,Lichtenberg,,1.0768,1.0515,,,,,4,5,200,5,0.03,0.5
-floor_area_district,XGBoost,2,Marzahn-Hellersdorf,,1.0758,1.0508,,,,,4,5,200,5,0.03,0.5
-floor_area_district,XGBoost,2,Mitte,,1.0722,1.0565,,,,,4,5,200,5,0.03,0.5
-floor_area_district,XGBoost,2,Neukölln,,1.0711,1.0603,,,,,4,5,200,5,0.03,0.5
-floor_area_district,XGBoost,2,Pankow,,1.0771,1.0588,,,,,4,5,200,5,0.03,0.5
-floor_area_district,XGBoost,2,Reinickendorf,,1.0778,1.0571,,,,,4,5,200,5,0.03,0.5
-floor_area_district,XGBoost,2,Spandau,,1.0752,1.0534,,,,,4,5,200,5,0.03,0.5
-floor_area_district,XGBoost,2,Steglitz-Zehlendorf,,1.0773,1.055,,,,,4,5,200,5,0.03,0.5
-floor_area_district,XGBoost,2,Tempelhof-Schöneberg,,1.0784,1.0536,,,,,4,5,200,5,0.03,0.5
-floor_area_district,XGBoost,2,Treptow-Köpenick,,1.0719,1.051,,,,,4,5,200,5,0.03,0.5
-floor_area_district,XGBoost,3,Charlottenburg-Wilmersdorf,,1.0704,1.0542,,,,,4,5,200,10,0.03,0.8
-floor_area_district,XGBoost,3,Friedrichshain-Kreuzberg,,1.0779,1.0576,,,,,4,5,200,10,0.03,0.8
-floor_area_district,XGBoost,3,Lichtenberg,,1.0738,1.0534,,,,,4,5,200,10,0.03,0.8
-floor_area_district,XGBoost,3,Marzahn-Hellersdorf,,1.0757,1.055,,,,,4,5,200,10,0.03,0.8
-floor_area_district,XGBoost,3,Mitte,,1.0736,1.0568,,,,,4,5,200,10,0.03,0.8
-floor_area_district,XGBoost,3,Neukölln,,1.072,1.0557,,,,,4,5,200,10,0.03,0.8
-floor_area_district,XGBoost,3,Pankow,,1.0783,1.0567,,,,,4,5,200,10,0.03,0.8
-floor_area_district,XGBoost,3,Reinickendorf,,1.0742,1.0558,,,,,4,5,200,10,0.03,0.8
-floor_area_district,XGBoost,3,Spandau,,1.0728,1.0534,,,,,4,5,200,10,0.03,0.8
-floor_area_district,XGBoost,3,Steglitz-Zehlendorf,,1.077,1.0594,,,,,4,5,200,10,0.03,0.8
-floor_area_district,XGBoost,3,Tempelhof-Schöneberg,,1.0741,1.0589,,,,,4,5,200,10,0.03,0.8
-floor_area_district,XGBoost,3,Treptow-Köpenick,,1.0705,1.0534,,,,,4,5,200,10,0.03,0.8
-floor_area_district,XGBoost,4,Charlottenburg-Wilmersdorf,,1.0776,1.0607,,,,,4,5,200,10,0.03,0.5
-floor_area_district,XGBoost,4,Friedrichshain-Kreuzberg,,1.0792,1.0568,,,,,4,5,200,10,0.03,0.5
-floor_area_district,XGBoost,4,Lichtenberg,,1.0772,1.054,,,,,4,5,200,10,0.03,0.5
-floor_area_district,XGBoost,4,Marzahn-Hellersdorf,,1.0753,1.0518,,,,,4,5,200,10,0.03,0.5
-floor_area_district,XGBoost,4,Mitte,,1.0683,1.0491,,,,,4,5,200,10,0.03,0.5
-floor_area_district,XGBoost,4,Neukölln,,1.0678,1.0504,,,,,4,5,200,10,0.03,0.5
-floor_area_district,XGBoost,4,Pankow,,1.0673,1.05,,,,,4,5,200,10,0.03,0.5
-floor_area_district,XGBoost,4,Reinickendorf,,1.0633,1.046,,,,,4,5,200,10,0.03,0.5
-floor_area_district,XGBoost,4,Spandau,,1.0651,1.0452,,,,,4,5,200,10,0.03,0.5
-floor_area_district,XGBoost,4,Steglitz-Zehlendorf,,1.07,1.0494,,,,,4,5,200,10,0.03,0.5
-floor_area_district,XGBoost,4,Tempelhof-Schöneberg,,1.0646,1.046,,,,,4,5,200,10,0.03,0.5
-floor_area_district,XGBoost,4,Treptow-Köpenick,,1.0604,1.0413,,,,,4,5,200,10,0.03,0.5
-floor_area_district,XGBoost,5,Charlottenburg-Wilmersdorf,,1.0596,1.0454,,,,,4,1,200,5,0.05,0.5
-floor_area_district,XGBoost,5,Friedrichshain-Kreuzberg,,1.0635,1.0447,,,,,4,1,200,5,0.05,0.5
-floor_area_district,XGBoost,5,Lichtenberg,,1.0588,1.0412,,,,,4,1,200,5,0.05,0.5
-floor_area_district,XGBoost,5,Marzahn-Hellersdorf,,1.0614,1.0459,,,,,4,1,200,5,0.05,0.5
-floor_area_district,XGBoost,5,Mitte,,1.0614,1.0501,,,,,4,1,200,5,0.05,0.5
-floor_area_district,XGBoost,5,Neukölln,,1.0655,1.0552,,,,,4,1,200,5,0.05,0.5
-floor_area_district,XGBoost,5,Pankow,,1.0721,1.058,,,,,4,1,200,5,0.05,0.5
-floor_area_district,XGBoost,5,Reinickendorf,,1.0748,1.0574,,,,,4,1,200,5,0.05,0.5
-floor_area_district,XGBoost,5,Spandau,,1.0718,1.0521,,,,,4,1,200,5,0.05,0.5
-floor_area_district,XGBoost,5,Steglitz-Zehlendorf,,1.0701,1.0512,,,,,4,1,200,5,0.05,0.5
-floor_area_district,XGBoost,5,Tempelhof-Schöneberg,,1.0741,1.0555,,,,,4,1,200,5,0.05,0.5
-floor_area_district,XGBoost,5,Treptow-Köpenick,,1.0668,1.0492,,,,,4,1,200,5,0.05,0.5
-all_functions_split,XGBoost,1,random 20 %,,1.153,1.0663,,,,,6,5,200,10,0.05,0.8
-all_functions_split,XGBoost,2,random 20 %,,1.1747,1.0766,,,,,8,1,200,10,0.03,0.8
-all_functions_split,XGBoost,3,random 20 %,,1.1509,1.0664,,,,,6,5,400,10,0.03,0.8
-all_functions_split,XGBoost,4,random 20 %,,1.1671,1.0656,,,,,4,1,700,1,0.03,0.8
-all_functions_split,XGBoost,5,random 20 %,,1.1639,1.0785,,,,,4,1,200,5,0.05,0.5
-all_functions_district,XGBoost,1,Charlottenburg-Wilmersdorf,,1.1595,1.0766,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,1,Friedrichshain-Kreuzberg,,1.1556,1.0748,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,1,Lichtenberg,,1.1474,1.0706,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,1,Marzahn-Hellersdorf,,1.1374,1.0646,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,1,Mitte,,1.1338,1.0674,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,1,Neukölln,,1.1435,1.0639,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,1,Pankow,,1.1459,1.0649,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,1,Reinickendorf,,1.1373,1.0658,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,1,Spandau,,1.1271,1.063,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,1,Steglitz-Zehlendorf,,1.1435,1.0611,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,1,Tempelhof-Schöneberg,,1.1379,1.0648,,,,,8,5,400,10,0.03,0.8
-all_functions_district,XGBoost,1,Treptow-Köpenick,,1.1518,1.0669,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,2,Charlottenburg-Wilmersdorf,,1.1522,1.0766,,,,,4,1,700,1,0.03,0.8
-all_functions_district,XGBoost,2,Friedrichshain-Kreuzberg,,1.1546,1.075,,,,,4,1,700,1,0.03,0.8
-all_functions_district,XGBoost,2,Lichtenberg,,1.1583,1.0747,,,,,4,1,700,1,0.03,0.8
-all_functions_district,XGBoost,2,Marzahn-Hellersdorf,,1.1657,1.0742,,,,,4,1,700,1,0.03,0.8
-all_functions_district,XGBoost,2,Mitte,,1.1488,1.0748,,,,,4,1,700,1,0.03,0.8
-all_functions_district,XGBoost,2,Neukölln,,1.1468,1.0746,,,,,4,1,700,1,0.03,0.8
-all_functions_district,XGBoost,2,Pankow,,1.1523,1.0768,,,,,4,1,700,1,0.03,0.8
-all_functions_district,XGBoost,2,Reinickendorf,,1.1633,1.0796,,,,,8,1,200,10,0.03,0.8
-all_functions_district,XGBoost,2,Spandau,,1.1269,1.0647,,,,,4,1,700,1,0.03,0.8
-all_functions_district,XGBoost,2,Steglitz-Zehlendorf,,1.1494,1.0642,,,,,6,1,200,1,0.05,0.8
-all_functions_district,XGBoost,2,Tempelhof-Schöneberg,,1.1486,1.0678,,,,,8,1,200,10,0.03,0.8
-all_functions_district,XGBoost,2,Treptow-Köpenick,,1.1596,1.0658,,,,,8,1,200,10,0.03,0.8
-all_functions_district,XGBoost,3,Charlottenburg-Wilmersdorf,,1.1527,1.0776,,,,,4,5,200,1,0.05,0.8
-all_functions_district,XGBoost,3,Friedrichshain-Kreuzberg,,1.1416,1.0688,,,,,6,5,400,10,0.03,0.8
-all_functions_district,XGBoost,3,Lichtenberg,,1.1448,1.0717,,,,,4,5,200,1,0.05,0.8
-all_functions_district,XGBoost,3,Marzahn-Hellersdorf,,1.151,1.0711,,,,,4,5,200,1,0.05,0.8
-all_functions_district,XGBoost,3,Mitte,,1.1491,1.0786,,,,,4,5,200,1,0.05,0.8
-all_functions_district,XGBoost,3,Neukölln,,1.1607,1.0808,,,,,4,1,200,5,0.05,0.8
-all_functions_district,XGBoost,3,Pankow,,1.146,1.0774,,,,,4,5,200,1,0.05,0.8
-all_functions_district,XGBoost,3,Reinickendorf,,1.1488,1.0762,,,,,4,5,200,1,0.05,0.8
-all_functions_district,XGBoost,3,Spandau,,1.134,1.074,,,,,4,5,200,1,0.05,0.8
-all_functions_district,XGBoost,3,Steglitz-Zehlendorf,,1.1628,1.0768,,,,,6,1,200,5,0.03,0.8
-all_functions_district,XGBoost,3,Tempelhof-Schöneberg,,1.164,1.0833,,,,,6,1,200,5,0.03,0.8
-all_functions_district,XGBoost,3,Treptow-Köpenick,,1.161,1.0748,,,,,6,1,200,5,0.03,0.8
-all_functions_district,XGBoost,4,Charlottenburg-Wilmersdorf,,1.1328,1.06,,,,,4,1,700,1,0.03,0.8
-all_functions_district,XGBoost,4,Friedrichshain-Kreuzberg,,1.1629,1.0676,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,4,Lichtenberg,,1.1471,1.0643,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,4,Marzahn-Hellersdorf,,1.144,1.0616,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,4,Mitte,,1.1346,1.0642,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,4,Neukölln,,1.1385,1.0597,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,4,Pankow,,1.1468,1.0649,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,4,Reinickendorf,,1.1466,1.0673,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,4,Spandau,,1.1286,1.0646,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,4,Steglitz-Zehlendorf,,1.135,1.0622,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,4,Tempelhof-Schöneberg,,1.1456,1.0783,,,,,4,1,400,10,0.03,0.5
-all_functions_district,XGBoost,4,Treptow-Köpenick,,1.1495,1.0699,,,,,6,5,200,10,0.05,0.8
-all_functions_district,XGBoost,5,Charlottenburg-Wilmersdorf,,1.1526,1.0707,,,,,8,5,400,1,0.03,0.8
-all_functions_district,XGBoost,5,Friedrichshain-Kreuzberg,,1.1238,1.0566,,,,,6,5,700,5,0.03,0.8
-all_functions_district,XGBoost,5,Lichtenberg,,1.1279,1.0554,,,,,8,5,400,1,0.03,0.8
-all_functions_district,XGBoost,5,Marzahn-Hellersdorf,,1.1225,1.0485,,,,,6,5,700,5,0.03,0.8
-all_functions_district,XGBoost,5,Mitte,,1.1173,1.0551,,,,,6,5,700,5,0.03,0.8
-all_functions_district,XGBoost,5,Neukölln,,1.1322,1.0605,,,,,6,5,700,5,0.03,0.8
-all_functions_district,XGBoost,5,Pankow,,1.1354,1.0649,,,,,6,5,700,5,0.03,0.8
-all_functions_district,XGBoost,5,Reinickendorf,,1.1581,1.0857,,,,,4,1,200,5,0.05,0.5
-all_functions_district,XGBoost,5,Spandau,,1.1284,1.064,,,,,6,5,700,5,0.03,0.8
-all_functions_district,XGBoost,5,Steglitz-Zehlendorf,,1.1453,1.06,,,,,6,5,700,5,0.03,0.8
-all_functions_district,XGBoost,5,Tempelhof-Schöneberg,,1.1431,1.0738,,,,,6,5,700,5,0.03,0.8
-all_functions_district,XGBoost,5,Treptow-Köpenick,,1.1621,1.0823,,,,,4,1,200,5,0.05,0.5
-no_oil,XGBoost,1,Charlottenburg-Wilmersdorf,,1.0488,1.0491,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,1,Friedrichshain-Kreuzberg,,1.0521,1.0497,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,1,Lichtenberg,,1.0459,1.0456,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,1,Marzahn-Hellersdorf,,1.0403,1.0472,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,1,Mitte,,1.05,1.0409,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,1,Neukölln,,1.0527,1.0392,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,1,Pankow,,1.0578,1.032,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,1,Reinickendorf,,1.0582,1.0388,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,1,Spandau,,1.0582,1.0407,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,1,Steglitz-Zehlendorf,,1.0572,1.0393,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,1,Tempelhof-Schöneberg,,1.0526,1.0366,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,1,Treptow-Köpenick,,1.0525,1.0352,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,2,Charlottenburg-Wilmersdorf,,1.065,1.0466,,,,,8,1,200,10,0.03,0.8
-no_oil,XGBoost,2,Friedrichshain-Kreuzberg,,1.0703,1.0577,,,,,8,1,200,10,0.03,0.8
-no_oil,XGBoost,2,Lichtenberg,,1.075,1.0627,,,,,8,1,200,10,0.03,0.8
-no_oil,XGBoost,2,Marzahn-Hellersdorf,,1.0751,1.0591,,,,,8,1,200,10,0.03,0.8
-no_oil,XGBoost,2,Mitte,,1.0814,1.0624,,,,,8,1,200,10,0.03,0.8
-no_oil,XGBoost,2,Neukölln,,1.0623,1.0531,,,,,4,1,700,1,0.03,0.8
-no_oil,XGBoost,2,Pankow,,1.0723,1.0436,,,,,8,1,200,10,0.03,0.8
-no_oil,XGBoost,2,Reinickendorf,,1.0555,1.0367,,,,,8,1,200,10,0.03,0.8
-no_oil,XGBoost,2,Spandau,,1.0579,1.0411,,,,,8,1,200,10,0.03,0.8
-no_oil,XGBoost,2,Steglitz-Zehlendorf,,1.0606,1.0413,,,,,8,1,200,10,0.03,0.8
-no_oil,XGBoost,2,Tempelhof-Schöneberg,,1.0617,1.037,,,,,8,1,200,10,0.03,0.8
-no_oil,XGBoost,2,Treptow-Köpenick,,1.0644,1.0415,,,,,8,1,200,10,0.03,0.8
-no_oil,XGBoost,3,Charlottenburg-Wilmersdorf,,1.0644,1.0495,,,,,4,5,200,10,0.03,0.8
-no_oil,XGBoost,3,Friedrichshain-Kreuzberg,,1.0705,1.0485,,,,,4,5,200,10,0.03,0.8
-no_oil,XGBoost,3,Lichtenberg,,1.0722,1.0583,,,,,4,5,200,10,0.03,0.8
-no_oil,XGBoost,3,Marzahn-Hellersdorf,,1.0646,1.055,,,,,4,5,200,10,0.03,0.8
-no_oil,XGBoost,3,Mitte,,1.0689,1.0643,,,,,4,5,200,1,0.05,0.8
-no_oil,XGBoost,3,Neukölln,,1.0716,1.0628,,,,,4,5,200,1,0.05,0.8
-no_oil,XGBoost,3,Pankow,,1.0738,1.0622,,,,,4,5,200,10,0.03,0.8
-no_oil,XGBoost,3,Reinickendorf,,1.0643,1.043,,,,,4,5,200,1,0.05,0.8
-no_oil,XGBoost,3,Spandau,,1.0595,1.0398,,,,,4,5,200,1,0.05,0.8
-no_oil,XGBoost,3,Steglitz-Zehlendorf,,1.0622,1.0408,,,,,4,5,200,1,0.05,0.8
-no_oil,XGBoost,3,Tempelhof-Schöneberg,,1.064,1.0432,,,,,4,5,200,1,0.05,0.8
-no_oil,XGBoost,3,Treptow-Köpenick,,1.0659,1.047,,,,,4,5,200,10,0.03,0.8
-no_oil,XGBoost,4,Charlottenburg-Wilmersdorf,,1.054,1.0358,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,4,Friedrichshain-Kreuzberg,,1.0584,1.0402,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,4,Lichtenberg,,1.0527,1.0463,,,,,4,1,400,10,0.03,0.5
-no_oil,XGBoost,4,Marzahn-Hellersdorf,,1.0438,1.0416,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,4,Mitte,,1.0471,1.0405,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,4,Neukölln,,1.0493,1.0437,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,4,Pankow,,1.0548,1.0426,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,4,Reinickendorf,,1.0552,1.047,,,,,4,1,400,10,0.03,0.5
-no_oil,XGBoost,4,Spandau,,1.049,1.0419,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,4,Steglitz-Zehlendorf,,1.0462,1.0463,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,4,Tempelhof-Schöneberg,,1.0447,1.0434,,,,,6,5,200,10,0.05,0.8
-no_oil,XGBoost,4,Treptow-Köpenick,,1.0463,1.0483,,,,,4,1,400,10,0.03,0.5
-no_oil,XGBoost,5,Charlottenburg-Wilmersdorf,,1.0404,1.0533,,,,,4,1,200,5,0.05,0.5
-no_oil,XGBoost,5,Friedrichshain-Kreuzberg,,1.0413,1.0542,,,,,4,1,200,5,0.05,0.5
-no_oil,XGBoost,5,Lichtenberg,,1.0242,1.0471,,,,,4,1,200,5,0.05,0.5
-no_oil,XGBoost,5,Marzahn-Hellersdorf,,1.021,1.0448,,,,,4,1,200,5,0.05,0.5
-no_oil,XGBoost,5,Mitte,,1.036,1.0515,,,,,4,1,200,5,0.05,0.5
-no_oil,XGBoost,5,Neukölln,,1.0468,1.0492,,,,,4,1,200,5,0.05,0.5
-no_oil,XGBoost,5,Pankow,,1.0776,1.0618,,,,,4,1,200,5,0.05,0.5
-no_oil,XGBoost,5,Reinickendorf,,1.0676,1.0439,,,,,4,1,200,5,0.05,0.5
-no_oil,XGBoost,5,Spandau,,1.0653,1.0434,,,,,4,1,200,5,0.05,0.5
-no_oil,XGBoost,5,Steglitz-Zehlendorf,,1.067,1.0427,,,,,4,1,200,5,0.05,0.5
-no_oil,XGBoost,5,Tempelhof-Schöneberg,,1.0659,1.0445,,,,,4,1,200,5,0.05,0.5
-no_oil,XGBoost,5,Treptow-Köpenick,,1.0487,1.0449,,,,,4,1,200,5,0.05,0.5
-no_fully_estimated,XGBoost,1,Charlottenburg-Wilmersdorf,,1.059,1.043,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,1,Friedrichshain-Kreuzberg,,1.0619,1.0432,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,1,Lichtenberg,,1.0568,1.041,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,1,Marzahn-Hellersdorf,,1.0519,1.0408,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,1,Mitte,,1.0554,1.0421,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,1,Neukölln,,1.0557,1.0393,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,1,Pankow,,1.0603,1.0361,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,1,Reinickendorf,,1.0596,1.0379,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,1,Spandau,,1.0599,1.0382,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,1,Steglitz-Zehlendorf,,1.0632,1.0402,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,1,Tempelhof-Schöneberg,,1.0591,1.0405,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,1,Treptow-Köpenick,,1.058,1.037,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,2,Charlottenburg-Wilmersdorf,,1.0664,1.0514,,,,,8,1,200,10,0.03,0.8
-no_fully_estimated,XGBoost,2,Friedrichshain-Kreuzberg,,1.0728,1.0521,,,,,8,1,200,10,0.03,0.8
-no_fully_estimated,XGBoost,2,Lichtenberg,,1.0643,1.0453,,,,,4,1,700,1,0.03,0.8
-no_fully_estimated,XGBoost,2,Marzahn-Hellersdorf,,1.0709,1.0485,,,,,8,1,200,10,0.03,0.8
-no_fully_estimated,XGBoost,2,Mitte,,1.0783,1.0603,,,,,8,1,200,10,0.03,0.8
-no_fully_estimated,XGBoost,2,Neukölln,,1.0644,1.0553,,,,,4,1,700,1,0.03,0.8
-no_fully_estimated,XGBoost,2,Pankow,,1.0656,1.0488,,,,,4,1,700,1,0.03,0.8
-no_fully_estimated,XGBoost,2,Reinickendorf,,1.0677,1.0497,,,,,8,1,200,10,0.03,0.8
-no_fully_estimated,XGBoost,2,Spandau,,1.0693,1.0468,,,,,8,1,200,10,0.03,0.8
-no_fully_estimated,XGBoost,2,Steglitz-Zehlendorf,,1.07,1.0451,,,,,8,1,200,10,0.03,0.8
-no_fully_estimated,XGBoost,2,Tempelhof-Schöneberg,,1.0729,1.0431,,,,,8,1,200,10,0.03,0.8
-no_fully_estimated,XGBoost,2,Treptow-Köpenick,,1.0728,1.0433,,,,,8,1,200,10,0.03,0.8
-no_fully_estimated,XGBoost,3,Charlottenburg-Wilmersdorf,,1.0594,1.0445,,,,,4,5,200,1,0.05,0.8
-no_fully_estimated,XGBoost,3,Friedrichshain-Kreuzberg,,1.061,1.042,,,,,6,5,400,10,0.03,0.8
-no_fully_estimated,XGBoost,3,Lichtenberg,,1.0619,1.0439,,,,,6,5,400,10,0.03,0.8
-no_fully_estimated,XGBoost,3,Marzahn-Hellersdorf,,1.0661,1.0438,,,,,6,5,400,10,0.03,0.8
-no_fully_estimated,XGBoost,3,Mitte,,1.0693,1.0512,,,,,6,5,400,10,0.03,0.8
-no_fully_estimated,XGBoost,3,Neukölln,,1.0723,1.0531,,,,,6,5,400,10,0.03,0.8
-no_fully_estimated,XGBoost,3,Pankow,,1.0671,1.0487,,,,,6,5,400,10,0.03,0.8
-no_fully_estimated,XGBoost,3,Reinickendorf,,1.0693,1.0457,,,,,6,5,400,10,0.03,0.8
-no_fully_estimated,XGBoost,3,Spandau,,1.0656,1.0428,,,,,6,5,400,10,0.03,0.8
-no_fully_estimated,XGBoost,3,Steglitz-Zehlendorf,,1.0768,1.0533,,,,,6,1,200,5,0.03,0.8
-no_fully_estimated,XGBoost,3,Tempelhof-Schöneberg,,1.071,1.0563,,,,,4,5,200,1,0.05,0.8
-no_fully_estimated,XGBoost,3,Treptow-Köpenick,,1.0651,1.0449,,,,,6,5,400,10,0.03,0.8
-no_fully_estimated,XGBoost,4,Charlottenburg-Wilmersdorf,,1.0642,1.037,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,4,Friedrichshain-Kreuzberg,,1.0643,1.0387,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,4,Lichtenberg,,1.056,1.0361,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,4,Marzahn-Hellersdorf,,1.0539,1.0336,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,4,Mitte,,1.0553,1.0381,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,4,Neukölln,,1.0519,1.0378,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,4,Pankow,,1.0588,1.0381,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,4,Reinickendorf,,1.0518,1.0368,,,,,4,1,700,1,0.03,0.8
-no_fully_estimated,XGBoost,4,Spandau,,1.0504,1.0343,,,,,4,1,700,1,0.03,0.8
-no_fully_estimated,XGBoost,4,Steglitz-Zehlendorf,,1.061,1.0433,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,4,Tempelhof-Schöneberg,,1.0512,1.0406,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,4,Treptow-Köpenick,,1.0534,1.0388,,,,,6,5,200,10,0.05,0.8
-no_fully_estimated,XGBoost,5,Charlottenburg-Wilmersdorf,,1.0424,1.0328,,,,,6,5,700,5,0.03,0.8
-no_fully_estimated,XGBoost,5,Friedrichshain-Kreuzberg,,1.0512,1.0405,,,,,8,5,400,1,0.03,0.8
-no_fully_estimated,XGBoost,5,Lichtenberg,,1.0323,1.0263,,,,,6,5,700,5,0.03,0.8
-no_fully_estimated,XGBoost,5,Marzahn-Hellersdorf,,1.0339,1.0233,,,,,6,5,700,5,0.03,0.8
-no_fully_estimated,XGBoost,5,Mitte,,1.0456,1.0302,,,,,6,5,700,5,0.03,0.8
-no_fully_estimated,XGBoost,5,Neukölln,,1.0489,1.0342,,,,,6,5,700,5,0.03,0.8
-no_fully_estimated,XGBoost,5,Pankow,,1.0523,1.0391,,,,,6,5,700,5,0.03,0.8
-no_fully_estimated,XGBoost,5,Reinickendorf,,1.0579,1.0389,,,,,6,5,700,5,0.03,0.8
-no_fully_estimated,XGBoost,5,Spandau,,1.0579,1.0366,,,,,6,5,700,5,0.03,0.8
-no_fully_estimated,XGBoost,5,Steglitz-Zehlendorf,,1.0593,1.0362,,,,,6,5,700,5,0.03,0.8
-no_fully_estimated,XGBoost,5,Tempelhof-Schöneberg,,1.0582,1.0448,,,,,6,5,700,5,0.03,0.8
-no_fully_estimated,XGBoost,5,Treptow-Köpenick,,1.0629,1.0486,,,,,8,5,400,1,0.03,0.8
-with_implausible,XGBoost,1,Charlottenburg-Wilmersdorf,,1.0582,1.0531,,,,,8,5,400,10,0.03,0.8
-with_implausible,XGBoost,1,Friedrichshain-Kreuzberg,,1.0623,1.0536,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,1,Lichtenberg,,1.0594,1.0507,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,1,Marzahn-Hellersdorf,,1.0541,1.0505,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,1,Mitte,,1.0592,1.0538,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,1,Neukölln,,1.0577,1.0498,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,1,Pankow,,1.065,1.0492,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,1,Reinickendorf,,1.0642,1.0486,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,1,Spandau,,1.0626,1.0478,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,1,Steglitz-Zehlendorf,,1.0625,1.0508,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,1,Tempelhof-Schöneberg,,1.0597,1.0534,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,1,Treptow-Köpenick,,1.0588,1.0426,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,2,Charlottenburg-Wilmersdorf,,1.0564,1.0516,,,,,4,1,700,1,0.03,0.8
-with_implausible,XGBoost,2,Friedrichshain-Kreuzberg,,1.0744,1.063,,,,,8,1,200,10,0.03,0.8
-with_implausible,XGBoost,2,Lichtenberg,,1.0736,1.0624,,,,,8,1,200,10,0.03,0.8
-with_implausible,XGBoost,2,Marzahn-Hellersdorf,,1.0721,1.0573,,,,,8,1,200,10,0.03,0.8
-with_implausible,XGBoost,2,Mitte,,1.0785,1.0694,,,,,8,1,200,10,0.03,0.8
-with_implausible,XGBoost,2,Neukölln,,1.0742,1.0701,,,,,8,1,200,10,0.03,0.8
-with_implausible,XGBoost,2,Pankow,,1.0661,1.0559,,,,,4,1,700,1,0.03,0.8
-with_implausible,XGBoost,2,Reinickendorf,,1.0683,1.0592,,,,,8,1,200,10,0.03,0.8
-with_implausible,XGBoost,2,Spandau,,1.0687,1.0585,,,,,8,1,200,10,0.03,0.8
-with_implausible,XGBoost,2,Steglitz-Zehlendorf,,1.0693,1.0548,,,,,8,1,200,10,0.03,0.8
-with_implausible,XGBoost,2,Tempelhof-Schöneberg,,1.0683,1.0525,,,,,8,1,200,10,0.03,0.8
-with_implausible,XGBoost,2,Treptow-Köpenick,,1.0683,1.047,,,,,8,1,200,10,0.03,0.8
-with_implausible,XGBoost,3,Charlottenburg-Wilmersdorf,,1.06,1.0554,,,,,4,5,200,1,0.05,0.8
-with_implausible,XGBoost,3,Friedrichshain-Kreuzberg,,1.0659,1.0532,,,,,4,5,200,1,0.05,0.8
-with_implausible,XGBoost,3,Lichtenberg,,1.0632,1.0546,,,,,6,5,400,10,0.03,0.8
-with_implausible,XGBoost,3,Marzahn-Hellersdorf,,1.0632,1.0553,,,,,4,5,200,1,0.05,0.8
-with_implausible,XGBoost,3,Mitte,,1.0682,1.0692,,,,,4,1,200,5,0.05,0.8
-with_implausible,XGBoost,3,Neukölln,,1.0716,1.0707,,,,,4,5,200,1,0.05,0.8
-with_implausible,XGBoost,3,Pankow,,1.0747,1.069,,,,,6,1,200,5,0.03,0.8
-with_implausible,XGBoost,3,Reinickendorf,,1.0685,1.0595,,,,,4,5,200,1,0.05,0.8
-with_implausible,XGBoost,3,Spandau,,1.0671,1.0588,,,,,4,5,200,1,0.05,0.8
-with_implausible,XGBoost,3,Steglitz-Zehlendorf,,1.0734,1.0629,,,,,4,5,200,1,0.05,0.8
-with_implausible,XGBoost,3,Tempelhof-Schöneberg,,1.074,1.0627,,,,,6,5,400,10,0.03,0.8
-with_implausible,XGBoost,3,Treptow-Köpenick,,1.0651,1.0484,,,,,6,5,400,10,0.03,0.8
-with_implausible,XGBoost,4,Charlottenburg-Wilmersdorf,,1.0655,1.0471,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,4,Friedrichshain-Kreuzberg,,1.0659,1.0486,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,4,Lichtenberg,,1.0573,1.0472,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,4,Marzahn-Hellersdorf,,1.0545,1.0418,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,4,Mitte,,1.0548,1.0496,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,4,Neukölln,,1.0504,1.0472,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,4,Pankow,,1.0577,1.0512,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,4,Reinickendorf,,1.0543,1.0499,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,4,Spandau,,1.0573,1.0511,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,4,Steglitz-Zehlendorf,,1.0614,1.055,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,4,Tempelhof-Schöneberg,,1.0536,1.055,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,4,Treptow-Köpenick,,1.0528,1.0436,,,,,6,5,200,10,0.05,0.8
-with_implausible,XGBoost,5,Charlottenburg-Wilmersdorf,,1.044,1.0469,,,,,6,5,700,5,0.03,0.8
-with_implausible,XGBoost,5,Friedrichshain-Kreuzberg,,1.0504,1.0501,,,,,8,5,400,1,0.03,0.8
-with_implausible,XGBoost,5,Lichtenberg,,1.031,1.0398,,,,,6,5,700,5,0.03,0.8
-with_implausible,XGBoost,5,Marzahn-Hellersdorf,,1.0363,1.0355,,,,,6,5,700,5,0.03,0.8
-with_implausible,XGBoost,5,Mitte,,1.046,1.0424,,,,,6,5,700,5,0.03,0.8
-with_implausible,XGBoost,5,Neukölln,,1.0501,1.0464,,,,,6,5,700,5,0.03,0.8
-with_implausible,XGBoost,5,Pankow,,1.0535,1.0513,,,,,6,5,700,5,0.03,0.8
-with_implausible,XGBoost,5,Reinickendorf,,1.0571,1.046,,,,,6,5,700,5,0.03,0.8
-with_implausible,XGBoost,5,Spandau,,1.0575,1.0462,,,,,6,5,700,5,0.03,0.8
-with_implausible,XGBoost,5,Steglitz-Zehlendorf,,1.0738,1.0549,,,,,8,5,400,1,0.03,0.8
-with_implausible,XGBoost,5,Tempelhof-Schöneberg,,1.0586,1.0575,,,,,6,5,700,5,0.03,0.8
-with_implausible,XGBoost,5,Treptow-Köpenick,,1.0639,1.0541,,,,,8,5,400,1,0.03,0.8
+random_split,Linear,1,random 20 %,5.3367,1.1797,1.0661,,,,,,,,,,
+random_split,Linear,2,random 20 %,5.3367,1.1848,1.07,,,,,,,,,,
+random_split,Linear,3,random 20 %,5.3367,1.1759,1.0682,,,,,,,,,,
+random_split,Linear,4,random 20 %,5.3367,1.1878,1.0685,,,,,,,,,,
+random_split,Linear,5,random 20 %,5.3367,1.1699,1.0664,,,,,,,,,,
+random_split,Neural Net (MLP),1,random 20 %,0.1,1.1295,1.0445,0.003,"(128, 64)",,,,,,,,
+random_split,Neural Net (MLP),2,random 20 %,0.001,1.1461,1.0611,0.0005,"(64,)",,,,,,,,
+random_split,Neural Net (MLP),3,random 20 %,0.1,1.1396,1.0563,0.0005,"(64,)",,,,,,,,
+random_split,Neural Net (MLP),4,random 20 %,0.1,1.1124,1.0752,0.003,"(64, 32, 16)",,,,,,,,
+random_split,Neural Net (MLP),5,random 20 %,0.1,1.1571,1.0673,0.0005,"(128, 64)",,,,,,,,
+random_split,Random Forest,1,random 20 %,,1.179,1.0777,,,2,0.5,20,,,,,
+random_split,Random Forest,2,random 20 %,,1.1782,1.0795,,,2,0.5,,,,,,
+random_split,Random Forest,3,random 20 %,,1.1747,1.0786,,,2,0.5,20,,,,,
+random_split,Random Forest,4,random 20 %,,1.1798,1.0766,,,2,0.5,20,,,,,
+random_split,Random Forest,5,random 20 %,,1.1755,1.0775,,,2,0.5,20,,,,,
+random_split,XGBoost,1,random 20 %,,1.1523,1.0639,,,,,6,5,200,10,0.05,0.8
+random_split,XGBoost,2,random 20 %,,1.1515,1.0685,,,,,8,1,200,10,0.03,0.8
+random_split,XGBoost,3,random 20 %,,1.1641,1.0739,,,,,6,1,200,5,0.03,0.8
+random_split,XGBoost,4,random 20 %,,1.1516,1.0655,,,,,6,5,200,10,0.05,0.8
+random_split,XGBoost,5,random 20 %,,1.1512,1.0679,,,,,8,5,400,1,0.03,0.8
+district,Linear,1,Charlottenburg-Wilmersdorf,5.3367,1.1845,1.0701,,,,,,,,,,
+district,Linear,1,Friedrichshain-Kreuzberg,5.3367,1.1839,1.0692,,,,,,,,,,
+district,Linear,1,Lichtenberg,5.3367,1.1739,1.0658,,,,,,,,,,
+district,Linear,1,Marzahn-Hellersdorf,5.3367,1.1691,1.0613,,,,,,,,,,
+district,Linear,1,Mitte,5.3367,1.1714,1.0619,,,,,,,,,,
+district,Linear,1,Neukölln,5.3367,1.1687,1.0577,,,,,,,,,,
+district,Linear,1,Pankow,15.199,1.1718,1.0646,,,,,,,,,,
+district,Linear,1,Reinickendorf,15.199,1.172,1.0635,,,,,,,,,,
+district,Linear,1,Spandau,15.199,1.1514,1.0628,,,,,,,,,,
+district,Linear,1,Steglitz-Zehlendorf,15.199,1.1696,1.0599,,,,,,,,,,
+district,Linear,1,Tempelhof-Schöneberg,15.199,1.1671,1.0596,,,,,,,,,,
+district,Linear,1,Treptow-Köpenick,15.199,1.1797,1.0634,,,,,,,,,,
+district,Linear,2,Charlottenburg-Wilmersdorf,15.199,1.1849,1.0757,,,,,,,,,,
+district,Linear,2,Friedrichshain-Kreuzberg,15.199,1.1887,1.0745,,,,,,,,,,
+district,Linear,2,Lichtenberg,5.3367,1.1809,1.0714,,,,,,,,,,
+district,Linear,2,Marzahn-Hellersdorf,1.8738,1.1814,1.0669,,,,,,,,,,
+district,Linear,2,Mitte,0.01,1.174,1.0652,,,,,,,,,,
+district,Linear,2,Neukölln,0.23101,1.1697,1.0647,,,,,,,,,,
+district,Linear,2,Pankow,1.8738,1.1752,1.0685,,,,,,,,,,
+district,Linear,2,Reinickendorf,1.8738,1.1759,1.0649,,,,,,,,,,
+district,Linear,2,Spandau,5.3367,1.156,1.0605,,,,,,,,,,
+district,Linear,2,Steglitz-Zehlendorf,1.8738,1.1742,1.0555,,,,,,,,,,
+district,Linear,2,Tempelhof-Schöneberg,5.3367,1.1739,1.0567,,,,,,,,,,
+district,Linear,2,Treptow-Köpenick,15.199,1.1791,1.06,,,,,,,,,,
+district,Linear,3,Charlottenburg-Wilmersdorf,15.199,1.1799,1.071,,,,,,,,,,
+district,Linear,3,Friedrichshain-Kreuzberg,15.199,1.1789,1.068,,,,,,,,,,
+district,Linear,3,Lichtenberg,5.3367,1.1724,1.0712,,,,,,,,,,
+district,Linear,3,Marzahn-Hellersdorf,15.199,1.1774,1.0695,,,,,,,,,,
+district,Linear,3,Mitte,15.199,1.1766,1.0729,,,,,,,,,,
+district,Linear,3,Neukölln,15.199,1.1815,1.0724,,,,,,,,,,
+district,Linear,3,Pankow,5.3367,1.1662,1.0692,,,,,,,,,,
+district,Linear,3,Reinickendorf,5.3367,1.1639,1.0649,,,,,,,,,,
+district,Linear,3,Spandau,5.3367,1.1464,1.063,,,,,,,,,,
+district,Linear,3,Steglitz-Zehlendorf,1.8738,1.1639,1.062,,,,,,,,,,
+district,Linear,3,Tempelhof-Schöneberg,1.8738,1.1699,1.0665,,,,,,,,,,
+district,Linear,3,Treptow-Köpenick,15.199,1.1754,1.07,,,,,,,,,,
+district,Linear,4,Charlottenburg-Wilmersdorf,1.8738,1.1898,1.0612,,,,,,,,,,
+district,Linear,4,Friedrichshain-Kreuzberg,5.3367,1.1874,1.0591,,,,,,,,,,
+district,Linear,4,Lichtenberg,1.8738,1.1754,1.0602,,,,,,,,,,
+district,Linear,4,Marzahn-Hellersdorf,5.3367,1.1774,1.0561,,,,,,,,,,
+district,Linear,4,Mitte,5.3367,1.1757,1.0603,,,,,,,,,,
+district,Linear,4,Neukölln,5.3367,1.169,1.0568,,,,,,,,,,
+district,Linear,4,Pankow,5.3367,1.1728,1.0655,,,,,,,,,,
+district,Linear,4,Reinickendorf,15.199,1.1738,1.0669,,,,,,,,,,
+district,Linear,4,Spandau,15.199,1.1539,1.0661,,,,,,,,,,
+district,Linear,4,Steglitz-Zehlendorf,43.288,1.1753,1.0699,,,,,,,,,,
+district,Linear,4,Tempelhof-Schöneberg,15.199,1.1626,1.0651,,,,,,,,,,
+district,Linear,4,Treptow-Köpenick,15.199,1.178,1.0688,,,,,,,,,,
+district,Linear,5,Charlottenburg-Wilmersdorf,5.3367,1.1653,1.0673,,,,,,,,,,
+district,Linear,5,Friedrichshain-Kreuzberg,5.3367,1.1651,1.0635,,,,,,,,,,
+district,Linear,5,Lichtenberg,5.3367,1.1479,1.0559,,,,,,,,,,
+district,Linear,5,Marzahn-Hellersdorf,5.3367,1.1563,1.0558,,,,,,,,,,
+district,Linear,5,Mitte,5.3367,1.1687,1.0627,,,,,,,,,,
+district,Linear,5,Neukölln,5.3367,1.1726,1.0625,,,,,,,,,,
+district,Linear,5,Pankow,5.3367,1.1777,1.0712,,,,,,,,,,
+district,Linear,5,Reinickendorf,15.199,1.1816,1.0725,,,,,,,,,,
+district,Linear,5,Spandau,5.3367,1.1576,1.0673,,,,,,,,,,
+district,Linear,5,Steglitz-Zehlendorf,5.3367,1.1734,1.0661,,,,,,,,,,
+district,Linear,5,Tempelhof-Schöneberg,5.3367,1.1762,1.0706,,,,,,,,,,
+district,Linear,5,Treptow-Köpenick,5.3367,1.1775,1.0709,,,,,,,,,,
+district,Neural Net (MLP),1,Charlottenburg-Wilmersdorf,0.1,1.1342,1.0492,0.003,"(64,)",,,,,,,,
+district,Neural Net (MLP),1,Friedrichshain-Kreuzberg,0.1,1.1759,1.0594,0.003,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),1,Lichtenberg,0.1,1.1473,1.0568,0.0005,"(64,)",,,,,,,,
+district,Neural Net (MLP),1,Marzahn-Hellersdorf,0.1,1.1453,1.0647,0.0005,"(64,)",,,,,,,,
+district,Neural Net (MLP),1,Mitte,0.1,1.1659,1.0586,0.0005,"(64,)",,,,,,,,
+district,Neural Net (MLP),1,Neukölln,0.1,1.155,1.0648,0.0005,"(64,)",,,,,,,,
+district,Neural Net (MLP),1,Pankow,0.1,1.177,1.1029,0.003,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),1,Reinickendorf,0.1,1.1413,1.0625,0.003,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),1,Spandau,0.1,1.1377,1.0503,0.003,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),1,Steglitz-Zehlendorf,0.1,1.2023,1.0953,0.003,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),1,Tempelhof-Schöneberg,0.1,1.2037,1.0828,0.003,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),1,Treptow-Köpenick,0.1,1.1839,1.0721,0.003,"(64,)",,,,,,,,
+district,Neural Net (MLP),2,Charlottenburg-Wilmersdorf,0.1,1.1698,1.0825,0.001,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),2,Friedrichshain-Kreuzberg,0.1,1.1405,1.0651,0.001,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),2,Lichtenberg,0.1,1.1671,1.084,0.001,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),2,Marzahn-Hellersdorf,0.1,1.158,1.0591,0.001,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),2,Mitte,0.1,1.1806,1.0852,0.001,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),2,Neukölln,0.1,1.1657,1.0918,0.001,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),2,Pankow,0.1,1.208,1.089,0.001,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),2,Reinickendorf,0.1,1.1413,1.081,0.0005,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),2,Spandau,0.1,1.137,1.0375,0.001,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),2,Steglitz-Zehlendorf,0.1,1.0851,1.0578,0.001,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),2,Tempelhof-Schöneberg,0.1,1.1477,1.0376,0.001,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),2,Treptow-Köpenick,0.1,1.1294,1.0353,0.0005,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),3,Charlottenburg-Wilmersdorf,0.1,1.1757,1.0371,0.003,"(64,)",,,,,,,,
+district,Neural Net (MLP),3,Friedrichshain-Kreuzberg,0.1,1.1505,1.0574,0.001,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),3,Lichtenberg,0.1,1.1012,1.0404,0.001,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),3,Marzahn-Hellersdorf,0.1,1.1487,1.0378,0.003,"(64,)",,,,,,,,
+district,Neural Net (MLP),3,Mitte,0.1,1.1019,1.0498,0.001,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),3,Neukölln,0.1,1.1708,1.0766,0.003,"(64,)",,,,,,,,
+district,Neural Net (MLP),3,Pankow,0.1,1.1051,1.0583,0.001,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),3,Reinickendorf,0.1,1.1445,1.0603,0.001,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),3,Spandau,0.1,1.1045,1.0337,0.003,"(64,)",,,,,,,,
+district,Neural Net (MLP),3,Steglitz-Zehlendorf,0.1,1.1049,1.0537,0.001,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),3,Tempelhof-Schöneberg,0.1,1.1506,1.0237,0.001,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),3,Treptow-Köpenick,0.1,1.1483,1.0582,0.0005,"(64,)",,,,,,,,
+district,Neural Net (MLP),4,Charlottenburg-Wilmersdorf,0.1,1.1498,1.0384,0.003,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),4,Friedrichshain-Kreuzberg,0.01,1.1317,1.0431,0.001,"(64,)",,,,,,,,
+district,Neural Net (MLP),4,Lichtenberg,0.1,1.1578,1.0567,0.003,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),4,Marzahn-Hellersdorf,0.01,1.1421,1.0446,0.001,"(64,)",,,,,,,,
+district,Neural Net (MLP),4,Mitte,0.1,1.1201,1.0618,0.003,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),4,Neukölln,0.1,1.1201,1.0585,0.003,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),4,Pankow,0.1,1.156,1.0796,0.003,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),4,Reinickendorf,0.1,1.16,1.0736,0.003,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),4,Spandau,0.1,1.1299,1.0707,0.003,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),4,Steglitz-Zehlendorf,0.01,1.1459,1.0719,0.001,"(64,)",,,,,,,,
+district,Neural Net (MLP),4,Tempelhof-Schöneberg,0.01,1.1349,1.0605,0.001,"(64,)",,,,,,,,
+district,Neural Net (MLP),4,Treptow-Köpenick,0.01,1.1444,1.0571,0.001,"(64,)",,,,,,,,
+district,Neural Net (MLP),5,Charlottenburg-Wilmersdorf,0.01,1.1722,1.0902,0.003,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),5,Friedrichshain-Kreuzberg,0.01,1.1737,1.0734,0.003,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),5,Lichtenberg,0.0001,1.1135,1.0447,0.001,"(64, 32)",,,,,,,,
+district,Neural Net (MLP),5,Marzahn-Hellersdorf,0.01,1.0904,1.0324,0.003,"(64, 32)",,,,,,,,
+district,Neural Net (MLP),5,Mitte,0.1,1.1228,1.0581,0.0005,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),5,Neukölln,0.1,1.1546,1.0736,0.0005,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),5,Pankow,0.1,1.1209,1.0313,0.0005,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),5,Reinickendorf,0.1,1.1624,1.0714,0.0005,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),5,Spandau,0.1,1.1432,1.0624,0.0005,"(64, 32, 16)",,,,,,,,
+district,Neural Net (MLP),5,Steglitz-Zehlendorf,0.1,1.1123,1.0486,0.0005,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),5,Tempelhof-Schöneberg,0.1,1.1873,1.0944,0.0005,"(128, 64)",,,,,,,,
+district,Neural Net (MLP),5,Treptow-Köpenick,0.1,1.1666,1.0746,0.0005,"(128, 64)",,,,,,,,
+district,Random Forest,1,Charlottenburg-Wilmersdorf,,1.1867,1.0877,,,2,0.5,20,,,,,
+district,Random Forest,1,Friedrichshain-Kreuzberg,,1.1789,1.0855,,,2,0.5,20,,,,,
+district,Random Forest,1,Lichtenberg,,1.1687,1.0811,,,2,0.5,20,,,,,
+district,Random Forest,1,Marzahn-Hellersdorf,,1.17,1.0785,,,4,0.5,,,,,,
+district,Random Forest,1,Mitte,,1.1626,1.0749,,,4,0.5,20,,,,,
+district,Random Forest,1,Neukölln,,1.169,1.0739,,,4,0.5,20,,,,,
+district,Random Forest,1,Pankow,,1.1761,1.0789,,,4,0.5,20,,,,,
+district,Random Forest,1,Reinickendorf,,1.1702,1.0799,,,4,0.5,,,,,,
+district,Random Forest,1,Spandau,,1.1509,1.0752,,,4,0.5,,,,,,
+district,Random Forest,1,Steglitz-Zehlendorf,,1.1555,1.0714,,,2,0.5,20,,,,,
+district,Random Forest,1,Tempelhof-Schöneberg,,1.1658,1.0784,,,2,0.5,20,,,,,
+district,Random Forest,1,Treptow-Köpenick,,1.1784,1.0808,,,2,0.5,20,,,,,
+district,Random Forest,2,Charlottenburg-Wilmersdorf,,1.1944,1.0943,,,4,0.5,,,,,,
+district,Random Forest,2,Friedrichshain-Kreuzberg,,1.1885,1.0919,,,4,0.5,,,,,,
+district,Random Forest,2,Lichtenberg,,1.1805,1.0866,,,2,0.5,,,,,,
+district,Random Forest,2,Marzahn-Hellersdorf,,1.1903,1.0895,,,4,0.5,,,,,,
+district,Random Forest,2,Mitte,,1.1809,1.0839,,,2,0.5,,,,,,
+district,Random Forest,2,Neukölln,,1.1888,1.0889,,,2,0.5,,,,,,
+district,Random Forest,2,Pankow,,1.1935,1.0899,,,2,0.5,,,,,,
+district,Random Forest,2,Reinickendorf,,1.1836,1.0851,,,2,0.5,,,,,,
+district,Random Forest,2,Spandau,,1.1634,1.0803,,,2,0.5,,,,,,
+district,Random Forest,2,Steglitz-Zehlendorf,,1.1738,1.0754,,,2,0.5,,,,,,
+district,Random Forest,2,Tempelhof-Schöneberg,,1.1735,1.0774,,,2,0.5,,,,,,
+district,Random Forest,2,Treptow-Köpenick,,1.1835,1.0773,,,2,0.5,,,,,,
+district,Random Forest,3,Charlottenburg-Wilmersdorf,,1.1869,1.0832,,,2,0.5,20,,,,,
+district,Random Forest,3,Friedrichshain-Kreuzberg,,1.1851,1.0817,,,2,0.5,20,,,,,
+district,Random Forest,3,Lichtenberg,,1.1769,1.0812,,,2,0.5,20,,,,,
+district,Random Forest,3,Marzahn-Hellersdorf,,1.1852,1.0809,,,2,0.5,20,,,,,
+district,Random Forest,3,Mitte,,1.1819,1.0852,,,2,0.5,20,,,,,
+district,Random Forest,3,Neukölln,,1.1999,1.0923,,,2,0.5,20,,,,,
+district,Random Forest,3,Pankow,,1.184,1.0851,,,2,0.5,20,,,,,
+district,Random Forest,3,Reinickendorf,,1.1775,1.0808,,,2,0.5,20,,,,,
+district,Random Forest,3,Spandau,,1.1593,1.0789,,,2,0.5,20,,,,,
+district,Random Forest,3,Steglitz-Zehlendorf,,1.1773,1.0795,,,2,0.5,20,,,,,
+district,Random Forest,3,Tempelhof-Schöneberg,,1.1797,1.0891,,,2,0.5,20,,,,,
+district,Random Forest,3,Treptow-Köpenick,,1.1816,1.0828,,,2,0.5,20,,,,,
+district,Random Forest,4,Charlottenburg-Wilmersdorf,,1.191,1.0811,,,2,0.5,20,,,,,
+district,Random Forest,4,Friedrichshain-Kreuzberg,,1.1848,1.0805,,,2,0.5,20,,,,,
+district,Random Forest,4,Lichtenberg,,1.1735,1.0795,,,2,0.5,20,,,,,
+district,Random Forest,4,Marzahn-Hellersdorf,,1.1713,1.0758,,,2,0.5,20,,,,,
+district,Random Forest,4,Mitte,,1.1644,1.0775,,,2,0.5,20,,,,,
+district,Random Forest,4,Neukölln,,1.1679,1.0749,,,2,0.5,20,,,,,
+district,Random Forest,4,Pankow,,1.175,1.0796,,,2,0.5,20,,,,,
+district,Random Forest,4,Reinickendorf,,1.1724,1.0819,,,2,0.5,20,,,,,
+district,Random Forest,4,Spandau,,1.161,1.0828,,,4,0.5,,,,,,
+district,Random Forest,4,Steglitz-Zehlendorf,,1.1753,1.083,,,4,0.5,,,,,,
+district,Random Forest,4,Tempelhof-Schöneberg,,1.1777,1.0907,,,4,0.5,,,,,,
+district,Random Forest,4,Treptow-Köpenick,,1.1826,1.0877,,,4,0.5,,,,,,
+district,Random Forest,5,Charlottenburg-Wilmersdorf,,1.1697,1.0778,,,2,0.5,20,,,,,
+district,Random Forest,5,Friedrichshain-Kreuzberg,,1.1675,1.0782,,,2,0.5,,,,,,
+district,Random Forest,5,Lichtenberg,,1.1655,1.0737,,,4,0.5,20,,,,,
+district,Random Forest,5,Marzahn-Hellersdorf,,1.1577,1.07,,,2,0.5,,,,,,
+district,Random Forest,5,Mitte,,1.1609,1.074,,,2,0.5,20,,,,,
+district,Random Forest,5,Neukölln,,1.1817,1.0852,,,4,0.5,20,,,,,
+district,Random Forest,5,Pankow,,1.1753,1.0929,,,2,0.5,20,,,,,
+district,Random Forest,5,Reinickendorf,,1.175,1.0884,,,2,0.5,20,,,,,
+district,Random Forest,5,Spandau,,1.159,1.0839,,,2,0.5,,,,,,
+district,Random Forest,5,Steglitz-Zehlendorf,,1.1772,1.0831,,,2,0.5,20,,,,,
+district,Random Forest,5,Tempelhof-Schöneberg,,1.1869,1.0942,,,2,0.5,20,,,,,
+district,Random Forest,5,Treptow-Köpenick,,1.1815,1.088,,,2,0.5,20,,,,,
+district,XGBoost,1,Charlottenburg-Wilmersdorf,,1.1595,1.0766,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,1,Friedrichshain-Kreuzberg,,1.1556,1.0748,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,1,Lichtenberg,,1.1474,1.0706,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,1,Marzahn-Hellersdorf,,1.1374,1.0646,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,1,Mitte,,1.1338,1.0674,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,1,Neukölln,,1.1435,1.0639,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,1,Pankow,,1.1459,1.0649,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,1,Reinickendorf,,1.1373,1.0658,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,1,Spandau,,1.1271,1.063,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,1,Steglitz-Zehlendorf,,1.1435,1.0611,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,1,Tempelhof-Schöneberg,,1.1379,1.0648,,,,,8,5,400,10,0.03,0.8
+district,XGBoost,1,Treptow-Köpenick,,1.1518,1.0669,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,2,Charlottenburg-Wilmersdorf,,1.1522,1.0766,,,,,4,1,700,1,0.03,0.8
+district,XGBoost,2,Friedrichshain-Kreuzberg,,1.1546,1.075,,,,,4,1,700,1,0.03,0.8
+district,XGBoost,2,Lichtenberg,,1.1583,1.0747,,,,,4,1,700,1,0.03,0.8
+district,XGBoost,2,Marzahn-Hellersdorf,,1.1657,1.0742,,,,,4,1,700,1,0.03,0.8
+district,XGBoost,2,Mitte,,1.1488,1.0748,,,,,4,1,700,1,0.03,0.8
+district,XGBoost,2,Neukölln,,1.1468,1.0746,,,,,4,1,700,1,0.03,0.8
+district,XGBoost,2,Pankow,,1.1523,1.0768,,,,,4,1,700,1,0.03,0.8
+district,XGBoost,2,Reinickendorf,,1.1633,1.0796,,,,,8,1,200,10,0.03,0.8
+district,XGBoost,2,Spandau,,1.1269,1.0647,,,,,4,1,700,1,0.03,0.8
+district,XGBoost,2,Steglitz-Zehlendorf,,1.1494,1.0642,,,,,6,1,200,1,0.05,0.8
+district,XGBoost,2,Tempelhof-Schöneberg,,1.1486,1.0678,,,,,8,1,200,10,0.03,0.8
+district,XGBoost,2,Treptow-Köpenick,,1.1596,1.0658,,,,,8,1,200,10,0.03,0.8
+district,XGBoost,3,Charlottenburg-Wilmersdorf,,1.1527,1.0776,,,,,4,5,200,1,0.05,0.8
+district,XGBoost,3,Friedrichshain-Kreuzberg,,1.1416,1.0688,,,,,6,5,400,10,0.03,0.8
+district,XGBoost,3,Lichtenberg,,1.1448,1.0717,,,,,4,5,200,1,0.05,0.8
+district,XGBoost,3,Marzahn-Hellersdorf,,1.151,1.0711,,,,,4,5,200,1,0.05,0.8
+district,XGBoost,3,Mitte,,1.1491,1.0786,,,,,4,5,200,1,0.05,0.8
+district,XGBoost,3,Neukölln,,1.1607,1.0808,,,,,4,1,200,5,0.05,0.8
+district,XGBoost,3,Pankow,,1.146,1.0774,,,,,4,5,200,1,0.05,0.8
+district,XGBoost,3,Reinickendorf,,1.1488,1.0762,,,,,4,5,200,1,0.05,0.8
+district,XGBoost,3,Spandau,,1.134,1.074,,,,,4,5,200,1,0.05,0.8
+district,XGBoost,3,Steglitz-Zehlendorf,,1.1628,1.0768,,,,,6,1,200,5,0.03,0.8
+district,XGBoost,3,Tempelhof-Schöneberg,,1.164,1.0833,,,,,6,1,200,5,0.03,0.8
+district,XGBoost,3,Treptow-Köpenick,,1.161,1.0748,,,,,6,1,200,5,0.03,0.8
+district,XGBoost,4,Charlottenburg-Wilmersdorf,,1.1328,1.06,,,,,4,1,700,1,0.03,0.8
+district,XGBoost,4,Friedrichshain-Kreuzberg,,1.1629,1.0676,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,4,Lichtenberg,,1.1471,1.0643,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,4,Marzahn-Hellersdorf,,1.144,1.0616,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,4,Mitte,,1.1346,1.0642,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,4,Neukölln,,1.1385,1.0597,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,4,Pankow,,1.1468,1.0649,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,4,Reinickendorf,,1.1466,1.0673,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,4,Spandau,,1.1286,1.0646,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,4,Steglitz-Zehlendorf,,1.135,1.0622,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,4,Tempelhof-Schöneberg,,1.1456,1.0783,,,,,4,1,400,10,0.03,0.5
+district,XGBoost,4,Treptow-Köpenick,,1.1495,1.0699,,,,,6,5,200,10,0.05,0.8
+district,XGBoost,5,Charlottenburg-Wilmersdorf,,1.1526,1.0707,,,,,8,5,400,1,0.03,0.8
+district,XGBoost,5,Friedrichshain-Kreuzberg,,1.1238,1.0566,,,,,6,5,700,5,0.03,0.8
+district,XGBoost,5,Lichtenberg,,1.1279,1.0554,,,,,8,5,400,1,0.03,0.8
+district,XGBoost,5,Marzahn-Hellersdorf,,1.1225,1.0485,,,,,6,5,700,5,0.03,0.8
+district,XGBoost,5,Mitte,,1.1173,1.0551,,,,,6,5,700,5,0.03,0.8
+district,XGBoost,5,Neukölln,,1.1322,1.0605,,,,,6,5,700,5,0.03,0.8
+district,XGBoost,5,Pankow,,1.1354,1.0649,,,,,6,5,700,5,0.03,0.8
+district,XGBoost,5,Reinickendorf,,1.1581,1.0857,,,,,4,1,200,5,0.05,0.5
+district,XGBoost,5,Spandau,,1.1284,1.064,,,,,6,5,700,5,0.03,0.8
+district,XGBoost,5,Steglitz-Zehlendorf,,1.1453,1.06,,,,,6,5,700,5,0.03,0.8
+district,XGBoost,5,Tempelhof-Schöneberg,,1.1431,1.0738,,,,,6,5,700,5,0.03,0.8
+district,XGBoost,5,Treptow-Köpenick,,1.1621,1.0823,,,,,4,1,200,5,0.05,0.5
+structure_type,Linear,1,Commercial / mixed,5.3367,1.1073,1.0478,,,,,,,,,,
+structure_type,Linear,1,Gründerzeit,5.3367,1.2135,1.0792,,,,,,,,,,
+structure_type,Linear,1,Interwar housing,5.3367,1.1765,1.0621,,,,,,,,,,
+structure_type,Linear,1,Large estates,15.199,1.1837,1.0655,,,,,,,,,,
+structure_type,Linear,1,Open land / infrastructure,5.3367,1.1454,1.0578,,,,,,,,,,
+structure_type,Linear,1,Post-war housing,5.3367,1.1915,1.0639,,,,,,,,,,
+structure_type,Linear,1,Public buildings,5.3367,1.163,1.0539,,,,,,,,,,
+structure_type,Linear,1,Recent housing,5.3367,1.1727,1.0631,,,,,,,,,,
+structure_type,Linear,1,Single-family houses,15.199,1.1909,1.0697,,,,,,,,,,
+structure_type,Linear,1,Villas / low-rise mixed,15.199,1.1812,1.0651,,,,,,,,,,
+structure_type,Linear,2,Commercial / mixed,1.8738,1.0992,1.0487,,,,,,,,,,
+structure_type,Linear,2,Gründerzeit,5.3367,1.2027,1.0787,,,,,,,,,,
+structure_type,Linear,2,Interwar housing,1.8738,1.1674,1.0628,,,,,,,,,,
+structure_type,Linear,2,Large estates,5.3367,1.1761,1.0613,,,,,,,,,,
+structure_type,Linear,2,Open land / infrastructure,0.01,1.1376,1.0581,,,,,,,,,,
+structure_type,Linear,2,Post-war housing,1.8738,1.1819,1.0654,,,,,,,,,,
+structure_type,Linear,2,Public buildings,5.3367,1.1533,1.0536,,,,,,,,,,
+structure_type,Linear,2,Recent housing,5.3367,1.1645,1.0631,,,,,,,,,,
+structure_type,Linear,2,Single-family houses,5.3367,1.1728,1.0685,,,,,,,,,,
+structure_type,Linear,2,Villas / low-rise mixed,5.3367,1.1684,1.0641,,,,,,,,,,
+structure_type,Linear,3,Commercial / mixed,5.3367,1.1074,1.053,,,,,,,,,,
+structure_type,Linear,3,Gründerzeit,1.8738,1.2005,1.0803,,,,,,,,,,
+structure_type,Linear,3,Interwar housing,1.8738,1.1736,1.0665,,,,,,,,,,
+structure_type,Linear,3,Large estates,5.3367,1.1831,1.0656,,,,,,,,,,
+structure_type,Linear,3,Open land / infrastructure,1.8738,1.1456,1.062,,,,,,,,,,
+structure_type,Linear,3,Post-war housing,1.8738,1.1883,1.0711,,,,,,,,,,
+structure_type,Linear,3,Public buildings,1.8738,1.1589,1.059,,,,,,,,,,
+structure_type,Linear,3,Recent housing,5.3367,1.1697,1.0673,,,,,,,,,,
+structure_type,Linear,3,Single-family houses,15.199,1.1857,1.0743,,,,,,,,,,
+structure_type,Linear,3,Villas / low-rise mixed,5.3367,1.1758,1.0681,,,,,,,,,,
+structure_type,Linear,4,Commercial / mixed,5.3367,1.1188,1.055,,,,,,,,,,
+structure_type,Linear,4,Gründerzeit,5.3367,1.2188,1.0868,,,,,,,,,,
+structure_type,Linear,4,Interwar housing,5.3367,1.1875,1.0718,,,,,,,,,,
+structure_type,Linear,4,Large estates,15.199,1.1987,1.0712,,,,,,,,,,
+structure_type,Linear,4,Open land / infrastructure,0.01,1.1546,1.0661,,,,,,,,,,
+structure_type,Linear,4,Post-war housing,5.3367,1.2035,1.0749,,,,,,,,,,
+structure_type,Linear,4,Public buildings,5.3367,1.1728,1.0633,,,,,,,,,,
+structure_type,Linear,4,Recent housing,5.3367,1.1841,1.0713,,,,,,,,,,
+structure_type,Linear,4,Single-family houses,15.199,1.1988,1.0754,,,,,,,,,,
+structure_type,Linear,4,Villas / low-rise mixed,15.199,1.1911,1.074,,,,,,,,,,
+structure_type,Linear,5,Commercial / mixed,5.3367,1.1066,1.0534,,,,,,,,,,
+structure_type,Linear,5,Gründerzeit,1.8738,1.2122,1.0854,,,,,,,,,,
+structure_type,Linear,5,Interwar housing,1.8738,1.1762,1.0682,,,,,,,,,,
+structure_type,Linear,5,Large estates,5.3367,1.187,1.067,,,,,,,,,,
+structure_type,Linear,5,Open land / infrastructure,0.01,1.1452,1.0628,,,,,,,,,,
+structure_type,Linear,5,Post-war housing,5.3367,1.1921,1.0706,,,,,,,,,,
+structure_type,Linear,5,Public buildings,1.8738,1.1622,1.0596,,,,,,,,,,
+structure_type,Linear,5,Recent housing,5.3367,1.1732,1.0686,,,,,,,,,,
+structure_type,Linear,5,Single-family houses,15.199,1.1883,1.0731,,,,,,,,,,
+structure_type,Linear,5,Villas / low-rise mixed,5.3367,1.1769,1.0679,,,,,,,,,,
+structure_type,Neural Net (MLP),1,Commercial / mixed,0.1,1.0969,1.0413,0.003,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),1,Gründerzeit,0.1,1.1874,1.063,0.0005,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),1,Interwar housing,0.1,1.1357,1.0492,0.0005,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),1,Large estates,0.1,1.1744,1.0524,0.003,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),1,Open land / infrastructure,0.1,1.1527,1.0553,0.003,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),1,Post-war housing,0.1,1.1732,1.0679,0.0005,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),1,Public buildings,0.1,1.1675,1.0703,0.0005,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),1,Recent housing,0.1,1.1257,1.0518,0.0005,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),1,Single-family houses,0.1,1.1354,1.0483,0.0005,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),1,Villas / low-rise mixed,0.1,1.1277,1.0431,0.0005,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),2,Commercial / mixed,0.1,1.066,1.0425,0.0005,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),2,Gründerzeit,0.1,1.1797,1.065,0.001,"(64, 32, 16)",,,,,,,,
+structure_type,Neural Net (MLP),2,Interwar housing,0.1,1.1175,1.0531,0.0005,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),2,Large estates,0.1,1.168,1.0679,0.0005,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),2,Open land / infrastructure,0.1,1.0839,1.0648,0.001,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),2,Post-war housing,0.1,1.1415,1.0515,0.001,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),2,Public buildings,0.1,1.1115,1.0502,0.001,"(64, 32, 16)",,,,,,,,
+structure_type,Neural Net (MLP),2,Recent housing,0.1,1.1437,1.0424,0.001,"(64, 32, 16)",,,,,,,,
+structure_type,Neural Net (MLP),2,Single-family houses,0.001,1.0982,1.0525,0.001,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),2,Villas / low-rise mixed,0.1,1.1273,1.0539,0.001,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),3,Commercial / mixed,0.1,1.0938,1.0544,0.0005,"(64, 32, 16)",,,,,,,,
+structure_type,Neural Net (MLP),3,Gründerzeit,0.1,1.1651,1.0561,0.003,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),3,Interwar housing,0.1,1.1594,1.0592,0.003,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),3,Large estates,0.1,1.1354,1.0532,0.001,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),3,Open land / infrastructure,0.1,1.1268,1.0508,0.001,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),3,Post-war housing,0.1,1.2291,1.0546,0.001,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),3,Public buildings,0.1,1.134,1.0521,0.001,"(64, 32, 16)",,,,,,,,
+structure_type,Neural Net (MLP),3,Recent housing,0.1,1.1288,1.0394,0.001,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),3,Single-family houses,0.1,1.1483,1.0648,0.0005,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),3,Villas / low-rise mixed,0.1,1.1551,1.0684,0.0005,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),4,Commercial / mixed,0.01,1.0974,1.0434,0.001,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),4,Gründerzeit,0.1,1.2201,1.0913,0.003,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),4,Interwar housing,0.1,1.1597,1.0673,0.003,"(64, 32, 16)",,,,,,,,
+structure_type,Neural Net (MLP),4,Large estates,0.1,1.2036,1.0845,0.003,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),4,Open land / infrastructure,0.1,1.1749,1.0621,0.003,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),4,Post-war housing,0.1,1.171,1.0836,0.003,"(64, 32, 16)",,,,,,,,
+structure_type,Neural Net (MLP),4,Public buildings,0.1,1.1051,1.0581,0.003,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),4,Recent housing,0.1,1.1185,1.0276,0.003,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),4,Single-family houses,0.01,1.1366,1.0632,0.001,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),4,Villas / low-rise mixed,0.01,1.1698,1.0738,0.001,"(64,)",,,,,,,,
+structure_type,Neural Net (MLP),5,Commercial / mixed,0.1,1.0471,1.0504,0.0005,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),5,Gründerzeit,0.1,1.1951,1.0768,0.0005,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),5,Interwar housing,0.1,1.1542,1.0633,0.0005,"(64, 32, 16)",,,,,,,,
+structure_type,Neural Net (MLP),5,Large estates,0.1,1.1775,1.0862,0.0005,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),5,Open land / infrastructure,0.1,1.1005,1.0704,0.0005,"(64, 32, 16)",,,,,,,,
+structure_type,Neural Net (MLP),5,Post-war housing,0.1,1.1459,1.0656,0.0005,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),5,Public buildings,0.1,1.1041,1.0508,0.0005,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),5,Recent housing,0.1,1.1185,1.0538,0.0005,"(64, 32, 16)",,,,,,,,
+structure_type,Neural Net (MLP),5,Single-family houses,0.1,1.1069,1.0308,0.0005,"(128, 64)",,,,,,,,
+structure_type,Neural Net (MLP),5,Villas / low-rise mixed,0.1,1.1528,1.0634,0.0005,"(128, 64)",,,,,,,,
+structure_type,Random Forest,1,Commercial / mixed,,1.1159,1.0667,,,2,0.5,20,,,,,
+structure_type,Random Forest,1,Gründerzeit,,1.21,1.0947,,,2,0.5,20,,,,,
+structure_type,Random Forest,1,Interwar housing,,1.1733,1.0787,,,2,0.5,20,,,,,
+structure_type,Random Forest,1,Large estates,,1.186,1.0838,,,4,0.5,20,,,,,
+structure_type,Random Forest,1,Open land / infrastructure,,1.1563,1.0755,,,4,0.5,,,,,,
+structure_type,Random Forest,1,Post-war housing,,1.2002,1.0873,,,4,0.5,,,,,,
+structure_type,Random Forest,1,Public buildings,,1.1643,1.0694,,,2,0.5,20,,,,,
+structure_type,Random Forest,1,Recent housing,,1.17,1.0757,,,2,0.5,20,,,,,
+structure_type,Random Forest,1,Single-family houses,,1.1799,1.0801,,,2,0.5,20,,,,,
+structure_type,Random Forest,1,Villas / low-rise mixed,,1.1808,1.0808,,,4,0.5,,,,,,
+structure_type,Random Forest,2,Commercial / mixed,,1.1031,1.0647,,,1,0.5,20,,,,,
+structure_type,Random Forest,2,Gründerzeit,,1.2158,1.1,,,2,0.5,,,,,,
+structure_type,Random Forest,2,Interwar housing,,1.1765,1.08,,,2,0.5,,,,,,
+structure_type,Random Forest,2,Large estates,,1.1865,1.081,,,2,0.5,,,,,,
+structure_type,Random Forest,2,Open land / infrastructure,,1.1586,1.0757,,,2,0.5,,,,,,
+structure_type,Random Forest,2,Post-war housing,,1.1901,1.0835,,,1,0.5,20,,,,,
+structure_type,Random Forest,2,Public buildings,,1.163,1.0698,,,2,0.5,,,,,,
+structure_type,Random Forest,2,Recent housing,,1.1736,1.0798,,,2,0.5,,,,,,
+structure_type,Random Forest,2,Single-family houses,,1.1796,1.0833,,,2,0.5,,,,,,
+structure_type,Random Forest,2,Villas / low-rise mixed,,1.1721,1.0781,,,2,0.5,,,,,,
+structure_type,Random Forest,3,Commercial / mixed,,1.1176,1.0679,,,2,0.5,20,,,,,
+structure_type,Random Forest,3,Gründerzeit,,1.2148,1.0952,,,2,0.5,20,,,,,
+structure_type,Random Forest,3,Interwar housing,,1.1833,1.0814,,,2,0.5,20,,,,,
+structure_type,Random Forest,3,Large estates,,1.1877,1.0801,,,2,0.5,20,,,,,
+structure_type,Random Forest,3,Open land / infrastructure,,1.159,1.0735,,,2,0.5,20,,,,,
+structure_type,Random Forest,3,Post-war housing,,1.1951,1.0864,,,2,0.5,20,,,,,
+structure_type,Random Forest,3,Public buildings,,1.171,1.0735,,,2,0.5,20,,,,,
+structure_type,Random Forest,3,Recent housing,,1.1769,1.0789,,,2,0.5,20,,,,,
+structure_type,Random Forest,3,Single-family houses,,1.1842,1.0853,,,2,0.5,20,,,,,
+structure_type,Random Forest,3,Villas / low-rise mixed,,1.1842,1.0801,,,2,0.5,20,,,,,
+structure_type,Random Forest,4,Commercial / mixed,,1.1206,1.0724,,,2,0.5,20,,,,,
+structure_type,Random Forest,4,Gründerzeit,,1.2256,1.1075,,,4,0.5,,,,,,
+structure_type,Random Forest,4,Interwar housing,,1.1888,1.088,,,2,0.5,20,,,,,
+structure_type,Random Forest,4,Large estates,,1.1944,1.0861,,,2,0.5,20,,,,,
+structure_type,Random Forest,4,Open land / infrastructure,,1.1629,1.0795,,,2,0.5,20,,,,,
+structure_type,Random Forest,4,Post-war housing,,1.2022,1.0922,,,2,0.5,20,,,,,
+structure_type,Random Forest,4,Public buildings,,1.1675,1.0758,,,2,0.5,20,,,,,
+structure_type,Random Forest,4,Recent housing,,1.1894,1.0866,,,4,0.5,,,,,,
+structure_type,Random Forest,4,Single-family houses,,1.1885,1.0898,,,2,0.5,20,,,,,
+structure_type,Random Forest,4,Villas / low-rise mixed,,1.1909,1.0883,,,4,0.5,,,,,,
+structure_type,Random Forest,5,Commercial / mixed,,1.1138,1.0725,,,2,0.5,20,,,,,
+structure_type,Random Forest,5,Gründerzeit,,1.2154,1.1057,,,2,0.5,,,,,,
+structure_type,Random Forest,5,Interwar housing,,1.1795,1.0873,,,2,0.5,20,,,,,
+structure_type,Random Forest,5,Large estates,,1.188,1.0872,,,2,0.5,,,,,,
+structure_type,Random Forest,5,Open land / infrastructure,,1.1608,1.0813,,,2,0.5,,,,,,
+structure_type,Random Forest,5,Post-war housing,,1.1895,1.0907,,,2,0.5,,,,,,
+structure_type,Random Forest,5,Public buildings,,1.1699,1.0787,,,2,0.5,,,,,,
+structure_type,Random Forest,5,Recent housing,,1.1749,1.0856,,,2,0.5,,,,,,
+structure_type,Random Forest,5,Single-family houses,,1.1883,1.0943,,,4,0.5,20,,,,,
+structure_type,Random Forest,5,Villas / low-rise mixed,,1.1784,1.0858,,,2,0.5,,,,,,
+structure_type,XGBoost,1,Commercial / mixed,,1.1016,1.056,,,,,8,5,400,10,0.03,0.8
+structure_type,XGBoost,1,Gründerzeit,,1.1851,1.0784,,,,,6,5,200,10,0.05,0.8
+structure_type,XGBoost,1,Interwar housing,,1.149,1.0646,,,,,8,5,400,10,0.03,0.8
+structure_type,XGBoost,1,Large estates,,1.1519,1.0669,,,,,8,5,400,10,0.03,0.8
+structure_type,XGBoost,1,Open land / infrastructure,,1.1327,1.0599,,,,,6,5,200,10,0.05,0.8
+structure_type,XGBoost,1,Post-war housing,,1.1589,1.066,,,,,8,5,400,10,0.03,0.8
+structure_type,XGBoost,1,Public buildings,,1.1419,1.0605,,,,,6,5,200,10,0.05,0.8
+structure_type,XGBoost,1,Recent housing,,1.1488,1.0658,,,,,8,5,400,10,0.03,0.8
+structure_type,XGBoost,1,Single-family houses,,1.1646,1.0747,,,,,4,1,700,1,0.03,0.5
+structure_type,XGBoost,1,Villas / low-rise mixed,,1.1547,1.0691,,,,,6,5,200,10,0.05,0.8
+structure_type,XGBoost,2,Commercial / mixed,,1.0991,1.0625,,,,,8,1,200,10,0.03,0.8
+structure_type,XGBoost,2,Gründerzeit,,1.1591,1.0768,,,,,4,1,700,1,0.03,0.8
+structure_type,XGBoost,2,Interwar housing,,1.1313,1.0636,,,,,4,1,700,1,0.03,0.8
+structure_type,XGBoost,2,Large estates,,1.165,1.0716,,,,,8,1,200,10,0.03,0.8
+structure_type,XGBoost,2,Open land / infrastructure,,1.1361,1.0665,,,,,8,1,200,10,0.03,0.8
+structure_type,XGBoost,2,Post-war housing,,1.1707,1.0787,,,,,8,1,200,10,0.03,0.8
+structure_type,XGBoost,2,Public buildings,,1.1259,1.0558,,,,,4,1,700,1,0.03,0.8
+structure_type,XGBoost,2,Recent housing,,1.1265,1.0616,,,,,4,1,700,1,0.03,0.8
+structure_type,XGBoost,2,Single-family houses,,1.1322,1.0666,,,,,4,1,700,1,0.03,0.8
+structure_type,XGBoost,2,Villas / low-rise mixed,,1.1297,1.0607,,,,,4,1,700,1,0.03,0.8
+structure_type,XGBoost,3,Commercial / mixed,,1.0946,1.0563,,,,,6,5,400,10,0.03,0.8
+structure_type,XGBoost,3,Gründerzeit,,1.1878,1.0876,,,,,6,1,200,5,0.03,0.8
+structure_type,XGBoost,3,Interwar housing,,1.1465,1.0719,,,,,4,1,200,5,0.05,0.8
+structure_type,XGBoost,3,Large estates,,1.1497,1.061,,,,,6,5,400,10,0.03,0.8
+structure_type,XGBoost,3,Open land / infrastructure,,1.1303,1.058,,,,,6,5,400,10,0.03,0.8
+structure_type,XGBoost,3,Post-war housing,,1.1687,1.076,,,,,6,1,200,5,0.03,0.8
+structure_type,XGBoost,3,Public buildings,,1.1343,1.0589,,,,,6,5,400,10,0.03,0.8
+structure_type,XGBoost,3,Recent housing,,1.1483,1.0728,,,,,4,5,200,1,0.05,0.8
+structure_type,XGBoost,3,Single-family houses,,1.1555,1.0759,,,,,4,1,200,5,0.05,0.8
+structure_type,XGBoost,3,Villas / low-rise mixed,,1.1622,1.0757,,,,,6,1,200,5,0.03,0.8
+structure_type,XGBoost,4,Commercial / mixed,,1.1062,1.063,,,,,6,5,200,10,0.05,0.8
+structure_type,XGBoost,4,Gründerzeit,,1.1774,1.0908,,,,,6,5,200,10,0.05,0.8
+structure_type,XGBoost,4,Interwar housing,,1.1613,1.0768,,,,,6,5,200,10,0.05,0.8
+structure_type,XGBoost,4,Large estates,,1.1684,1.0758,,,,,4,1,400,10,0.03,0.5
+structure_type,XGBoost,4,Open land / infrastructure,,1.1416,1.0731,,,,,4,1,400,10,0.03,0.5
+structure_type,XGBoost,4,Post-war housing,,1.176,1.0826,,,,,4,1,400,10,0.03,0.5
+structure_type,XGBoost,4,Public buildings,,1.1407,1.0688,,,,,6,5,200,10,0.05,0.8
+structure_type,XGBoost,4,Recent housing,,1.1506,1.0731,,,,,6,5,200,10,0.05,0.8
+structure_type,XGBoost,4,Single-family houses,,1.1674,1.0827,,,,,4,1,400,10,0.03,0.5
+structure_type,XGBoost,4,Villas / low-rise mixed,,1.1598,1.0749,,,,,6,5,200,10,0.05,0.8
+structure_type,XGBoost,5,Commercial / mixed,,1.0913,1.0562,,,,,6,5,700,5,0.03,0.8
+structure_type,XGBoost,5,Gründerzeit,,1.1962,1.0989,,,,,4,1,200,5,0.05,0.5
+structure_type,XGBoost,5,Interwar housing,,1.1517,1.064,,,,,6,5,700,5,0.03,0.8
+structure_type,XGBoost,5,Large estates,,1.1669,1.0805,,,,,4,1,200,5,0.05,0.5
+structure_type,XGBoost,5,Open land / infrastructure,,1.1311,1.0608,,,,,6,5,700,5,0.03,0.8
+structure_type,XGBoost,5,Post-war housing,,1.176,1.0847,,,,,4,1,200,5,0.05,0.5
+structure_type,XGBoost,5,Public buildings,,1.1365,1.0576,,,,,6,5,700,5,0.03,0.8
+structure_type,XGBoost,5,Recent housing,,1.1598,1.0816,,,,,4,1,200,5,0.05,0.5
+structure_type,XGBoost,5,Single-family houses,,1.1702,1.0855,,,,,4,1,200,5,0.05,0.5
+structure_type,XGBoost,5,Villas / low-rise mixed,,1.1601,1.0808,,,,,4,1,200,5,0.05,0.5
+floor_area_split,Linear,1,random 20 %,0.01,1.2507,1.0624,,,,,,,,,,
+floor_area_split,Linear,2,random 20 %,0.23101,1.2596,1.0687,,,,,,,,,,
+floor_area_split,Linear,3,random 20 %,0.01,1.2459,1.0655,,,,,,,,,,
+floor_area_split,Linear,4,random 20 %,0.01,1.2594,1.0663,,,,,,,,,,
+floor_area_split,Linear,5,random 20 %,0.65793,1.2424,1.0646,,,,,,,,,,
+floor_area_split,XGBoost,1,random 20 %,,1.1849,1.0774,,,,,4,1,700,1,0.03,0.5
+floor_area_split,XGBoost,2,random 20 %,,1.1944,1.0822,,,,,4,5,200,5,0.03,0.5
+floor_area_split,XGBoost,3,random 20 %,,1.1847,1.0809,,,,,4,5,200,10,0.03,0.8
+floor_area_split,XGBoost,4,random 20 %,,1.1954,1.0819,,,,,4,5,200,10,0.03,0.5
+floor_area_split,XGBoost,5,random 20 %,,1.174,1.0772,,,,,4,1,200,5,0.05,0.5
+floor_area_district,Linear,1,Charlottenburg-Wilmersdorf,0.01,1.261,1.0647,,,,,,,,,,
+floor_area_district,Linear,1,Friedrichshain-Kreuzberg,0.01,1.2593,1.062,,,,,,,,,,
+floor_area_district,Linear,1,Lichtenberg,0.01,1.2523,1.0606,,,,,,,,,,
+floor_area_district,Linear,1,Marzahn-Hellersdorf,0.01,1.2543,1.0585,,,,,,,,,,
+floor_area_district,Linear,1,Mitte,0.01,1.2437,1.0578,,,,,,,,,,
+floor_area_district,Linear,1,Neukölln,0.01,1.2351,1.055,,,,,,,,,,
+floor_area_district,Linear,1,Pankow,0.01,1.2506,1.0583,,,,,,,,,,
+floor_area_district,Linear,1,Reinickendorf,43.288,1.2473,1.0675,,,,,,,,,,
+floor_area_district,Linear,1,Spandau,15.199,1.224,1.0601,,,,,,,,,,
+floor_area_district,Linear,1,Steglitz-Zehlendorf,15.199,1.2395,1.0655,,,,,,,,,,
+floor_area_district,Linear,1,Tempelhof-Schöneberg,15.199,1.2359,1.0648,,,,,,,,,,
+floor_area_district,Linear,1,Treptow-Köpenick,0.01,1.2391,1.0626,,,,,,,,,,
+floor_area_district,Linear,2,Charlottenburg-Wilmersdorf,15.199,1.2612,1.0672,,,,,,,,,,
+floor_area_district,Linear,2,Friedrichshain-Kreuzberg,15.199,1.2614,1.0634,,,,,,,,,,
+floor_area_district,Linear,2,Lichtenberg,1.8738,1.2522,1.0605,,,,,,,,,,
+floor_area_district,Linear,2,Marzahn-Hellersdorf,15.199,1.258,1.0615,,,,,,,,,,
+floor_area_district,Linear,2,Mitte,0.01,1.2447,1.0571,,,,,,,,,,
+floor_area_district,Linear,2,Neukölln,15.199,1.2406,1.0611,,,,,,,,,,
+floor_area_district,Linear,2,Pankow,0.01,1.2549,1.0624,,,,,,,,,,
+floor_area_district,Linear,2,Reinickendorf,0.01,1.2441,1.0639,,,,,,,,,,
+floor_area_district,Linear,2,Spandau,0.01,1.2272,1.0609,,,,,,,,,,
+floor_area_district,Linear,2,Steglitz-Zehlendorf,0.01,1.2479,1.0672,,,,,,,,,,
+floor_area_district,Linear,2,Tempelhof-Schöneberg,0.01,1.244,1.066,,,,,,,,,,
+floor_area_district,Linear,2,Treptow-Köpenick,0.01,1.2497,1.0671,,,,,,,,,,
+floor_area_district,Linear,3,Charlottenburg-Wilmersdorf,0.01,1.2549,1.0684,,,,,,,,,,
+floor_area_district,Linear,3,Friedrichshain-Kreuzberg,0.01,1.255,1.0676,,,,,,,,,,
+floor_area_district,Linear,3,Lichtenberg,0.01,1.2487,1.0652,,,,,,,,,,
+floor_area_district,Linear,3,Marzahn-Hellersdorf,15.199,1.2557,1.0667,,,,,,,,,,
+floor_area_district,Linear,3,Mitte,0.01,1.2457,1.0616,,,,,,,,,,
+floor_area_district,Linear,3,Neukölln,0.01,1.2356,1.06,,,,,,,,,,
+floor_area_district,Linear,3,Pankow,0.01,1.2507,1.0646,,,,,,,,,,
+floor_area_district,Linear,3,Reinickendorf,0.01,1.238,1.0664,,,,,,,,,,
+floor_area_district,Linear,3,Spandau,0.01,1.2215,1.064,,,,,,,,,,
+floor_area_district,Linear,3,Steglitz-Zehlendorf,0.01,1.2381,1.0722,,,,,,,,,,
+floor_area_district,Linear,3,Tempelhof-Schöneberg,0.01,1.2356,1.0709,,,,,,,,,,
+floor_area_district,Linear,3,Treptow-Köpenick,0.01,1.2398,1.0685,,,,,,,,,,
+floor_area_district,Linear,4,Charlottenburg-Wilmersdorf,0.01,1.2656,1.0757,,,,,,,,,,
+floor_area_district,Linear,4,Friedrichshain-Kreuzberg,0.01,1.2627,1.0694,,,,,,,,,,
+floor_area_district,Linear,4,Lichtenberg,0.01,1.2556,1.0663,,,,,,,,,,
+floor_area_district,Linear,4,Marzahn-Hellersdorf,0.01,1.2586,1.0642,,,,,,,,,,
+floor_area_district,Linear,4,Mitte,0.65793,1.2451,1.0582,,,,,,,,,,
+floor_area_district,Linear,4,Neukölln,0.01,1.2365,1.0591,,,,,,,,,,
+floor_area_district,Linear,4,Pankow,1.8738,1.2472,1.0622,,,,,,,,,,
+floor_area_district,Linear,4,Reinickendorf,43.288,1.2429,1.069,,,,,,,,,,
+floor_area_district,Linear,4,Spandau,43.288,1.2261,1.0662,,,,,,,,,,
+floor_area_district,Linear,4,Steglitz-Zehlendorf,43.288,1.2438,1.0694,,,,,,,,,,
+floor_area_district,Linear,4,Tempelhof-Schöneberg,43.288,1.2394,1.0662,,,,,,,,,,
+floor_area_district,Linear,4,Treptow-Köpenick,43.288,1.2472,1.0673,,,,,,,,,,
+floor_area_district,Linear,5,Charlottenburg-Wilmersdorf,0.01,1.2468,1.0643,,,,,,,,,,
+floor_area_district,Linear,5,Friedrichshain-Kreuzberg,0.01,1.2477,1.0614,,,,,,,,,,
+floor_area_district,Linear,5,Lichtenberg,0.01,1.2406,1.0598,,,,,,,,,,
+floor_area_district,Linear,5,Marzahn-Hellersdorf,0.01,1.2447,1.0595,,,,,,,,,,
+floor_area_district,Linear,5,Mitte,0.01,1.2361,1.0588,,,,,,,,,,
+floor_area_district,Linear,5,Neukölln,0.01,1.2306,1.06,,,,,,,,,,
+floor_area_district,Linear,5,Pankow,5.3367,1.25,1.0664,,,,,,,,,,
+floor_area_district,Linear,5,Reinickendorf,0.01,1.2428,1.0677,,,,,,,,,,
+floor_area_district,Linear,5,Spandau,0.01,1.2258,1.0635,,,,,,,,,,
+floor_area_district,Linear,5,Steglitz-Zehlendorf,0.01,1.2439,1.069,,,,,,,,,,
+floor_area_district,Linear,5,Tempelhof-Schöneberg,0.01,1.2433,1.0649,,,,,,,,,,
+floor_area_district,Linear,5,Treptow-Köpenick,0.01,1.2487,1.0641,,,,,,,,,,
+floor_area_district,XGBoost,1,Charlottenburg-Wilmersdorf,,1.1939,1.0822,,,,,4,1,700,1,0.03,0.5
+floor_area_district,XGBoost,1,Friedrichshain-Kreuzberg,,1.1925,1.0797,,,,,4,1,700,1,0.03,0.5
+floor_area_district,XGBoost,1,Lichtenberg,,1.184,1.0731,,,,,4,1,700,1,0.03,0.5
+floor_area_district,XGBoost,1,Marzahn-Hellersdorf,,1.179,1.0707,,,,,4,1,700,1,0.03,0.5
+floor_area_district,XGBoost,1,Mitte,,1.1774,1.0742,,,,,4,1,700,1,0.03,0.5
+floor_area_district,XGBoost,1,Neukölln,,1.1712,1.0711,,,,,4,1,700,1,0.03,0.5
+floor_area_district,XGBoost,1,Pankow,,1.1838,1.0735,,,,,4,1,700,1,0.03,0.5
+floor_area_district,XGBoost,1,Reinickendorf,,1.1679,1.0743,,,,,4,1,700,1,0.03,0.5
+floor_area_district,XGBoost,1,Spandau,,1.1556,1.0712,,,,,4,1,700,1,0.03,0.5
+floor_area_district,XGBoost,1,Steglitz-Zehlendorf,,1.1723,1.0716,,,,,4,1,700,1,0.03,0.5
+floor_area_district,XGBoost,1,Tempelhof-Schöneberg,,1.1701,1.0756,,,,,4,1,700,1,0.03,0.5
+floor_area_district,XGBoost,1,Treptow-Köpenick,,1.1725,1.0725,,,,,4,1,700,1,0.03,0.5
+floor_area_district,XGBoost,2,Charlottenburg-Wilmersdorf,,1.197,1.0876,,,,,4,5,200,5,0.03,0.5
+floor_area_district,XGBoost,2,Friedrichshain-Kreuzberg,,1.1916,1.0837,,,,,4,5,200,5,0.03,0.5
+floor_area_district,XGBoost,2,Lichtenberg,,1.1867,1.0786,,,,,4,5,200,5,0.03,0.5
+floor_area_district,XGBoost,2,Marzahn-Hellersdorf,,1.1917,1.0807,,,,,4,5,200,5,0.03,0.5
+floor_area_district,XGBoost,2,Mitte,,1.1852,1.0785,,,,,4,5,200,5,0.03,0.5
+floor_area_district,XGBoost,2,Neukölln,,1.1867,1.0849,,,,,4,5,200,5,0.03,0.5
+floor_area_district,XGBoost,2,Pankow,,1.1982,1.086,,,,,4,5,200,5,0.03,0.5
+floor_area_district,XGBoost,2,Reinickendorf,,1.1853,1.0846,,,,,4,5,200,5,0.03,0.5
+floor_area_district,XGBoost,2,Spandau,,1.1734,1.0828,,,,,4,5,200,5,0.03,0.5
+floor_area_district,XGBoost,2,Steglitz-Zehlendorf,,1.1892,1.0831,,,,,4,5,200,5,0.03,0.5
+floor_area_district,XGBoost,2,Tempelhof-Schöneberg,,1.1884,1.0837,,,,,4,5,200,5,0.03,0.5
+floor_area_district,XGBoost,2,Treptow-Köpenick,,1.1893,1.0829,,,,,4,5,200,5,0.03,0.5
+floor_area_district,XGBoost,3,Charlottenburg-Wilmersdorf,,1.1922,1.0861,,,,,4,5,200,10,0.03,0.8
+floor_area_district,XGBoost,3,Friedrichshain-Kreuzberg,,1.1912,1.0876,,,,,4,5,200,10,0.03,0.8
+floor_area_district,XGBoost,3,Lichtenberg,,1.1866,1.0826,,,,,4,5,200,10,0.03,0.8
+floor_area_district,XGBoost,3,Marzahn-Hellersdorf,,1.1846,1.0838,,,,,4,5,200,10,0.03,0.8
+floor_area_district,XGBoost,3,Mitte,,1.1886,1.088,,,,,4,5,200,10,0.03,0.8
+floor_area_district,XGBoost,3,Neukölln,,1.1825,1.0865,,,,,4,5,200,10,0.03,0.8
+floor_area_district,XGBoost,3,Pankow,,1.1855,1.0875,,,,,4,5,200,10,0.03,0.8
+floor_area_district,XGBoost,3,Reinickendorf,,1.1726,1.0838,,,,,4,5,200,10,0.03,0.8
+floor_area_district,XGBoost,3,Spandau,,1.1599,1.0819,,,,,4,5,200,10,0.03,0.8
+floor_area_district,XGBoost,3,Steglitz-Zehlendorf,,1.1794,1.0863,,,,,4,5,200,10,0.03,0.8
+floor_area_district,XGBoost,3,Tempelhof-Schöneberg,,1.1812,1.0876,,,,,4,5,200,10,0.03,0.8
+floor_area_district,XGBoost,3,Treptow-Köpenick,,1.183,1.0838,,,,,4,5,200,10,0.03,0.8
+floor_area_district,XGBoost,4,Charlottenburg-Wilmersdorf,,1.205,1.0933,,,,,4,5,200,10,0.03,0.5
+floor_area_district,XGBoost,4,Friedrichshain-Kreuzberg,,1.2027,1.0879,,,,,4,5,200,10,0.03,0.5
+floor_area_district,XGBoost,4,Lichtenberg,,1.1953,1.0804,,,,,4,5,200,10,0.03,0.5
+floor_area_district,XGBoost,4,Marzahn-Hellersdorf,,1.1974,1.0824,,,,,4,5,200,10,0.03,0.5
+floor_area_district,XGBoost,4,Mitte,,1.1896,1.0778,,,,,4,5,200,10,0.03,0.5
+floor_area_district,XGBoost,4,Neukölln,,1.1879,1.0804,,,,,4,5,200,10,0.03,0.5
+floor_area_district,XGBoost,4,Pankow,,1.1887,1.0814,,,,,4,5,200,10,0.03,0.5
+floor_area_district,XGBoost,4,Reinickendorf,,1.1744,1.08,,,,,4,5,200,10,0.03,0.5
+floor_area_district,XGBoost,4,Spandau,,1.1576,1.0768,,,,,4,5,200,10,0.03,0.5
+floor_area_district,XGBoost,4,Steglitz-Zehlendorf,,1.1696,1.0779,,,,,4,5,200,10,0.03,0.5
+floor_area_district,XGBoost,4,Tempelhof-Schöneberg,,1.1718,1.0795,,,,,4,5,200,10,0.03,0.5
+floor_area_district,XGBoost,4,Treptow-Köpenick,,1.1804,1.0771,,,,,4,5,200,10,0.03,0.5
+floor_area_district,XGBoost,5,Charlottenburg-Wilmersdorf,,1.1831,1.0827,,,,,4,1,200,5,0.05,0.5
+floor_area_district,XGBoost,5,Friedrichshain-Kreuzberg,,1.18,1.0779,,,,,4,1,200,5,0.05,0.5
+floor_area_district,XGBoost,5,Lichtenberg,,1.1767,1.073,,,,,4,1,200,5,0.05,0.5
+floor_area_district,XGBoost,5,Marzahn-Hellersdorf,,1.1804,1.0774,,,,,4,1,200,5,0.05,0.5
+floor_area_district,XGBoost,5,Mitte,,1.181,1.0787,,,,,4,1,200,5,0.05,0.5
+floor_area_district,XGBoost,5,Neukölln,,1.1785,1.0848,,,,,4,1,200,5,0.05,0.5
+floor_area_district,XGBoost,5,Pankow,,1.1794,1.0882,,,,,4,1,200,5,0.05,0.5
+floor_area_district,XGBoost,5,Reinickendorf,,1.1745,1.09,,,,,4,1,200,5,0.05,0.5
+floor_area_district,XGBoost,5,Spandau,,1.1596,1.0834,,,,,4,1,200,5,0.05,0.5
+floor_area_district,XGBoost,5,Steglitz-Zehlendorf,,1.1776,1.0827,,,,,4,1,200,5,0.05,0.5
+floor_area_district,XGBoost,5,Tempelhof-Schöneberg,,1.1804,1.083,,,,,4,1,200,5,0.05,0.5
+floor_area_district,XGBoost,5,Treptow-Köpenick,,1.1825,1.0788,,,,,4,1,200,5,0.05,0.5
+residential_only_split,XGBoost,1,random 20 %,,1.0622,1.041,,,,,6,5,200,10,0.05,0.8
+residential_only_split,XGBoost,2,random 20 %,,1.0678,1.046,,,,,8,1,200,10,0.03,0.8
+residential_only_split,XGBoost,3,random 20 %,,1.0582,1.0377,,,,,6,5,400,10,0.03,0.8
+residential_only_split,XGBoost,4,random 20 %,,1.0621,1.0402,,,,,6,5,200,10,0.05,0.8
+residential_only_split,XGBoost,5,random 20 %,,1.0571,1.038,,,,,6,5,700,5,0.03,0.8
+residential_only_district,XGBoost,1,Charlottenburg-Wilmersdorf,,1.0607,1.0432,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,1,Friedrichshain-Kreuzberg,,1.0608,1.0437,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,1,Lichtenberg,,1.0585,1.0387,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,1,Marzahn-Hellersdorf,,1.0535,1.0389,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,1,Mitte,,1.0573,1.04,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,1,Neukölln,,1.0538,1.037,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,1,Pankow,,1.0626,1.0387,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,1,Reinickendorf,,1.0632,1.042,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,1,Spandau,,1.0626,1.039,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,1,Steglitz-Zehlendorf,,1.0644,1.0404,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,1,Tempelhof-Schöneberg,,1.0593,1.0401,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,1,Treptow-Köpenick,,1.0578,1.037,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,2,Charlottenburg-Wilmersdorf,,1.0574,1.0428,,,,,4,1,700,1,0.03,0.8
+residential_only_district,XGBoost,2,Friedrichshain-Kreuzberg,,1.0739,1.0529,,,,,8,1,200,10,0.03,0.8
+residential_only_district,XGBoost,2,Lichtenberg,,1.0727,1.0519,,,,,8,1,200,10,0.03,0.8
+residential_only_district,XGBoost,2,Marzahn-Hellersdorf,,1.0612,1.0411,,,,,4,1,700,1,0.03,0.8
+residential_only_district,XGBoost,2,Mitte,,1.0776,1.0586,,,,,8,1,200,10,0.03,0.8
+residential_only_district,XGBoost,2,Neukölln,,1.0638,1.0558,,,,,4,1,700,1,0.03,0.8
+residential_only_district,XGBoost,2,Pankow,,1.0655,1.0497,,,,,4,1,700,1,0.03,0.8
+residential_only_district,XGBoost,2,Reinickendorf,,1.0609,1.0435,,,,,4,1,700,1,0.03,0.8
+residential_only_district,XGBoost,2,Spandau,,1.0685,1.0457,,,,,8,1,200,10,0.03,0.8
+residential_only_district,XGBoost,2,Steglitz-Zehlendorf,,1.0673,1.0467,,,,,8,1,200,10,0.03,0.8
+residential_only_district,XGBoost,2,Tempelhof-Schöneberg,,1.0692,1.045,,,,,8,1,200,10,0.03,0.8
+residential_only_district,XGBoost,2,Treptow-Köpenick,,1.0693,1.0425,,,,,8,1,200,10,0.03,0.8
+residential_only_district,XGBoost,3,Charlottenburg-Wilmersdorf,,1.0594,1.0418,,,,,4,5,200,1,0.05,0.8
+residential_only_district,XGBoost,3,Friedrichshain-Kreuzberg,,1.0615,1.0418,,,,,6,5,400,10,0.03,0.8
+residential_only_district,XGBoost,3,Lichtenberg,,1.0611,1.0436,,,,,6,5,400,10,0.03,0.8
+residential_only_district,XGBoost,3,Marzahn-Hellersdorf,,1.0625,1.0421,,,,,6,5,400,10,0.03,0.8
+residential_only_district,XGBoost,3,Mitte,,1.0704,1.0575,,,,,4,5,200,1,0.05,0.8
+residential_only_district,XGBoost,3,Neukölln,,1.0682,1.0576,,,,,4,1,200,5,0.05,0.8
+residential_only_district,XGBoost,3,Pankow,,1.0654,1.0484,,,,,6,5,400,10,0.03,0.8
+residential_only_district,XGBoost,3,Reinickendorf,,1.0671,1.0498,,,,,4,5,200,1,0.05,0.8
+residential_only_district,XGBoost,3,Spandau,,1.0652,1.0427,,,,,6,5,400,10,0.03,0.8
+residential_only_district,XGBoost,3,Steglitz-Zehlendorf,,1.0668,1.0519,,,,,4,1,200,5,0.05,0.8
+residential_only_district,XGBoost,3,Tempelhof-Schöneberg,,1.0757,1.0532,,,,,6,5,400,10,0.03,0.8
+residential_only_district,XGBoost,3,Treptow-Köpenick,,1.0645,1.0437,,,,,6,5,400,10,0.03,0.8
+residential_only_district,XGBoost,4,Charlottenburg-Wilmersdorf,,1.0648,1.037,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,4,Friedrichshain-Kreuzberg,,1.0646,1.0386,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,4,Lichtenberg,,1.0558,1.0376,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,4,Marzahn-Hellersdorf,,1.0551,1.0343,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,4,Mitte,,1.0562,1.0412,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,4,Neukölln,,1.0512,1.0377,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,4,Pankow,,1.0575,1.0396,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,4,Reinickendorf,,1.0559,1.0413,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,4,Spandau,,1.0566,1.0393,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,4,Steglitz-Zehlendorf,,1.0593,1.0439,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,4,Tempelhof-Schöneberg,,1.0559,1.042,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,4,Treptow-Köpenick,,1.0543,1.0389,,,,,6,5,200,10,0.05,0.8
+residential_only_district,XGBoost,5,Charlottenburg-Wilmersdorf,,1.0518,1.0408,,,,,8,5,400,1,0.03,0.8
+residential_only_district,XGBoost,5,Friedrichshain-Kreuzberg,,1.0483,1.0389,,,,,8,5,400,1,0.03,0.8
+residential_only_district,XGBoost,5,Lichtenberg,,1.032,1.0288,,,,,6,5,200,1,0.1,0.8
+residential_only_district,XGBoost,5,Marzahn-Hellersdorf,,1.0408,1.0347,,,,,4,1,200,5,0.05,0.5
+residential_only_district,XGBoost,5,Mitte,,1.0437,1.0319,,,,,6,5,700,5,0.03,0.8
+residential_only_district,XGBoost,5,Neukölln,,1.0493,1.0364,,,,,6,5,700,5,0.03,0.8
+residential_only_district,XGBoost,5,Pankow,,1.0527,1.0395,,,,,6,5,700,5,0.03,0.8
+residential_only_district,XGBoost,5,Reinickendorf,,1.0555,1.0392,,,,,6,5,700,5,0.03,0.8
+residential_only_district,XGBoost,5,Spandau,,1.0548,1.0373,,,,,6,5,700,5,0.03,0.8
+residential_only_district,XGBoost,5,Steglitz-Zehlendorf,,1.0605,1.0368,,,,,6,5,700,5,0.03,0.8
+residential_only_district,XGBoost,5,Tempelhof-Schöneberg,,1.0594,1.0461,,,,,6,5,700,5,0.03,0.8
+residential_only_district,XGBoost,5,Treptow-Köpenick,,1.0622,1.0496,,,,,8,5,400,1,0.03,0.8
+no_oil,XGBoost,1,Charlottenburg-Wilmersdorf,,1.1339,1.0785,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,1,Friedrichshain-Kreuzberg,,1.1334,1.0778,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,1,Lichtenberg,,1.1269,1.074,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,1,Marzahn-Hellersdorf,,1.1221,1.0695,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,1,Mitte,,1.1247,1.0645,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,1,Neukölln,,1.1301,1.0624,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,1,Pankow,,1.1426,1.0676,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,1,Reinickendorf,,1.1356,1.0639,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,1,Spandau,,1.1192,1.0621,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,1,Steglitz-Zehlendorf,,1.1321,1.0687,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,1,Tempelhof-Schöneberg,,1.1382,1.069,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,1,Treptow-Köpenick,,1.1602,1.0769,,,,,4,1,700,1,0.03,0.5
+no_oil,XGBoost,2,Charlottenburg-Wilmersdorf,,1.1621,1.0823,,,,,8,1,200,10,0.03,0.8
+no_oil,XGBoost,2,Friedrichshain-Kreuzberg,,1.1729,1.0921,,,,,8,1,200,10,0.03,0.8
+no_oil,XGBoost,2,Lichtenberg,,1.1662,1.092,,,,,8,1,200,10,0.03,0.8
+no_oil,XGBoost,2,Marzahn-Hellersdorf,,1.163,1.0864,,,,,8,1,200,10,0.03,0.8
+no_oil,XGBoost,2,Mitte,,1.1543,1.0827,,,,,8,1,200,10,0.03,0.8
+no_oil,XGBoost,2,Neukölln,,1.1607,1.0897,,,,,8,1,200,10,0.03,0.8
+no_oil,XGBoost,2,Pankow,,1.1609,1.0797,,,,,8,1,200,10,0.03,0.8
+no_oil,XGBoost,2,Reinickendorf,,1.148,1.0718,,,,,8,1,200,10,0.03,0.8
+no_oil,XGBoost,2,Spandau,,1.1333,1.0696,,,,,8,1,200,10,0.03,0.8
+no_oil,XGBoost,2,Steglitz-Zehlendorf,,1.1392,1.0659,,,,,8,1,200,10,0.03,0.8
+no_oil,XGBoost,2,Tempelhof-Schöneberg,,1.1445,1.0674,,,,,8,1,200,10,0.03,0.8
+no_oil,XGBoost,2,Treptow-Köpenick,,1.1577,1.0648,,,,,8,1,200,10,0.03,0.8
+no_oil,XGBoost,3,Charlottenburg-Wilmersdorf,,1.1571,1.0716,,,,,4,5,200,1,0.05,0.8
+no_oil,XGBoost,3,Friedrichshain-Kreuzberg,,1.1727,1.0813,,,,,4,5,200,10,0.03,0.8
+no_oil,XGBoost,3,Lichtenberg,,1.1661,1.088,,,,,4,5,200,10,0.03,0.8
+no_oil,XGBoost,3,Marzahn-Hellersdorf,,1.1665,1.0865,,,,,4,5,200,10,0.03,0.8
+no_oil,XGBoost,3,Mitte,,1.1504,1.0873,,,,,4,5,200,1,0.05,0.8
+no_oil,XGBoost,3,Neukölln,,1.1726,1.0983,,,,,4,5,200,10,0.03,0.8
+no_oil,XGBoost,3,Pankow,,1.173,1.0978,,,,,4,5,200,10,0.03,0.8
+no_oil,XGBoost,3,Reinickendorf,,1.1675,1.0841,,,,,4,5,200,10,0.03,0.8
+no_oil,XGBoost,3,Spandau,,1.1287,1.066,,,,,4,5,200,1,0.05,0.8
+no_oil,XGBoost,3,Steglitz-Zehlendorf,,1.1569,1.08,,,,,4,5,200,10,0.03,0.8
+no_oil,XGBoost,3,Tempelhof-Schöneberg,,1.1671,1.0796,,,,,4,5,200,10,0.03,0.8
+no_oil,XGBoost,3,Treptow-Köpenick,,1.1667,1.078,,,,,4,5,200,10,0.03,0.8
+no_oil,XGBoost,4,Charlottenburg-Wilmersdorf,,1.1501,1.0646,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,4,Friedrichshain-Kreuzberg,,1.1424,1.0681,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,4,Lichtenberg,,1.1405,1.0696,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,4,Marzahn-Hellersdorf,,1.1383,1.0676,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,4,Mitte,,1.1322,1.0666,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,4,Neukölln,,1.1497,1.0757,,,,,4,1,400,10,0.03,0.5
+no_oil,XGBoost,4,Pankow,,1.1447,1.072,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,4,Reinickendorf,,1.1353,1.0738,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,4,Spandau,,1.1083,1.0694,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,4,Steglitz-Zehlendorf,,1.1226,1.076,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,4,Tempelhof-Schöneberg,,1.1254,1.0755,,,,,6,5,200,10,0.05,0.8
+no_oil,XGBoost,4,Treptow-Köpenick,,1.1462,1.0813,,,,,4,1,400,10,0.03,0.5
+no_oil,XGBoost,5,Charlottenburg-Wilmersdorf,,1.1351,1.0831,,,,,4,1,200,5,0.05,0.5
+no_oil,XGBoost,5,Friedrichshain-Kreuzberg,,1.1403,1.0844,,,,,4,1,200,5,0.05,0.5
+no_oil,XGBoost,5,Lichtenberg,,1.111,1.0714,,,,,4,1,200,5,0.05,0.5
+no_oil,XGBoost,5,Marzahn-Hellersdorf,,1.1162,1.0735,,,,,4,1,200,5,0.05,0.5
+no_oil,XGBoost,5,Mitte,,1.1268,1.0714,,,,,4,1,200,5,0.05,0.5
+no_oil,XGBoost,5,Neukölln,,1.1533,1.0766,,,,,4,1,200,5,0.05,0.5
+no_oil,XGBoost,5,Pankow,,1.18,1.0975,,,,,4,1,200,5,0.05,0.5
+no_oil,XGBoost,5,Reinickendorf,,1.1604,1.081,,,,,4,1,200,5,0.05,0.5
+no_oil,XGBoost,5,Spandau,,1.1482,1.0782,,,,,4,1,200,5,0.05,0.5
+no_oil,XGBoost,5,Steglitz-Zehlendorf,,1.1613,1.0777,,,,,4,1,200,5,0.05,0.5
+no_oil,XGBoost,5,Tempelhof-Schöneberg,,1.1662,1.0811,,,,,4,1,200,5,0.05,0.5
+no_oil,XGBoost,5,Treptow-Köpenick,,1.1688,1.0832,,,,,4,1,200,5,0.05,0.5
+no_fully_estimated,XGBoost,1,Charlottenburg-Wilmersdorf,,1.156,1.0729,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,1,Friedrichshain-Kreuzberg,,1.1459,1.0692,,,,,8,5,400,10,0.03,0.8
+no_fully_estimated,XGBoost,1,Lichtenberg,,1.1413,1.0665,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,1,Marzahn-Hellersdorf,,1.135,1.0626,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,1,Mitte,,1.1291,1.062,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,1,Neukölln,,1.1399,1.0587,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,1,Pankow,,1.1366,1.0613,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,1,Reinickendorf,,1.1317,1.06,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,1,Spandau,,1.1223,1.0585,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,1,Steglitz-Zehlendorf,,1.1363,1.0575,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,1,Tempelhof-Schöneberg,,1.1326,1.0619,,,,,8,5,400,10,0.03,0.8
+no_fully_estimated,XGBoost,1,Treptow-Köpenick,,1.1523,1.0659,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,2,Charlottenburg-Wilmersdorf,,1.1586,1.0835,,,,,8,1,200,10,0.03,0.8
+no_fully_estimated,XGBoost,2,Friedrichshain-Kreuzberg,,1.1637,1.0842,,,,,8,1,200,10,0.03,0.8
+no_fully_estimated,XGBoost,2,Lichtenberg,,1.1657,1.0833,,,,,8,1,200,10,0.03,0.8
+no_fully_estimated,XGBoost,2,Marzahn-Hellersdorf,,1.1673,1.0814,,,,,8,1,200,10,0.03,0.8
+no_fully_estimated,XGBoost,2,Mitte,,1.1653,1.0832,,,,,8,1,200,10,0.03,0.8
+no_fully_estimated,XGBoost,2,Neukölln,,1.1614,1.082,,,,,8,1,200,10,0.03,0.8
+no_fully_estimated,XGBoost,2,Pankow,,1.1688,1.0845,,,,,8,1,200,10,0.03,0.8
+no_fully_estimated,XGBoost,2,Reinickendorf,,1.1543,1.0776,,,,,8,1,200,10,0.03,0.8
+no_fully_estimated,XGBoost,2,Spandau,,1.1224,1.0656,,,,,6,1,200,1,0.05,0.8
+no_fully_estimated,XGBoost,2,Steglitz-Zehlendorf,,1.139,1.0635,,,,,6,1,200,1,0.05,0.8
+no_fully_estimated,XGBoost,2,Tempelhof-Schöneberg,,1.1427,1.0683,,,,,8,1,200,10,0.03,0.8
+no_fully_estimated,XGBoost,2,Treptow-Köpenick,,1.155,1.0651,,,,,8,1,200,10,0.03,0.8
+no_fully_estimated,XGBoost,3,Charlottenburg-Wilmersdorf,,1.1583,1.0735,,,,,4,5,200,1,0.05,0.8
+no_fully_estimated,XGBoost,3,Friedrichshain-Kreuzberg,,1.1416,1.0661,,,,,4,1,200,5,0.05,0.8
+no_fully_estimated,XGBoost,3,Lichtenberg,,1.1396,1.0704,,,,,4,5,200,1,0.05,0.8
+no_fully_estimated,XGBoost,3,Marzahn-Hellersdorf,,1.1448,1.0696,,,,,4,5,200,1,0.05,0.8
+no_fully_estimated,XGBoost,3,Mitte,,1.149,1.0785,,,,,4,5,200,1,0.05,0.8
+no_fully_estimated,XGBoost,3,Neukölln,,1.1665,1.0836,,,,,4,5,200,1,0.05,0.8
+no_fully_estimated,XGBoost,3,Pankow,,1.1479,1.0758,,,,,4,5,200,1,0.05,0.8
+no_fully_estimated,XGBoost,3,Reinickendorf,,1.1427,1.0739,,,,,4,1,200,5,0.05,0.8
+no_fully_estimated,XGBoost,3,Spandau,,1.1251,1.0678,,,,,4,1,200,5,0.05,0.8
+no_fully_estimated,XGBoost,3,Steglitz-Zehlendorf,,1.1479,1.0724,,,,,4,5,200,1,0.05,0.8
+no_fully_estimated,XGBoost,3,Tempelhof-Schöneberg,,1.1538,1.0791,,,,,4,5,200,1,0.05,0.8
+no_fully_estimated,XGBoost,3,Treptow-Köpenick,,1.15,1.0726,,,,,4,5,200,1,0.05,0.8
+no_fully_estimated,XGBoost,4,Charlottenburg-Wilmersdorf,,1.154,1.064,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,4,Friedrichshain-Kreuzberg,,1.1492,1.0626,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,4,Lichtenberg,,1.1408,1.064,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,4,Marzahn-Hellersdorf,,1.1396,1.0596,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,4,Mitte,,1.1336,1.0605,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,4,Neukölln,,1.1386,1.0578,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,4,Pankow,,1.1429,1.0645,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,4,Reinickendorf,,1.1391,1.065,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,4,Spandau,,1.1197,1.0619,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,4,Steglitz-Zehlendorf,,1.1414,1.0642,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,4,Tempelhof-Schöneberg,,1.1296,1.0671,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,4,Treptow-Köpenick,,1.1395,1.0689,,,,,6,5,200,10,0.05,0.8
+no_fully_estimated,XGBoost,5,Charlottenburg-Wilmersdorf,,1.1414,1.0736,,,,,4,1,200,5,0.05,0.5
+no_fully_estimated,XGBoost,5,Friedrichshain-Kreuzberg,,1.1267,1.059,,,,,6,5,700,5,0.03,0.8
+no_fully_estimated,XGBoost,5,Lichtenberg,,1.1261,1.0622,,,,,4,1,200,5,0.05,0.5
+no_fully_estimated,XGBoost,5,Marzahn-Hellersdorf,,1.1196,1.0486,,,,,6,5,700,5,0.03,0.8
+no_fully_estimated,XGBoost,5,Mitte,,1.1186,1.0519,,,,,6,5,700,5,0.03,0.8
+no_fully_estimated,XGBoost,5,Neukölln,,1.1302,1.06,,,,,6,5,700,5,0.03,0.8
+no_fully_estimated,XGBoost,5,Pankow,,1.1299,1.0664,,,,,6,5,700,5,0.03,0.8
+no_fully_estimated,XGBoost,5,Reinickendorf,,1.1563,1.081,,,,,4,1,200,5,0.05,0.5
+no_fully_estimated,XGBoost,5,Spandau,,1.1279,1.0643,,,,,6,5,700,5,0.03,0.8
+no_fully_estimated,XGBoost,5,Steglitz-Zehlendorf,,1.1392,1.0588,,,,,6,5,700,5,0.03,0.8
+no_fully_estimated,XGBoost,5,Tempelhof-Schöneberg,,1.1351,1.0723,,,,,6,5,700,5,0.03,0.8
+no_fully_estimated,XGBoost,5,Treptow-Köpenick,,1.1648,1.0812,,,,,4,1,200,5,0.05,0.5
+with_implausible,XGBoost,1,Charlottenburg-Wilmersdorf,,1.161,1.1194,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,1,Friedrichshain-Kreuzberg,,1.1619,1.1142,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,1,Lichtenberg,,1.1488,1.1081,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,1,Marzahn-Hellersdorf,,1.1412,1.1011,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,1,Mitte,,1.1333,1.0959,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,1,Neukölln,,1.1485,1.1024,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,1,Pankow,,1.151,1.107,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,1,Reinickendorf,,1.1457,1.0906,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,1,Spandau,,1.1318,1.1007,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,1,Steglitz-Zehlendorf,,1.1473,1.1012,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,1,Tempelhof-Schöneberg,,1.1485,1.1112,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,1,Treptow-Köpenick,,1.1564,1.0999,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,2,Charlottenburg-Wilmersdorf,,1.1567,1.1179,,,,,4,1,700,1,0.03,0.8
+with_implausible,XGBoost,2,Friedrichshain-Kreuzberg,,1.1619,1.1162,,,,,4,1,700,1,0.03,0.8
+with_implausible,XGBoost,2,Lichtenberg,,1.1646,1.1146,,,,,4,1,700,1,0.03,0.8
+with_implausible,XGBoost,2,Marzahn-Hellersdorf,,1.1673,1.1143,,,,,4,1,700,1,0.03,0.8
+with_implausible,XGBoost,2,Mitte,,1.1512,1.1033,,,,,4,1,700,1,0.03,0.8
+with_implausible,XGBoost,2,Neukölln,,1.1718,1.1262,,,,,8,1,200,10,0.03,0.8
+with_implausible,XGBoost,2,Pankow,,1.1485,1.1166,,,,,4,1,700,1,0.03,0.8
+with_implausible,XGBoost,2,Reinickendorf,,1.1434,1.0944,,,,,4,1,700,1,0.03,0.8
+with_implausible,XGBoost,2,Spandau,,1.1305,1.0993,,,,,4,1,700,1,0.03,0.8
+with_implausible,XGBoost,2,Steglitz-Zehlendorf,,1.1603,1.1077,,,,,8,1,200,10,0.03,0.8
+with_implausible,XGBoost,2,Tempelhof-Schöneberg,,1.1634,1.1148,,,,,8,1,200,10,0.03,0.8
+with_implausible,XGBoost,2,Treptow-Köpenick,,1.1745,1.1067,,,,,8,1,200,10,0.03,0.8
+with_implausible,XGBoost,3,Charlottenburg-Wilmersdorf,,1.1672,1.1246,,,,,4,5,200,1,0.05,0.8
+with_implausible,XGBoost,3,Friedrichshain-Kreuzberg,,1.1546,1.1126,,,,,4,1,200,5,0.05,0.8
+with_implausible,XGBoost,3,Lichtenberg,,1.1557,1.11,,,,,6,5,400,10,0.03,0.8
+with_implausible,XGBoost,3,Marzahn-Hellersdorf,,1.1652,1.1159,,,,,4,5,200,1,0.05,0.8
+with_implausible,XGBoost,3,Mitte,,1.1538,1.113,,,,,4,5,200,1,0.05,0.8
+with_implausible,XGBoost,3,Neukölln,,1.1752,1.1298,,,,,4,5,200,1,0.05,0.8
+with_implausible,XGBoost,3,Pankow,,1.1485,1.1187,,,,,4,5,200,1,0.05,0.8
+with_implausible,XGBoost,3,Reinickendorf,,1.1454,1.0965,,,,,4,5,200,1,0.05,0.8
+with_implausible,XGBoost,3,Spandau,,1.146,1.1156,,,,,6,1,200,5,0.03,0.8
+with_implausible,XGBoost,3,Steglitz-Zehlendorf,,1.1665,1.1148,,,,,6,1,200,5,0.03,0.8
+with_implausible,XGBoost,3,Tempelhof-Schöneberg,,1.168,1.1285,,,,,6,1,200,5,0.03,0.8
+with_implausible,XGBoost,3,Treptow-Köpenick,,1.1552,1.1023,,,,,6,5,400,10,0.03,0.8
+with_implausible,XGBoost,4,Charlottenburg-Wilmersdorf,,1.1696,1.1122,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,4,Friedrichshain-Kreuzberg,,1.1656,1.1082,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,4,Lichtenberg,,1.1484,1.1047,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,4,Marzahn-Hellersdorf,,1.1527,1.1034,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,4,Mitte,,1.1378,1.0928,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,4,Neukölln,,1.1517,1.1024,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,4,Pankow,,1.1418,1.1005,,,,,4,1,700,1,0.03,0.8
+with_implausible,XGBoost,4,Reinickendorf,,1.1353,1.0862,,,,,4,1,700,1,0.03,0.8
+with_implausible,XGBoost,4,Spandau,,1.1266,1.0974,,,,,4,1,700,1,0.03,0.8
+with_implausible,XGBoost,4,Steglitz-Zehlendorf,,1.1387,1.0937,,,,,4,1,700,1,0.03,0.8
+with_implausible,XGBoost,4,Tempelhof-Schöneberg,,1.1564,1.1282,,,,,4,1,400,10,0.03,0.5
+with_implausible,XGBoost,4,Treptow-Köpenick,,1.1538,1.1096,,,,,6,5,200,10,0.05,0.8
+with_implausible,XGBoost,5,Charlottenburg-Wilmersdorf,,1.145,1.1086,,,,,6,5,700,5,0.03,0.8
+with_implausible,XGBoost,5,Friedrichshain-Kreuzberg,,1.1363,1.1035,,,,,6,5,700,5,0.03,0.8
+with_implausible,XGBoost,5,Lichtenberg,,1.1177,1.0898,,,,,6,5,700,5,0.03,0.8
+with_implausible,XGBoost,5,Marzahn-Hellersdorf,,1.1225,1.089,,,,,6,5,700,5,0.03,0.8
+with_implausible,XGBoost,5,Mitte,,1.1234,1.0874,,,,,6,5,700,5,0.03,0.8
+with_implausible,XGBoost,5,Neukölln,,1.1411,1.1046,,,,,6,5,700,5,0.03,0.8
+with_implausible,XGBoost,5,Pankow,,1.1392,1.1114,,,,,6,5,700,5,0.03,0.8
+with_implausible,XGBoost,5,Reinickendorf,,1.1532,1.1013,,,,,8,5,400,1,0.03,0.8
+with_implausible,XGBoost,5,Spandau,,1.1305,1.1031,,,,,6,5,700,5,0.03,0.8
+with_implausible,XGBoost,5,Steglitz-Zehlendorf,,1.1609,1.1072,,,,,8,5,400,1,0.03,0.8
+with_implausible,XGBoost,5,Tempelhof-Schöneberg,,1.1706,1.1309,,,,,4,1,200,5,0.05,0.5
+with_implausible,XGBoost,5,Treptow-Köpenick,,1.1408,1.097,,,,,6,5,700,5,0.03,0.8

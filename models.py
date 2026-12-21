@@ -156,16 +156,16 @@ def cross_validate(model, df, group_col, seeds, workers, inputs):
     return collect(results)
 
 
-def random_split(model, df, seeds, workers, inputs):
+def random_split(model, df, seeds, workers, inputs, pool):
     """Train on 80 % of the blocks, predict the other 20 %; a new split per seed.
 
-    Only residential blocks are tested. Other blocks, if any, are added to the
-    training blocks, so every run has the same test blocks.
+    The test blocks are drawn from pool (block numbers), so runs on a subset of
+    the blocks are tested on the same blocks.
     """
-    residential = np.sort(df.loc[df["residential"], "blknr"].to_numpy())
+    pool = np.sort(np.asarray(pool))
     jobs = []
     for seed in seeds:
-        _, test = train_test_split(residential, test_size=TEST_SHARE, random_state=seed)
+        _, test = train_test_split(pool, test_size=TEST_SHARE, random_state=seed)
         jobs.append((df["blknr"].isin(test).to_numpy(), seed))
     return collect(Parallel(n_jobs=workers)(
         delayed(fit_fold)(model, df, held_out, "random 20 %", seed, inputs, by_district=False)

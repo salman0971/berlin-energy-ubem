@@ -6,8 +6,9 @@ building blocks from open municipal data (Umweltatlas / Geoportal Berlin).
 The pipeline builds one table with all blocks, including two energy targets per
 block: electricity and heat, in MWh for 2023. The models predict both targets
 together from block features (floor area, height, building age, use, residents,
-urban structure type). The main scope is residential blocks. They are tested on
-blocks and on whole districts they have not seen.
+urban structure type). They are trained on all blocks, tested on blocks and on
+whole districts they have not seen, and scored for all blocks and for residential
+blocks.
 
 ## Quick start
 
@@ -105,19 +106,19 @@ Four models (linear, random forest, XGBoost, neural network) predict
 residents, mean height, four function shares, building age, house types and
 structure type. Heating systems are not an input.
 
-- **Scope:** residential blocks, where housing has the largest floor area share
-  (`dominant_function`): 9,920 of the 10,833 blocks in scope, with 67 % of the
-  electricity and 81 % of the heat. Commercial, public and industrial blocks
-  depend on what happens inside the buildings, which no input describes. They are
-  reported separately.
-- **Block prediction:** trained on a random 80 % of the residential blocks, tested
-  on the other 20 %. Each seed draws a new split.
+- **Scope:** the models are trained on all 10,833 blocks in scope. Every result is
+  given for all blocks and for residential blocks, where housing has the largest
+  floor area share (`dominant_function`): 9,920 blocks with 67 % of the electricity
+  and 81 % of the heat. Commercial, public and industrial blocks depend on what
+  happens inside the buildings, which no input describes.
+- **Block prediction:** trained on a random 80 % of the blocks, tested on the other
+  20 %. Each seed draws a new split.
 - **By district (spatial validation):** each of the 12 districts is predicted by a model
   trained on the other 11.
 - **By structure type:** the same with the 10 urban structure types.
 - **Comparisons:** XGBoost and the linear model with floor area as the only input;
-  XGBoost trained on blocks of all functions. Both are tested on the same
-  residential blocks as the main models.
+  XGBoost trained on residential blocks only. Both are tested on the same blocks as
+  the main models.
 - **Tuning:** 12 random configurations per training set, compared on 3 inner
   folds of whole districts (random blocks for the 80/20 split). The test blocks are
   never used for tuning.
@@ -127,8 +128,7 @@ structure type. Heating systems are not an input.
   heat is fully estimated, and with the "buildings missing" and "heat implausibly
   high" blocks. Each run is compared with the main model on the same blocks.
 - **District check:** gas and district heating per district against the official
-  2023 totals. The official totals include all functions, so the other blocks are
-  predicted by the model trained on all functions.
+  2023 totals.
 - Tree models handle missing building age themselves. For the linear model and the
   neural network it is replaced by the training median and marked by `age_missing`.
 
@@ -163,66 +163,87 @@ Zero – 2.0 (`dl-de-zero-2.0`). Heat plan (Wärmeplanung): CC BY 4.0.
 
 ## Results
 
-All results are for residential blocks and the mean of 5 seeds. MAE (%) and
-CV(RMSE) are relative to the mean block. NMBE below 0 means the total is
-predicted too low.
+Mean of 5 seeds, XGBoost first. MAE (%) and CV(RMSE) are relative to the mean
+block. NMBE below 0 means the total is predicted too low.
 
-Block prediction, random 80/20 split, 1,984 test blocks (`results/random_split.csv`):
+Block prediction, random 80/20 split (`results/random_split.csv`):
 
-| Target | Model | R² (log) | R² (MWh) | MAE (MWh) | MAE (%) | CV(RMSE) | NMBE | Median error |
-|---|---|---|---|---|---|---|---|---|
-| Electricity | **XGBoost** | 0.924 | 0.68 | 112 | 22 % | 89 % | −5 % | 14 % |
-| | Random Forest | 0.924 | 0.70 | 110 | 22 % | 86 % | −5 % | 14 % |
-| | Neural Net (MLP) | 0.920 | 0.70 | 115 | 23 % | 86 % | −4 % | 15 % |
-| | Linear | 0.913 | 0.71 | 116 | 23 % | 85 % | −5 % | 17 % |
-| Heat | **XGBoost** | 0.937 | 0.85 | 332 | 18 % | 47 % | −3 % | 12 % |
-| | Random Forest | 0.935 | 0.87 | 333 | 18 % | 45 % | −4 % | 13 % |
-| | Neural Net (MLP) | 0.933 | 0.86 | 343 | 18 % | 46 % | −3 % | 13 % |
-| | Linear | 0.931 | 0.86 | 350 | 19 % | 46 % | −3 % | 13 % |
+| Target | Blocks | Model | R² (log) | R² (MWh) | MAE (MWh) | MAE (%) | CV(RMSE) | NMBE | Median error |
+|---|---|---|---|---|---|---|---|---|---|
+| Electricity | all (2,167) | **XGBoost** | 0.907 | 0.53 | 222 | 33 % | 177 % | −10 % | 15 % |
+| | | Random Forest | 0.908 | 0.54 | 217 | 32 % | 177 % | −12 % | 15 % |
+| | | Neural Net (MLP) | 0.902 | 0.52 | 227 | 34 % | 179 % | −11 % | 16 % |
+| | | Linear | 0.894 | 0.52 | 226 | 34 % | 182 % | −13 % | 18 % |
+| | residential (1,980) | **XGBoost** | 0.930 | 0.71 | 113 | 22 % | 88 % | −7 % | 14 % |
+| | | Random Forest | 0.930 | 0.70 | 112 | 22 % | 89 % | −7 % | 14 % |
+| | | Neural Net (MLP) | 0.924 | 0.69 | 119 | 23 % | 91 % | −7 % | 15 % |
+| | | Linear | 0.918 | 0.70 | 120 | 23 % | 90 % | −8 % | 17 % |
+| Heat | all (2,167) | **XGBoost** | 0.922 | 0.73 | 472 | 22 % | 81 % | −5 % | 13 % |
+| | | Random Forest | 0.920 | 0.71 | 477 | 23 % | 84 % | −6 % | 13 % |
+| | | Neural Net (MLP) | 0.919 | 0.74 | 477 | 22 % | 79 % | −5 % | 14 % |
+| | | Linear | 0.917 | 0.72 | 485 | 23 % | 82 % | −5 % | 14 % |
+| | residential (1,980) | **XGBoost** | 0.935 | 0.85 | 335 | 18 % | 47 % | −3 % | 12 % |
+| | | Random Forest | 0.932 | 0.85 | 341 | 18 % | 48 % | −4 % | 12 % |
+| | | Neural Net (MLP) | 0.930 | 0.84 | 351 | 19 % | 49 % | −4 % | 13 % |
+| | | Linear | 0.928 | 0.84 | 353 | 19 % | 49 % | −3 % | 13 % |
 
-Leave-one-district-out validation, 9,920 blocks (`results/district_cv.csv`):
+Leave-one-district-out validation (`results/district_cv.csv`):
 
-| Target | Model | R² (log) | R² (MWh) | MAE (MWh) | MAE (%) | CV(RMSE) | NMBE | Median error |
-|---|---|---|---|---|---|---|---|---|
-| Electricity | **XGBoost** | 0.923 | 0.71 | 116 | 23 % | 86 % | −6 % | 15 % |
-| | Random Forest | 0.923 | 0.71 | 115 | 23 % | 85 % | −6 % | 15 % |
-| | Neural Net (MLP) | 0.918 | 0.73 | 119 | 23 % | 83 % | −5 % | 15 % |
-| | Linear | 0.912 | 0.72 | 119 | 23 % | 84 % | −6 % | 17 % |
-| Heat | **XGBoost** | 0.932 | 0.83 | 357 | 19 % | 52 % | −4 % | 13 % |
-| | Random Forest | 0.930 | 0.84 | 358 | 19 % | 50 % | −5 % | 13 % |
-| | Neural Net (MLP) | 0.929 | 0.85 | 360 | 19 % | 49 % | −3 % | 13 % |
-| | Linear | 0.926 | 0.84 | 373 | 20 % | 51 % | −4 % | 14 % |
+| Target | Blocks | Model | R² (log) | R² (MWh) | MAE (MWh) | MAE (%) | CV(RMSE) | NMBE | Median error |
+|---|---|---|---|---|---|---|---|---|---|
+| Electricity | all (10,833) | **XGBoost** | 0.903 | 0.48 | 238 | 34 % | 222 % | −13 % | 16 % |
+| | | Random Forest | 0.904 | 0.45 | 236 | 34 % | 230 % | −14 % | 16 % |
+| | | Neural Net (MLP) | 0.898 | 0.48 | 243 | 35 % | 223 % | −12 % | 17 % |
+| | | Linear | 0.891 | 0.43 | 244 | 35 % | 233 % | −15 % | 18 % |
+| | residential (9,920) | **XGBoost** | 0.923 | 0.73 | 115 | 23 % | 83 % | −6 % | 15 % |
+| | | Random Forest | 0.924 | 0.72 | 114 | 22 % | 84 % | −6 % | 15 % |
+| | | Neural Net (MLP) | 0.918 | 0.72 | 118 | 23 % | 84 % | −6 % | 16 % |
+| | | Linear | 0.912 | 0.72 | 120 | 24 % | 84 % | −7 % | 17 % |
+| Heat | all (10,833) | **XGBoost** | 0.919 | 0.71 | 493 | 23 % | 84 % | −6 % | 14 % |
+| | | Random Forest | 0.917 | 0.69 | 500 | 23 % | 88 % | −7 % | 14 % |
+| | | Neural Net (MLP) | 0.916 | 0.72 | 499 | 23 % | 83 % | −6 % | 14 % |
+| | | Linear | 0.914 | 0.70 | 510 | 24 % | 86 % | −6 % | 15 % |
+| | residential (9,920) | **XGBoost** | 0.932 | 0.85 | 353 | 19 % | 49 % | −4 % | 13 % |
+| | | Random Forest | 0.930 | 0.85 | 356 | 19 % | 49 % | −4 % | 13 % |
+| | | Neural Net (MLP) | 0.928 | 0.85 | 364 | 19 % | 49 % | −4 % | 13 % |
+| | | Linear | 0.926 | 0.84 | 371 | 19 % | 50 % | −3 % | 14 % |
 
 XGBoost is the main model. The four models are close to each other.
 
 Comparisons on the same test blocks, random 80/20 split (`results/comparisons.csv`):
 
-| Target | Run | R² (log) | R² (MWh) | MAE (MWh) | MAE (%) | CV(RMSE) | NMBE | Median error |
-|---|---|---|---|---|---|---|---|---|
-| Electricity | all inputs | 0.924 | 0.68 | 112 | 22 % | 89 % | −5 % | 14 % |
-| | floor area only | 0.906 | 0.65 | 126 | 25 % | 93 % | −5 % | 18 % |
-| | floor area only, linear | 0.906 | 0.67 | 123 | 25 % | 90 % | −7 % | 18 % |
-| | trained on all functions | 0.924 | 0.70 | 112 | 22 % | 86 % | −5 % | 14 % |
-| Heat | all inputs | 0.937 | 0.85 | 332 | 18 % | 47 % | −3 % | 12 % |
-| | floor area only | 0.914 | 0.82 | 399 | 21 % | 52 % | −4 % | 16 % |
-| | floor area only, linear | 0.913 | 0.84 | 398 | 21 % | 49 % | −3 % | 16 % |
-| | trained on all functions | 0.936 | 0.87 | 331 | 18 % | 45 % | −4 % | 13 % |
+| Target | Blocks | Run | R² (log) | R² (MWh) | MAE (MWh) | MAE (%) | CV(RMSE) | NMBE | Median error |
+|---|---|---|---|---|---|---|---|---|---|
+| Electricity | all | all inputs | 0.907 | 0.53 | 222 | 33 % | 177 % | −10 % | 15 % |
+| | | floor area only | 0.882 | 0.48 | 238 | 35 % | 188 % | −13 % | 20 % |
+| | | floor area only, linear | 0.877 | 0.43 | 240 | 36 % | 197 % | −17 % | 20 % |
+| | residential | all inputs | 0.930 | 0.71 | 113 | 22 % | 88 % | −7 % | 14 % |
+| | | floor area only | 0.910 | 0.71 | 129 | 25 % | 89 % | −3 % | 18 % |
+| | | floor area only, linear | 0.910 | 0.67 | 129 | 25 % | 95 % | −5 % | 19 % |
+| | | trained on residential only | 0.929 | 0.70 | 114 | 22 % | 90 % | −6 % | 14 % |
+| Heat | all | all inputs | 0.922 | 0.73 | 472 | 22 % | 81 % | −5 % | 13 % |
+| | | floor area only | 0.895 | 0.68 | 559 | 26 % | 89 % | −7 % | 17 % |
+| | | floor area only, linear | 0.896 | 0.70 | 555 | 26 % | 85 % | −5 % | 17 % |
+| | residential | all inputs | 0.935 | 0.85 | 335 | 18 % | 47 % | −3 % | 12 % |
+| | | floor area only | 0.910 | 0.82 | 410 | 22 % | 53 % | −7 % | 16 % |
+| | | floor area only, linear | 0.909 | 0.82 | 408 | 22 % | 53 % | −6 % | 16 % |
+| | | trained on residential only | 0.935 | 0.84 | 339 | 18 % | 50 % | −3 % | 12 % |
 
 - **Floor area** alone explains most of the differences between blocks. The other
-  inputs lower the median error from 18 % to 14 % for electricity and from 16 % to
-  12 % for heat.
-- **Training on all functions** gives the same results for residential blocks.
-- **By structure type:** XGBoost reaches R² (log) 0.919 for electricity and
-  0.929 for heat on structure types it has not seen.
+  inputs lower the median error from 20 % to 15 % for electricity and from 17 % to
+  13 % for heat (all blocks).
+- **Training on residential blocks only** gives the same results for residential
+  blocks.
+- **By structure type:** XGBoost reaches R² (log) 0.897 for electricity and
+  0.915 for heat on structure types it has not seen (all blocks).
 - **Skew:** energy use is strongly skewed, so a few very large users dominate
   R² (MWh) and CV(RMSE). Their standard deviation over the 80/20 splits is in the file.
 - **Excluded blocks:** with the "buildings missing" and "heat implausibly high"
-  blocks, heat falls to R² (MWh) 0.74 and CV(RMSE) 68 %.
+  blocks, heat falls to R² (MWh) 0.39 and CV(RMSE) 180 % (all blocks).
 - **Estimated heat:** training without oil-heated blocks or without fully estimated
   blocks changes R² (log) by less than 0.01 on the same blocks.
 
-Other functions, XGBoost trained on all functions, by district
-(`results/errors_by_function.csv`):
+By function, XGBoost by district (`results/errors_by_function.csv`):
 
 | Function | Blocks | Electricity: median error | Electricity: MAE (%) | Heat: median error | Heat: MAE (%) |
 |---|---|---|---|---|---|
@@ -235,18 +256,18 @@ District check, gas and district heating against the official totals
 (`results/district_check.csv`): the blocks in scope hold 74 % of the official use.
 The model predicts 70 % for the same blocks and 85 % for all blocks with buildings.
 
-Files in `results/`:
+Files in `results/` (most tables: `blocks_scored` = all or residential):
 
 | File | Contents |
 |---|---|
 | `random_split.csv` | four models, 80/20 split |
 | `district_cv.csv` | four models, by district |
 | `structure_type_cv.csv` | four models, by structure type |
-| `comparisons.csv` | main models against floor area only and against training on all functions |
+| `comparisons.csv` | main models against floor area only and against training on residential blocks only |
 | `sensitivity.csv` | sensitivity runs |
 | `errors_by_group.csv` | errors per district, structure type and data flag |
-| `errors_by_function.csv` | errors per function, model trained on all functions |
+| `errors_by_function.csv` | errors per function |
 | `district_check.csv`, `heat_plan_check.csv` | comparison with official totals and the heat plan |
 | `block_predictions.csv` | measured and predicted values per block with buildings |
 | `tuning.csv` | chosen model settings |
-| `cluster_selection.csv`, `cluster_profiles.csv`, `block_clusters.csv` | typology clusters (all blocks in scope) |
+| `cluster_selection.csv`, `cluster_profiles.csv`, `block_clusters.csv` | typology clusters |

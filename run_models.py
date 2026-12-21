@@ -1,11 +1,12 @@
 #!/usr/bin/env python
 """Validate the block-level models and group the blocks.
 
-Main scope: residential blocks (largest floor area share is residential).
+The models are trained on all blocks in scope. The results are reported for all
+blocks and for residential blocks (largest floor area share is residential).
 
   1. Block prediction: random 80/20 split of the blocks, four models, two targets
   2. Spatial cross-validation by district and by urban structure type
-  3. Comparison runs: floor area as the only input; trained on all functions
+  3. Comparison runs: floor area as the only input; trained on residential blocks only
   4. Sensitivity runs: without oil-heated blocks, without fully estimated heat,
      with the blocks excluded for implausible heat or missing buildings
   5. Error tables, district check, comparison with the heat plan
@@ -72,7 +73,7 @@ def load_blocks() -> pd.DataFrame:
 
 
 # --- 1-4. cross-validation runs ----------------------------------------------
-def run(name, model, df, group_col=None, inputs=ALL_INPUTS) -> None:
+def run(name, model, df, group_col=None, inputs=ALL_INPUTS, pool=None) -> None:
     """Leave out one group at a time, or a random 20 % if there is no group."""
     slug = model.split(" (")[0].lower().replace(" ", "_")
     done = CV / f"{name}__{slug}.pkl"
@@ -83,7 +84,7 @@ def run(name, model, df, group_col=None, inputs=ALL_INPUTS) -> None:
     if group_col:
         predictions, tuning = cross_validate(model, df, group_col, SEEDS, WORKERS, inputs)
     else:
-        predictions, tuning = random_split(model, df, SEEDS, WORKERS, inputs)
+        predictions, tuning = random_split(model, df, SEEDS, WORKERS, inputs, pool)
     predictions.insert(0, "model", model)
     tuning.insert(0, "run", name)
     tuning.to_pickle(CV / f"{name}__{slug}__tuning.pkl")
@@ -103,24 +104,24 @@ def all_runs(df, resume=False) -> None:
             old.unlink()
     everything = df[df["train"]].reset_index(drop=True)
     scope = everything[everything["residential"]].reset_index(drop=True)
+    pool = everything["blknr"]  # test blocks of the 80/20 split are drawn from all blocks
     for model in MODELS:
-        run("random_split", model, scope)
+        run("random_split", model, everything, pool=pool)
     for model in MODELS:
-        # also predicts the residential blocks without a target
-        run("district", model, df[df["residential"]].reset_index(drop=True), "district")
+        # also predicts the blocks without a target
+        run("district", model, df, "district")
     for model in MODELS:
-        run("structure_type", model, scope, STRUCTURE_TYPE)
+        run("structure_type", model, everything, STRUCTURE_TYPE)
     for model in ("Linear", MAIN_MODEL):
-        run("floor_area_split", model, scope, inputs=FLOOR_AREA)
-        run("floor_area_district", model, scope, "district", FLOOR_AREA)
-    run("all_functions_split", MAIN_MODEL, everything)
-    run("all_functions_district", MAIN_MODEL, df, "district")
+        run("floor_area_split", model, everything, inputs=FLOOR_AREA, pool=pool)
+        run("floor_area_district", model, everything, "district", FLOOR_AREA)
+    run("residential_only_split", MAIN_MODEL, scope, pool=pool)
+    run("residential_only_district", MAIN_MODEL, scope, "district")
     for name, blocks in sensitivity_scopes(df).items():
         run(name, MAIN_MODEL, blocks, "district")
 
 
 def sensitivity_scopes(df) -> dict:
-    df = df[df["residential"]]
     scope = df[df["train"]]
     # the master table has targets for blocks in scope only
     extra = df[df["block_status"].isin(IMPLAUSIBLE)].assign(train=True)
@@ -145,6 +146,20 @@ def metrics(y, p) -> dict:
             "cv_rmse": np.sqrt(np.mean((p - y) ** 2)) / np.mean(y),
             "nmbe": (np.sum(p) - np.sum(y)) / np.sum(y),
             "median_ape": np.median(np.abs(p - y) / y)}
+
+
+def both(predictions, df, residential_only=False) -> pd.DataFrame:
+    """Scores for all blocks and for residential blocks."""
+    tables = []
+    subsets = {"all": df, "residential": df[df["residential"]]}
+    if residential_only:  # run that has seen and predicted residential blocks only
+        subsets.pop("all")
+    for name, blocks in subsets.items():
+        part = predictions[predictions["blknr"].isin(blocks["blknr"])]
+        table = score(part, blocks)
+        table.insert(0, "blocks_scored", name)
+        tables.append(table)
+    return pd.concat(tables, ignore_index=True)
 
 
 def score(predictions, df, by=()) -> pd.DataFrame:
@@ -195,7 +210,7 @@ def sensitivity(df, main) -> pd.DataFrame:
     tables = []
     for name, blocks in sensitivity_scopes(df).items():
         for trained_on, predictions in {"main scope": main, "this scope": load(name)}.items():
-            table = score(predictions[predictions["blknr"].isin(blocks["blknr"])], blocks)
+            table = both(predictions[predictions["blknr"].isin(blocks["blknr"])], blocks)
             table.insert(0, "run", name)
             table.insert(1, "trained_on", trained_on)
             tables.append(table)
@@ -203,15 +218,13 @@ def sensitivity(df, main) -> pd.DataFrame:
 
 
 def comparisons(scope) -> pd.DataFrame:
-    """Main runs against the comparison runs, on the same residential test blocks."""
+    """Main runs against the comparison runs, on the same test blocks."""
     tables = []
     for test, main in {"random 20 %": "random_split", "by district": "district"}.items():
         suffix = "split" if main == "random_split" else "district"
         for name, run_name in {"main": main, "floor area only": f"floor_area_{suffix}",
-                               "trained on all functions": f"all_functions_{suffix}"}.items():
-            predictions = load(run_name)
-            predictions = predictions[predictions["blknr"].isin(scope["blknr"])]
-            table = score(predictions, scope)
+                               "trained on residential only": f"residential_only_{suffix}"}.items():
+            table = both(load(run_name), scope, residential_only=run_name.startswith("residential_only"))
             table.insert(0, "test", test)
             table.insert(1, "run", name)
             tables.append(table)
@@ -264,29 +277,25 @@ def heat_plan_check(blocks, df) -> pd.DataFrame:
 
 def evaluate(df) -> None:
     everything = df[df["train"]]
-    scope = everything[everything["residential"]]
     district = load("district")
     main = district[district["model"] == MAIN_MODEL]
-    all_functions = load("all_functions_district")
-    tables = {"random_split": score(load("random_split"), scope),
-              "district_cv": score(district, scope),
-              "structure_type_cv": score(load("structure_type"), scope),
-              "comparisons": comparisons(scope),
+    tables = {"random_split": both(load("random_split"), everything),
+              "district_cv": both(district, everything),
+              "structure_type_cv": both(load("structure_type"), everything),
+              "comparisons": comparisons(everything),
               "sensitivity": sensitivity(df, main),
-              "errors_by_group": errors_by_group(main, scope),
-              "errors_by_function": score(all_functions, everything, by=["dominant_function"])}
-    # residential blocks from the main model, the others from the model for all functions
-    others = all_functions[~all_functions["blknr"].isin(main["blknr"])]
-    blocks = block_predictions(pd.concat([main, others]), df)
+              "errors_by_group": errors_by_group(main, everything),
+              "errors_by_function": score(main, everything, by=["dominant_function"])}
+    blocks = block_predictions(main, df)
     tables["district_check"] = district_check(blocks, df)
-    tables["heat_plan_check"] = heat_plan_check(blocks[blocks["residential"]], df)
+    tables["heat_plan_check"] = heat_plan_check(blocks, df)
     print(f"main model: {MAIN_MODEL}")
     for name, table in tables.items():
         save(table, name)
         show(table, name.replace("_", " "))
     save(blocks, "block_predictions")
     names = ["random_split", "district", "structure_type", "floor_area_split",
-             "floor_area_district", "all_functions_split", "all_functions_district",
+             "floor_area_district", "residential_only_split", "residential_only_district",
              *sensitivity_scopes(df)]
     save(pd.concat([load(n, "tuning") for n in names]), "tuning")
 
