@@ -1,0 +1,7 @@
+carrier,final_energy_tj,co2_kt,note,source
+electricity,39126.915,3978.091,"without transport","AfS Berlin-Brandenburg, Energie- und CO₂-Bilanz Berlin 2023, tables 1.2 and 3.17"
+district_heating,40094.061,2496.283,"","AfS Berlin-Brandenburg, Energie- und CO₂-Bilanz Berlin 2023, tables 1.2 and 3.17"
+gas,43448.226,2455.619,"energy per net calorific value (Hi); without transport","AfS Berlin-Brandenburg, Energie- und CO₂-Bilanz Berlin 2023, tables 1.2 and 3.17"
+oil,11485.408,850.15,"light heating oil; without transport","AfS Berlin-Brandenburg, Energie- und CO₂-Bilanz Berlin 2023, tables 1.2 and 3.17"
+coal,249.8,24.658,"lignite briquettes and other lignite products","AfS Berlin-Brandenburg, Energie- und CO₂-Bilanz Berlin 2023, tables 1.2 and 3.17"
+wood,1075.168,0,"all solid and other biomass","AfS Berlin-Brandenburg, Energie- und CO₂-Bilanz Berlin 2023, tables 1.2 and 3.17"

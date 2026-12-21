@@ -1,0 +1,14 @@
+district,blocks,observed_kt,predicted_kt,all_blocks,predicted_all_blocks_kt
+Charlottenburg-Wilmersdorf,822,854.21,841.76,1096,1003.4
+Friedrichshain-Kreuzberg,367,534.16,533.92,495,626.5
+Lichtenberg,619,366.63,398.73,939,556.74
+Marzahn-Hellersdorf,1167,420.63,394.04,1393,460.35
+Mitte,549,940.2,798.16,884,1098.3
+Neukölln,779,623.81,509.11,988,615.14
+Pankow,1198,694.04,661.97,1541,755.36
+Reinickendorf,1062,589.45,499.25,1309,595.01
+Spandau,795,570.52,460.17,1094,641.87
+Steglitz-Zehlendorf,1287,735.62,638.52,1598,738.24
+Tempelhof-Schöneberg,954,813.39,735.51,1154,834.92
+Treptow-Köpenick,1234,453.12,470.19,1741,614.05
+Berlin,10833,7595.8,6941.3,14232,8539.9

@@ -19,9 +19,10 @@ and all libraries into a local `.pixi/` folder. No system installs are needed.
 pixi run download   # fetch the raw layers from the Berlin WFS -> data/raw/  (~600 MB, resumable)
 pixi run clean      # build the master table             -> data/master/
 pixi run models     # validate the four models (~1 h)    -> results/
+pixi run co2        # CO2 emissions per block            -> results/co2_*.csv
 ```
 
-`pixi run all` runs all three steps. `pixi run models --resume` continues an
+`pixi run all` runs all four steps. `pixi run models --resume` continues an
 interrupted run, `--evaluate-only` rebuilds the result tables from saved predictions.
 
 ## Pipeline
@@ -31,6 +32,7 @@ interrupted run, `--evaluate-only` rebuilds the result tables from saved predict
 | `download_data.py` | Downloads twelve layers from `gdi.berlin.de` WFS in EPSG:25833, paged and resumable. Writes `data/raw/manifest.json` (URL, date, feature count, SHA-256). |
 | `clean_data.py` | 1. Buildings: floor area = footprint × storeys (missing/0 storeys → 1); function bucket from `config/function_buckets.csv`; centroids.<br>2. Population: centroids.<br>3. Assigns centroids to blocks (R-tree prefilter + `ST_Within`) and aggregates per block.<br>4. Block rules and energy targets (`energy_targets.py`, see below).<br>5. Building age, house types and urban structure type (`block_character.py`, see below).<br>6. Master table: all 16,390 blocks, with block area, intensities, population density, dominant function, carriers, status, targets and block character. |
 | `run_models.py` | Cross-validation, error tables and checks (`models.py`, see Validation), and typology clusters: K-means (k = 6) on block character without energy use. |
+| `emissions.py` | CO₂ per block from the targets and from the predictions (see CO₂ emissions). |
 
 Every run writes `data/master/columns_used.txt`, which lists the exact source
 column behind each master-table value and the download date.
@@ -131,6 +133,26 @@ structure type. Heating systems are not an input.
   2023 totals.
 - Tree models handle missing building age themselves. For the linear model and the
   neural network it is replaced by the training median and marked by `age_missing`.
+
+## CO₂ emissions
+
+CO₂ is calculated from the energy values. No extra model is trained.
+
+- Electricity: MWh × factor of the German grid.
+- Heat: MWh × heating factor of the block = Σ(energy × factor) ÷ Σ energy over its
+  energy carriers. Blocks without a target take the mix from the metered values and
+  the heat plan, otherwise the city mean (208 kg/MWh). The city mean is also the
+  default for use without data on the carriers.
+- Predicted CO₂ uses the by-district predictions, so no block was seen in training.
+
+| kg CO₂/MWh, 2023 | Electricity | District heating | Gas | Oil | Coal | Wood |
+|---|---|---|---|---|---|---|
+| Factor | 365 | 220 | 182 | 266 | 358 | 0 |
+
+Source: Amt für Statistik Berlin-Brandenburg. `config/emission_factors.csv` has the
+factors for 2015–2024 (2024 preliminary). Gas is per MWh gross calorific value, as
+billed. Coal is lignite briquettes, the coal used by households in the Berlin energy
+balance. Wood counts as CO₂-neutral. Direct CO₂ only, no upstream emissions.
 
 ## Data
 
@@ -256,6 +278,23 @@ District check, gas and district heating against the official totals
 (`results/district_check.csv`): the blocks in scope hold 74 % of the official use.
 The model predicts 70 % for the same blocks and 85 % for all blocks with buildings.
 
+CO₂ (`results/co2_*.csv`): the blocks in scope emit 7.60 Mt, 76 % of it in residential
+blocks. Electricity without heating causes 36 %, gas 30 %, district heating 19 %, oil 14 %,
+coal 1 %.
+
+| Blocks | Heating factor | R² (log) | R² (t) | MAE (%) | NMBE | Median error |
+|---|---|---|---|---|---|---|
+| all | block mix | 0.943 | 0.66 | 23 % | −9 % | 12 % |
+| | city mean | 0.938 | 0.66 | 24 % | −9 % | 14 % |
+| residential | block mix | 0.956 | 0.87 | 17 % | −5 % | 11 % |
+| | city mean | 0.950 | 0.86 | 18 % | −5 % | 13 % |
+
+This is a limitation of the open data: oil and coal are not metered per block, and the
+open sources disagree. The heat plan shows more than the official energy balance: 3.96 TWh oil in
+the blocks in scope against 3.19 TWh in all of Berlin, and 0.22 against 0.07 TWh coal
+(`co2_carriers.csv`). The estimates are not scaled. If the balance is right, observed CO₂
+is at least 3 % too high.
+
 Files in `results/` (most tables: `blocks_scored` = all or residential):
 
 | File | Contents |
@@ -269,5 +308,8 @@ Files in `results/` (most tables: `blocks_scored` = all or residential):
 | `errors_by_function.csv` | errors per function |
 | `district_check.csv`, `heat_plan_check.csv` | comparison with official totals and the heat plan |
 | `block_predictions.csv` | measured and predicted values per block with buildings |
+| `co2_blocks.csv`, `co2_districts.csv` | observed and predicted CO₂ per block (t) and district (kt) |
+| `co2_carriers.csv` | energy and CO₂ per carrier, with the official energy balance |
+| `co2_accuracy.csv` | predicted against observed CO₂ |
 | `tuning.csv` | chosen model settings |
 | `cluster_selection.csv`, `cluster_profiles.csv`, `block_clusters.csv` | typology clusters |

@@ -8,7 +8,8 @@ version = "0.1.0"
 download = "python download_data.py"
 clean = "python clean_data.py"
 models = "python run_models.py"
-all = { depends-on = ["download", "clean", "models"] }
+co2 = "python emissions.py"
+all = { depends-on = ["download", "clean", "models", "co2"] }
 
 [dependencies]
 python = "3.12.*"
