@@ -147,7 +147,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-hd6e31c0_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/scikit-learn-1.9.1-np2py312h91ec553_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/scipy-1.18.1-py312he827f4e_5.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/shap-0.54.1-np2py312h57da9d8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/shapely-2.2.0-np2py312h42b7020_5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/snappy-1.3.1-h7edda9a_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/sqlite-3.55.0-h3eb755c_0.conda
@@ -221,9 +220,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/requests-2.34.2-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/seaborn-0.13.2-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/seaborn-base-0.13.2-pyhd8ed1ab_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/slicer-0.0.8-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/threadpoolctl-3.8.0-pyhc455866_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/tqdm-4.70.1-pyhfa0c392_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing-extensions-4.16.0-h69aa097_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
@@ -231,13 +228,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/xgboost-3.4.2-cpu_pyhb39878e_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/xyzservices-2026.9.1-pyhd8ed1ab_0.conda
       osx-arm64:
-      - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/branca-0.8.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/certifi-2026.11.20-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/charset-normalizer-3.5.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cloudpickle-3.1.3-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/cpython-3.12.16-py312hd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cycler-0.12.1-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/folium-1.0.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
@@ -262,15 +257,12 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/py-xgboost-3.4.2-cpu_pyh35227d3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyparsing-3.3.3-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-dateutil-4.0.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/python-gil-3.12.16-hd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-tzdata-2026.6-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.12-9_cp312.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/requests-2.34.2-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/seaborn-0.13.2-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/seaborn-base-0.13.2-pyhd8ed1ab_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/slicer-0.0.8-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/threadpoolctl-3.8.0-pyhc455866_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/tqdm-4.70.1-pyhfa0c392_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing-extensions-4.16.0-h69aa097_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
@@ -371,7 +363,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/readline-8.3-h8b90a29_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/scikit-learn-1.9.1-np2py312hf8d781a_2.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/scipy-1.18.1-py312h3c5d247_5.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/shap-0.54.1-np2py312h73fe072_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/shapely-2.2.0-np2py312h7547703_5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/snappy-1.3.1-h71c68b4_2.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/sqlite-3.55.0-h9b7c9d9_0.conda
@@ -393,7 +384,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/certifi-2026.11.20-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cloudpickle-3.1.3-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/colorama-0.4.6-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cpython-3.12.16-py312hd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cycler-0.12.1-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/folium-1.0.0-pyh5ded981_0.conda
@@ -425,9 +415,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/requests-2.34.2-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/seaborn-0.13.2-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/seaborn-base-0.13.2-pyhd8ed1ab_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/slicer-0.0.8-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/threadpoolctl-3.8.0-pyhc455866_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/tqdm-4.70.1-pyh6be1c34_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing-extensions-4.16.0-h69aa097_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
@@ -523,7 +511,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/qt6-main-6.12.1-pl5321hd7eaefa_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/scikit-learn-1.9.1-np2py312h41187b1_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/scipy-1.18.1-py312h733f07b_5.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/shap-0.54.1-np2py312h834d266_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/shapely-2.2.0-np2py312h957dffc_5.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/snappy-1.3.1-hc23be69_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/sqlite-3.55.0-h9c079cd_100.conda
@@ -2660,31 +2647,6 @@ packages:
   run_exports: {}
   size: 17861261
   timestamp: 1796435914920
-- conda: https://conda.anaconda.org/conda-forge/linux-64/shap-0.54.1-np2py312h57da9d8_0.conda
-  noarch: python
-  sha256: e53974db259d408570944558ddf1bc166720b305113886342d96bfb3d3987ed6
-  md5: d150ce7459492e6f1037d32db91bce17
-  depends:
-  - python
-  - packaging >20.9
-  - numpy >=2
-  - scipy
-  - scikit-learn
-  - pandas
-  - tqdm >=4.27.0
-  - slicer ==0.0.8
-  - cloudpickle
-  - __glibc >=2.28,<3.0.a0
-  - libgcc >=15
-  - libstdcxx >=15
-  - numpy >=1.25,<3
-  - _python_abi3_support 1.*
-  - cpython >=3.12
-  license: MIT
-  license_family: MIT
-  run_exports: {}
-  size: 4520599
-  timestamp: 1796312788780
 - conda: https://conda.anaconda.org/conda-forge/linux-64/shapely-2.2.0-np2py312h42b7020_5.conda
   sha256: c8593a8e17a01e364f7f029b77a51b76dceb8c05f20968dfcc3cef35886bf7f8
   md5: 854df784a8c0cd08e106a7e181fa216b
@@ -3294,16 +3256,6 @@ packages:
   run_exports: {}
   size: 27601
   timestamp: 1795162952370
-- conda: https://conda.anaconda.org/conda-forge/noarch/colorama-0.4.6-pyhd8ed1ab_1.conda
-  sha256: ab29d57dc70786c1269633ba3dff20288b81664d3ff8d21af995742e2bb03287
-  md5: 962b9857ee8e7018c22f2776ffa0b2d7
-  depends:
-  - python >=3.9
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 27011
-  timestamp: 1733218222191
 - conda: https://conda.anaconda.org/conda-forge/noarch/cpython-3.12.16-py312hd8ed1ab_0.conda
   noarch: generic
   sha256: a42d8eb23bf9ac1c70355875b336605bd264d1167cb7174f4510da392b417da7
@@ -3682,16 +3634,6 @@ packages:
   run_exports: {}
   size: 227843
   timestamp: 1733730112409
-- conda: https://conda.anaconda.org/conda-forge/noarch/slicer-0.0.8-pyhd8ed1ab_0.conda
-  sha256: 915b33075b7aa0c9f339038e2747394e949c34035f74104530a643f895ace621
-  md5: f6f75ceccf92ddb21665b03cfbfa7800
-  depends:
-  - python >=3.6
-  license: MIT
-  license_family: MIT
-  run_exports: {}
-  size: 19955
-  timestamp: 1710029264395
 - conda: https://conda.anaconda.org/conda-forge/noarch/threadpoolctl-3.8.0-pyhc455866_0.conda
   sha256: 6dde58ec2e194419a7381622a3177fa9d4c424823e9c65b04b905892ce7d7779
   md5: a84c9b62a40f5d6f1c07df8117ae770b
@@ -3702,35 +3644,6 @@ packages:
   run_exports: {}
   size: 37101
   timestamp: 1794307004320
-- conda: https://conda.anaconda.org/conda-forge/noarch/tqdm-4.70.1-pyh6be1c34_0.conda
-  sha256: 8221a7b1cf63171db3a81fddd1d9e58502dc65c6938e64901c01815f63fe4210
-  md5: 09073bfb6fbb3e1c7d0528b4d91e9508
-  depends:
-  - python >=3.11
-  - colorama
-  - __win
-  - python
-  constrains:
-  - envwrap >=0.2
-  - ipywidgets >=6.0
-  license: MPL-2.0 and MIT
-  run_exports: {}
-  size: 95465
-  timestamp: 1789187329737
-- conda: https://conda.anaconda.org/conda-forge/noarch/tqdm-4.70.1-pyhfa0c392_0.conda
-  sha256: 7c40c84de3de3624c2a753496122dbb880903c796d183e9d4be6c15c310c4bab
-  md5: ffc91f29264eeb8d3ba96fdc897316c3
-  depends:
-  - python >=3.11
-  - __unix
-  - python
-  constrains:
-  - envwrap >=0.2
-  - ipywidgets >=6.0
-  license: MPL-2.0 and MIT
-  run_exports: {}
-  size: 95977
-  timestamp: 1789187326570
 - conda: https://conda.anaconda.org/conda-forge/noarch/typing-extensions-4.16.0-h69aa097_0.conda
   sha256: b141933ece3518f6d7b75dfb59451e2f26b405a44c18e2518a83e9a02e09315c
   md5: c680b5747e8c4c8f23dca0bb7042a8fc
@@ -5283,30 +5196,6 @@ packages:
   run_exports: {}
   size: 14392965
   timestamp: 1796435938919
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/shap-0.54.1-np2py312h73fe072_0.conda
-  noarch: python
-  sha256: e65da27607f4bde9a9511e21397a87bbf5fddb671b99106ff5ea6becf15453a8
-  md5: 9cd77dd9e04985e31da28b03768a4c26
-  depends:
-  - python
-  - packaging >20.9
-  - numpy >=2
-  - scipy
-  - scikit-learn
-  - pandas
-  - tqdm >=4.27.0
-  - slicer ==0.0.8
-  - cloudpickle
-  - libcxx >=22
-  - __osx >=11.0
-  - numpy >=1.25,<3
-  - _python_abi3_support 1.*
-  - cpython >=3.12
-  license: MIT
-  license_family: MIT
-  run_exports: {}
-  size: 4513030
-  timestamp: 1796313750104
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/shapely-2.2.0-np2py312h7547703_5.conda
   sha256: aa934174898399353c2e57aad87b512b3317f549844693aa6b27cccf695ec619
   md5: 7ae82bcd03a306ff8dc8a9b7d8f8554c
@@ -7071,31 +6960,6 @@ packages:
   run_exports: {}
   size: 15459038
   timestamp: 1796435923933
-- conda: https://conda.anaconda.org/conda-forge/win-64/shap-0.54.1-np2py312h834d266_0.conda
-  noarch: python
-  sha256: 280a0a31d92076f7904d4580bcb6e958e7d2db71d58206682c87c5b97d7adddd
-  md5: 9ec6e5009c51f78a768f620c482dd2ce
-  depends:
-  - python
-  - packaging >20.9
-  - numpy >=2
-  - scipy
-  - scikit-learn
-  - pandas
-  - tqdm >=4.27.0
-  - slicer ==0.0.8
-  - cloudpickle
-  - vc >=14.3,<15
-  - vc14_runtime >=14.44.35211
-  - ucrt >=10.0.20348.0
-  - _python_abi3_support 1.*
-  - cpython >=3.12
-  - numpy >=1.25,<3
-  license: MIT
-  license_family: MIT
-  run_exports: {}
-  size: 4527110
-  timestamp: 1796312932727
 - conda: https://conda.anaconda.org/conda-forge/win-64/shapely-2.2.0-np2py312h957dffc_5.conda
   sha256: 47ee562671600851b6566875a18d437b4c616f44d43c719e141cee0ad6bb5624
   md5: ff24f44c758fba53512fffc021597d3a

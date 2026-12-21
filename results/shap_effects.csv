@@ -1,0 +1,51 @@
+target,input,category,blocks,median_effect,q25,q75
+electricity,building age,1921–1950,2661,-0.044041,-0.068251,-0.016508
+electricity,building age,1951–1980,2610,0.047137,0.023182,0.0727
+electricity,building age,1981–2000,1983,-0.0066267,-0.032435,0.0249
+electricity,building age,2001–2015,635,-0.026184,-0.052636,0.0018895
+electricity,building age,no data,490,-0.014282,-0.036431,0.0068347
+electricity,building age,to 1920,2454,0.0011254,-0.023291,0.019053
+heat,building age,1921–1950,2661,0.06351,0.037694,0.074536
+heat,building age,1951–1980,2610,0.040839,0.0094161,0.058001
+heat,building age,1981–2000,1983,-0.031651,-0.074487,0.0082722
+heat,building age,2001–2015,635,-0.15704,-0.31447,-0.087733
+heat,building age,no data,490,-0.17328,-0.22519,-0.13753
+heat,building age,to 1920,2454,0.049642,0.037075,0.058275
+electricity,urban structure type,Commercial / mixed,652,0.049439,0.037832,0.065799
+electricity,urban structure type,Gründerzeit,1447,0.015565,0.012175,0.019657
+electricity,urban structure type,Interwar housing,660,-0.013822,-0.01927,-0.0086964
+electricity,urban structure type,Large estates,448,0.0079906,0.005034,0.011213
+electricity,urban structure type,Open land / infrastructure,618,0.016524,0.010748,0.024318
+electricity,urban structure type,Post-war housing,987,0.0075972,0.004196,0.010325
+electricity,urban structure type,Public buildings,376,-0.0061526,-0.012108,-0.0014869
+electricity,urban structure type,Recent housing,270,-0.013361,-0.020861,-0.00095545
+electricity,urban structure type,Single-family houses,4389,-0.0081976,-0.014252,-0.0056316
+electricity,urban structure type,Villas / low-rise mixed,986,-0.0064914,-0.010503,-0.0022049
+heat,urban structure type,Commercial / mixed,652,0.0063116,0.00054841,0.013533
+heat,urban structure type,Gründerzeit,1447,0.013378,0.011331,0.016639
+heat,urban structure type,Interwar housing,660,0.012516,0.0087663,0.015515
+heat,urban structure type,Large estates,448,-0.025509,-0.039467,-0.014279
+heat,urban structure type,Open land / infrastructure,618,-0.016042,-0.022731,-0.010195
+heat,urban structure type,Post-war housing,987,0.0047042,0.0013162,0.0075944
+heat,urban structure type,Public buildings,376,0.022025,0.017164,0.028051
+heat,urban structure type,Recent housing,270,-0.0363,-0.048183,-0.021489
+heat,urban structure type,Single-family houses,4389,-0.0041386,-0.009005,-0.0018645
+heat,urban structure type,Villas / low-rise mixed,986,0.012166,0.006469,0.018593
+electricity,building function,commercial,361,0.70276,0.55182,0.92915
+electricity,building function,industrial,223,0.81055,0.48087,1.2206
+electricity,building function,public,329,0.027393,-0.065435,0.16077
+electricity,building function,residential,9920,-0.058677,-0.081184,-0.010155
+heat,building function,commercial,361,0.018731,-0.037882,0.092535
+heat,building function,industrial,223,-0.042694,-0.11522,0.052313
+heat,building function,public,329,0.20017,0.14145,0.30226
+heat,building function,residential,9920,-0.011243,-0.017771,-0.0028875
+electricity,building height,10–15 m,1648,0.030254,0.022192,0.039127
+electricity,building height,15–20 m,1751,0.040661,0.03306,0.050223
+electricity,building height,20 m and more,904,0.045667,0.038536,0.062586
+electricity,building height,6–10 m,4028,-0.0012232,-0.010185,0.0051436
+electricity,building height,below 6 m,2502,-0.049857,-0.070145,-0.028479
+heat,building height,10–15 m,1648,0.039399,0.03356,0.047433
+heat,building height,15–20 m,1751,0.041321,0.035348,0.048941
+heat,building height,20 m and more,904,0.05174,0.044522,0.063206
+heat,building height,6–10 m,4028,0.013427,-0.0059394,0.030887
+heat,building height,below 6 m,2502,-0.072413,-0.11238,-0.038364

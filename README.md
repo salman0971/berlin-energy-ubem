@@ -20,9 +20,10 @@ pixi run download   # fetch the raw layers from the Berlin WFS -> data/raw/  (~6
 pixi run clean      # build the master table             -> data/master/
 pixi run models     # validate the four models (~1 h)    -> results/
 pixi run co2        # CO2 emissions per block            -> results/co2_*.csv
+pixi run explain    # what drives the predictions (SHAP) -> results/shap_*.csv
 ```
 
-`pixi run all` runs all four steps. `pixi run models --resume` continues an
+`pixi run all` runs all five steps. `pixi run models --resume` continues an
 interrupted run, `--evaluate-only` rebuilds the result tables from saved predictions.
 
 ## Pipeline
@@ -33,6 +34,7 @@ interrupted run, `--evaluate-only` rebuilds the result tables from saved predict
 | `clean_data.py` | 1. Buildings: floor area = footprint × storeys (missing/0 storeys → 1); function bucket from `config/function_buckets.csv`; centroids.<br>2. Population: centroids.<br>3. Assigns centroids to blocks (R-tree prefilter + `ST_Within`) and aggregates per block.<br>4. Block rules and energy targets (`energy_targets.py`, see below).<br>5. Building age, house types and urban structure type (`block_character.py`, see below).<br>6. Master table: all 16,390 blocks, with block area, intensities, population density, dominant function, carriers, status, targets and block character. |
 | `run_models.py` | Cross-validation, error tables and checks (`models.py`, see Validation), and typology clusters: K-means (k = 6) on block character without energy use. |
 | `emissions.py` | CO₂ per block from the targets and from the predictions (see CO₂ emissions). |
+| `explain.py` | SHAP values and drop test: which inputs drive the predictions (see Explainability). |
 
 Every run writes `data/master/columns_used.txt`, which lists the exact source
 column behind each master-table value and the download date.
@@ -153,6 +155,18 @@ Source: Amt für Statistik Berlin-Brandenburg. `config/emission_factors.csv` has
 factors for 2015–2024 (2024 preliminary). Gas is per MWh gross calorific value, as
 billed. Coal is lignite briquettes, the coal used by households in the Berlin energy
 balance. Wood counts as CO₂-neutral. Direct CO₂ only, no upstream emissions.
+
+## Explainability
+
+- **SHAP values** split each prediction into one contribution per input. They are
+  calculated by XGBoost itself (`pred_contribs`), on the log scale. Every block is
+  explained by models that have not seen its district; the contributions add up to
+  the predictions of the district validation.
+- Inputs that describe the same thing are added up to nine groups.
+- **Drop test:** SHAP divides the credit between inputs that carry the same
+  information. So the district validation is repeated without each group, with the
+  tuned settings kept.
+- Both show what the model uses, not cause and effect.
 
 ## Data
 
@@ -295,6 +309,30 @@ the blocks in scope against 3.19 TWh in all of Berlin, and 0.22 against 0.07 TWh
 (`co2_carriers.csv`). The estimates are not scaled. If the balance is right, observed CO₂
 is at least 3 % too high.
 
+Drivers, all blocks (`results/shap_importance.csv`, `input_drop_test.csv`):
+
+| Input | SHAP share: electricity | SHAP share: heat | Median error without it: electricity | Median error without it: heat |
+|---|---|---|---|---|
+| all inputs | | | 16.0 % | 13.6 % |
+| floor area | 64 % | 64 % | 17.4 % | 15.7 % |
+| residents | 12 % | 13 % | 17.3 % | 13.7 % |
+| building age | 4 % | 6 % | 16.6 % | 14.1 % |
+| building height | 3 % | 4 % | 16.0 % | 14.1 % |
+| building count | 2 % | 4 % | 16.0 % | 13.7 % |
+| building function | 9 % | 3 % | 16.9 % | 13.6 % |
+| block area | 3 % | 3 % | 16.1 % | 13.7 % |
+| house type | 2 % | 2 % | 16.1 % | 13.6 % |
+| urban structure type | 1 % | 1 % | 16.1 % | 13.6 % |
+| age, house type and structure type together | | | 16.9 % | 14.7 % |
+
+- **Floor area** makes up about two thirds of the explanation, residents 12–13 %.
+- **Building function** matters for electricity: commercial +70 %, industrial +81 %
+  (median effect on the prediction, `shap_effects.csv`).
+- **Building age** matters more for heat: blocks built mainly 1921–1950 +6 %, mainly
+  2001–2015 −16 %.
+- **Urban structure type** can be left out without loss. The other inputs already
+  carry its information.
+
 Files in `results/` (most tables: `blocks_scored` = all or residential):
 
 | File | Contents |
@@ -311,5 +349,8 @@ Files in `results/` (most tables: `blocks_scored` = all or residential):
 | `co2_blocks.csv`, `co2_districts.csv` | observed and predicted CO₂ per block (t) and district (kt) |
 | `co2_carriers.csv` | energy and CO₂ per carrier, with the official energy balance |
 | `co2_accuracy.csv` | predicted against observed CO₂ |
+| `shap_importance.csv`, `shap_effects.csv` | SHAP values per input group and per category |
+| `shap_blocks.csv` | SHAP values per block (log scale, mean of the seeds) |
+| `input_drop_test.csv` | district validation without one input group |
 | `tuning.csv` | chosen model settings |
 | `cluster_selection.csv`, `cluster_profiles.csv`, `block_clusters.csv` | typology clusters |

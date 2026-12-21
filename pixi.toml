@@ -9,7 +9,8 @@ download = "python download_data.py"
 clean = "python clean_data.py"
 models = "python run_models.py"
 co2 = "python emissions.py"
-all = { depends-on = ["download", "clean", "models", "co2"] }
+explain = "python explain.py"
+all = { depends-on = ["download", "clean", "models", "co2", "explain"] }
 
 [dependencies]
 python = "3.12.*"
@@ -22,5 +23,4 @@ geopandas = ">=1.2.1,<2"
 pyogrio = ">=0.13.0,<0.14"
 matplotlib = ">=3.11.2,<4"
 seaborn = ">=0.13.2,<0.14"
-shap = ">=0.54.1,<0.55"
 requests = ">=2.34.2,<3"
