@@ -10,6 +10,8 @@ urban structure type). They are trained on all blocks, tested on blocks and on
 whole districts they have not seen, and scored for all blocks and for residential
 blocks.
 
+Research questions, related work and limitations: [docs/paper.md](docs/paper.md).
+
 ## Quick start
 
 Requires [pixi](https://pixi.sh). It installs Python, GDAL (with SpatiaLite)
