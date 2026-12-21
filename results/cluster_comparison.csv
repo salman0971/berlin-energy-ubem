@@ -1,0 +1,11 @@
+urban_structure_type,"Residential, 6 m","Residential, 13 m","Residential, 18 m",Commercial,Public,Industrial,adjusted_rand_index
+Single-family houses,3821,365,90,50,55,8,0.451
+Villas / low-rise mixed,652,236,20,22,49,7,0.451
+Interwar housing,18,503,125,8,6,0,0.451
+Post-war housing,35,594,275,53,28,2,0.451
+Gründerzeit,27,220,1143,43,13,1,0.451
+Large estates,9,384,46,6,3,0,0.451
+Recent housing,24,160,61,20,4,1,0.451
+Commercial / mixed,84,64,45,244,28,187,0.451
+Public buildings,14,47,27,22,262,4,0.451
+Open land / infrastructure,177,197,8,58,128,50,0.451

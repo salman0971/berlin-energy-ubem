@@ -10,7 +10,8 @@ clean = "python clean_data.py"
 models = "python run_models.py"
 co2 = "python emissions.py"
 explain = "python explain.py"
-all = { depends-on = ["download", "clean", "models", "co2", "explain"] }
+figures = "python figures.py"
+all = { depends-on = ["download", "clean", "models", "co2", "explain", "figures"] }
 
 [dependencies]
 python = "3.12.*"

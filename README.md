@@ -21,9 +21,10 @@ pixi run clean      # build the master table             -> data/master/
 pixi run models     # validate the four models (~1 h)    -> results/
 pixi run co2        # CO2 emissions per block            -> results/co2_*.csv
 pixi run explain    # what drives the predictions (SHAP) -> results/shap_*.csv
+pixi run figures    # figures for the paper             -> figures/
 ```
 
-`pixi run all` runs all five steps. `pixi run models --resume` continues an
+`pixi run all` runs all six steps. `pixi run models --resume` continues an
 interrupted run, `--evaluate-only` rebuilds the result tables from saved predictions.
 
 ## Pipeline
@@ -35,6 +36,7 @@ interrupted run, `--evaluate-only` rebuilds the result tables from saved predict
 | `run_models.py` | Cross-validation, error tables and checks (`models.py`, see Validation), and typology clusters: K-means (k = 6) on block character without energy use. |
 | `emissions.py` | CO₂ per block from the targets and from the predictions (see CO₂ emissions). |
 | `explain.py` | SHAP values and drop test: which inputs drive the predictions (see Explainability). |
+| `figures.py` | All figures of the paper, and the comparison of urban structure types with the clusters. |
 
 Every run writes `data/master/columns_used.txt`, which lists the exact source
 column behind each master-table value and the download date.
@@ -333,6 +335,23 @@ Drivers, all blocks (`results/shap_importance.csv`, `input_drop_test.csv`):
 - **Urban structure type** can be left out without loss. The other inputs already
   carry its information.
 
+**Structure types and clusters:** the K-means clusters, built without the official
+types, agree partly with them (adjusted Rand index 0.45, 1 = same groups). The clusters
+separate function and building height, but not building period: interwar, post-war,
+large estate and recent housing mostly share one cluster.
+
+Files in `figures/`:
+
+| File | Contents |
+|---|---|
+| `map_predictions.png` | predicted electricity, heat and CO₂ per hectare, and which blocks have data |
+| `map_errors.png` | error per block, by-district validation |
+| `predicted_vs_target.png` | predicted against target values |
+| `district_check.png` | gas and district heating per district against the official totals |
+| `drivers.png` | SHAP shares of the inputs |
+| `correlation.png` | correlation of energy use and block features |
+| `structure_types_vs_clusters.png` | urban structure types against K-means clusters |
+
 Files in `results/` (most tables: `blocks_scored` = all or residential):
 
 | File | Contents |
@@ -352,5 +371,6 @@ Files in `results/` (most tables: `blocks_scored` = all or residential):
 | `shap_importance.csv`, `shap_effects.csv` | SHAP values per input group and per category |
 | `shap_blocks.csv` | SHAP values per block (log scale, mean of the seeds) |
 | `input_drop_test.csv` | district validation without one input group |
+| `cluster_comparison.csv` | blocks per urban structure type and cluster, adjusted Rand index |
 | `tuning.csv` | chosen model settings |
 | `cluster_selection.csv`, `cluster_profiles.csv`, `block_clusters.csv` | typology clusters |
