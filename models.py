@@ -172,6 +172,23 @@ def random_split(model, df, seeds, workers, inputs, pool):
         for held_out, seed in jobs))
 
 
+def random_folds(model, df, seeds, workers, inputs, n_folds):
+    """Random k-fold over the blocks; a new fold assignment per seed.
+
+    With n_folds = 12 every model learns from 11/12 of the blocks, as in the
+    district test, so the two can be compared at the same training size.
+    """
+    jobs = []
+    for seed in seeds:
+        for i, (_, test) in enumerate(KFold(n_folds, shuffle=True, random_state=seed).split(df)):
+            held_out = np.zeros(len(df), dtype=bool)
+            held_out[test] = True
+            jobs.append((held_out, f"random fold {i + 1}", seed))
+    return collect(Parallel(n_jobs=workers)(
+        delayed(fit_fold)(model, df, held_out, name, seed, inputs, by_district=False)
+        for held_out, name, seed in jobs))
+
+
 def collect(results):
     predictions = pd.concat([r[0] for r in results], ignore_index=True)
     return predictions, pd.DataFrame([r[1] for r in results])

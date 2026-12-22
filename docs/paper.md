@@ -15,7 +15,7 @@ Results: [README, Results](../README.md#results).
 | Question | Answered by |
 |---|---|
 | 1 | `random_split.csv`, `comparisons.csv` (floor area only, linear) |
-| 2 | `district_cv.csv`, `structure_type_cv.csv`, `errors_by_function.csv`, `district_check.csv` |
+| 2 | `district_cv.csv`, `structure_type_cv.csv`, `training_size_check.csv`, `errors_by_function.csv`, `district_check.csv` |
 | 3 | `shap_importance.csv`, `shap_effects.csv`, `input_drop_test.csv`, `co2_*.csv` |
 
 ## Related work
@@ -61,7 +61,8 @@ test designs differ).
   processes inside the buildings.
 - **Largest users** are underestimated: the largest 1 % are predicted at 44 %
   (electricity) and 60 % (heat) of their use.
-- **District totals** are too low (85 % of the official gas and district heating).
-- **Spatial validation** only between Berlin districts; district models train on
-  about 92 % of the blocks, the random split on 80 %. No other city or year tested.
+- **District totals** are too low (85 % of the official gas and district heating),
+  partly because log-scale predictions give medians; corrected for this, 91 %.
+- **Spatial validation** only between Berlin districts; at equal training size,
+  unseen districts cost 0.5–1 point of median error. No other city or year tested.
 - **Uncertainty:** five seeds show only part of it.

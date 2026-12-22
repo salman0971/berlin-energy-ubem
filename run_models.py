@@ -5,7 +5,8 @@ The models are trained on all blocks in scope. The results are reported for all
 blocks and for residential blocks (largest floor area share is residential).
 
   1. Block prediction: random 80/20 split of the blocks, four models, two targets
-  2. Spatial cross-validation by district and by urban structure type
+  2. Spatial cross-validation by district and by urban structure type, and a
+     random 12-fold run with the same training size as the district test
   3. Comparison runs: floor area as the only input; trained on residential blocks only
   4. Sensitivity runs: without oil-heated blocks, without fully estimated heat,
      with the blocks excluded for implausible heat or missing buildings
@@ -38,7 +39,7 @@ from sklearn.metrics import r2_score, silhouette_score
 from sklearn.preprocessing import StandardScaler
 
 from models import (ALL_INPUTS, FLOOR_AREA, MODELS, STRUCTURE_TYPE, TARGETS, add_inputs,
-                    cross_validate, random_split)
+                    cross_validate, random_folds, random_split)
 
 ROOT = Path(__file__).resolve().parent
 MASTER = ROOT / "data" / "master" / "master_table.gpkg"
@@ -73,8 +74,8 @@ def load_blocks() -> pd.DataFrame:
 
 
 # --- 1-4. cross-validation runs ----------------------------------------------
-def run(name, model, df, group_col=None, inputs=ALL_INPUTS, pool=None) -> None:
-    """Leave out one group at a time, or a random 20 % if there is no group."""
+def run(name, model, df, group_col=None, inputs=ALL_INPUTS, pool=None, n_folds=None) -> None:
+    """Leave out one group at a time, one of n_folds random folds, or a random 20 %."""
     slug = model.split(" (")[0].lower().replace(" ", "_")
     done = CV / f"{name}__{slug}.pkl"
     if done.exists():
@@ -83,6 +84,8 @@ def run(name, model, df, group_col=None, inputs=ALL_INPUTS, pool=None) -> None:
     start = time.time()
     if group_col:
         predictions, tuning = cross_validate(model, df, group_col, SEEDS, WORKERS, inputs)
+    elif n_folds:
+        predictions, tuning = random_folds(model, df, SEEDS, WORKERS, inputs, n_folds)
     else:
         predictions, tuning = random_split(model, df, SEEDS, WORKERS, inputs, pool)
     predictions.insert(0, "model", model)
@@ -112,6 +115,8 @@ def all_runs(df, resume=False) -> None:
         run("district", model, df, "district")
     for model in MODELS:
         run("structure_type", model, everything, STRUCTURE_TYPE)
+    # same training size as the district test (11 of 12 parts)
+    run("random_12fold", MAIN_MODEL, everything, n_folds=df["district"].nunique())
     for model in ("Linear", MAIN_MODEL):
         run("floor_area_split", model, everything, inputs=FLOOR_AREA, pool=pool)
         run("floor_area_district", model, everything, "district", FLOOR_AREA)
@@ -239,11 +244,16 @@ def block_predictions(predictions, df) -> pd.DataFrame:
             .merge(mean.join(sd).reset_index(), on="blknr", validate="1:1"))
 
 
-def district_check(blocks, df) -> pd.DataFrame:
+def district_check(blocks, df, ratio) -> pd.DataFrame:
     """Gas + district heating per district against the official 2023 totals, GWh.
 
     Predicted heat covers all carriers, so it is multiplied by the part of the
     block that gas and metered district heating make up.
+
+    The models predict log(1 + MWh). Back on the MWh scale this is close to the
+    median, so sums are too low. The *_corrected columns multiply the sums by
+    the observed / predicted ratio of the inner folds (per district, mean over
+    the seeds). Single blocks are not corrected.
     """
     d = blocks.merge(df[["blknr", "train", "heat_plan_missing", *GRID, *NON_GRID,
                          "plan_heat_mwh"]], on="blknr")
@@ -257,12 +267,24 @@ def district_check(blocks, df) -> pd.DataFrame:
     d["predicted_gwh"] = (d["heat_predicted_mwh"] * share).fillna(0) / 1000
     d["predicted_all_blocks_gwh"] = d["heat_predicted_mwh"] * all_share / 1000
     sums = d.groupby("district")[["observed_gwh", "predicted_gwh", "predicted_all_blocks_gwh"]].sum()
+    for c in ("predicted_gwh", "predicted_all_blocks_gwh"):
+        sums[c.replace("_gwh", "_corrected_gwh")] = sums[c] * ratio
     official = pd.read_csv(DISTRICT_TOTALS).set_index("district")
     out = pd.DataFrame({"official_gwh": official.sum(axis=1)}).join(sums)
     out.loc["Berlin"] = out.sum()
     for c in sums:
         out[c.replace("_gwh", "_share")] = out[c] / out["official_gwh"]
     return out.reset_index()
+
+
+def training_size_check(random_12fold, district, scope) -> pd.DataFrame:
+    """District test against random folds of the same training size."""
+    tables = []
+    for test, predictions in {"random 12-fold": random_12fold, "by district": district}.items():
+        table = both(predictions, scope)
+        table.insert(0, "test", test)
+        tables.append(table)
+    return pd.concat(tables, ignore_index=True)
 
 
 def heat_plan_check(blocks, df) -> pd.DataFrame:
@@ -282,19 +304,22 @@ def evaluate(df) -> None:
     tables = {"random_split": both(load("random_split"), everything),
               "district_cv": both(district, everything),
               "structure_type_cv": both(load("structure_type"), everything),
+              "training_size_check": training_size_check(load("random_12fold"), main, everything),
               "comparisons": comparisons(everything),
               "sensitivity": sensitivity(df, main),
               "errors_by_group": errors_by_group(main, everything),
               "errors_by_function": score(main, everything, by=["dominant_function"])}
     blocks = block_predictions(main, df)
-    tables["district_check"] = district_check(blocks, df)
+    ratio = (load("district", "tuning").query("model == @MAIN_MODEL")
+             .groupby("held_out")["total_ratio_heat"].mean())
+    tables["district_check"] = district_check(blocks, df, ratio)
     tables["heat_plan_check"] = heat_plan_check(blocks, df)
     print(f"main model: {MAIN_MODEL}")
     for name, table in tables.items():
         save(table, name)
         show(table, name.replace("_", " "))
     save(blocks, "block_predictions")
-    names = ["random_split", "district", "structure_type", "floor_area_split",
+    names = ["random_split", "district", "structure_type", "random_12fold", "floor_area_split",
              "floor_area_district", "residential_only_split", "residential_only_district",
              *sensitivity_scopes(df)]
     save(pd.concat([load(n, "tuning") for n in names]), "tuning")

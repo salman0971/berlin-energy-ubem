@@ -124,11 +124,13 @@ structure type. Heating systems are not an input.
 - **By district (spatial validation):** each of the 12 districts is predicted by a model
   trained on the other 11.
 - **By structure type:** the same with the 10 urban structure types.
+- **Training size check:** XGBoost on random 12-fold splits, so every model learns
+  from 11/12 of the blocks as in the district test (`results/training_size_check.csv`).
 - **Comparisons:** XGBoost and the linear model with floor area as the only input;
   XGBoost trained on residential blocks only. Both are tested on the same blocks as
   the main models.
 - **Tuning:** 12 random configurations per training set, compared on 3 inner
-  folds of whole districts (random blocks for the 80/20 split). The test blocks are
+  folds of whole districts (random blocks for the 80/20 and 12-fold splits). The test blocks are
   never used for tuning.
 - **Seeds:** everything is repeated with 5 seeds. The tables give mean and standard
   deviation (`_sd`).
@@ -276,6 +278,10 @@ Comparisons on the same test blocks, random 80/20 split (`results/comparisons.cs
   blocks.
 - **By structure type:** XGBoost reaches R² (log) 0.897 for electricity and
   0.915 for heat on structure types it has not seen (all blocks).
+- **Training size:** at the same training size as the district test (random
+  12-fold), the median error is 15.2 % for electricity and 13.1 % for heat, against
+  16.0 % and 13.6 % for unseen districts (all blocks). Unseen districts cost
+  0.5–1 percentage point.
 - **Skew:** energy use is strongly skewed, so a few very large users dominate
   R² (MWh) and CV(RMSE). Their standard deviation over the 80/20 splits is in the file.
 - **Excluded blocks:** with the "buildings missing" and "heat implausibly high"
@@ -295,6 +301,10 @@ By function, XGBoost by district (`results/errors_by_function.csv`):
 District check, gas and district heating against the official totals
 (`results/district_check.csv`): the blocks in scope hold 74 % of the official use.
 The model predicts 70 % for the same blocks and 85 % for all blocks with buildings.
+The models predict log(1 + MWh); back on the MWh scale this is close to the median,
+so sums are too low. Multiplied by the observed / predicted ratio of the inner
+folds (heat, mean 1.07 per district), the sums reach 75 % (same blocks) and 91 %
+(all blocks) (`*_corrected` columns). Single blocks are not corrected.
 
 CO₂ (`results/co2_*.csv`): the blocks in scope emit 7.60 Mt, 76 % of it in residential
 blocks. Electricity without heating causes 36 %, gas 30 %, district heating 19 %, oil 14 %,
