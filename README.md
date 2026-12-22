@@ -386,3 +386,19 @@ Files in `results/` (most tables: `blocks_scored` = all or residential):
 | `cluster_comparison.csv` | blocks per urban structure type and cluster, adjusted Rand index |
 | `tuning.csv` | chosen model settings |
 | `cluster_selection.csv`, `cluster_profiles.csv`, `block_clusters.csv` | typology clusters |
+
+## License
+
+- **Code** (`*.py`, `pixi.toml`, `config/`): MIT, see [LICENSE](LICENSE).
+- **Results, figures and docs** (`results/`, `figures/`, `docs/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Input data** comes from the Geoportal Berlin web feature services
+  (`download_data.py`) under the providers' own licenses. `data/master/` is
+  derived from them.
+
+| Layers | License | Source note |
+|---|---|---|
+| electricity, gas, district heating, building heights, building age | [dl-de/zero-2-0](https://www.govdata.de/dl-de/zero-2-0) | none required |
+| population density 2023 | [CC BY 3.0 DE](https://creativecommons.org/licenses/by/3.0/de/) | Amt für Statistik Berlin-Brandenburg / Einwohnerdichte 2023 (Umweltatlas) |
+| heat plan (Wärmeplanung) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Geoportal / Wärmeplanung |
+
+Licenses as stated in the services' metadata (GetCapabilities), checked December 2026.
